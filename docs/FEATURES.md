@@ -36,7 +36,7 @@
 - **Status:** Implemented-Unverified
 - **Purpose:** একটি reusable ও user-customizable Incoming Message Bubble তৈরি করা, যা WhatsApp-এর classic received-message appearance অনুসরণ করে।
 - **Source:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`; demo and previews are in the same file. MainActivity is only the host.
-- **Behavior:** Bubble body থেকে বাইরে বের হওয়া curved top-left tail; rounded body; native message text ও timestamp; system Light/Dark default colors; long text wrapping.
+- **Behavior:** Bubble body থেকে বাইরে বের হওয়া top-left tail; tail-এর upper edge bubble top-এর সঙ্গে straight; rounded body; native message text এবং আলাদা bottom-right timestamp; system Light/Dark default colors; long text wrapping.
 - **Acceptance criteria:**
   1. Bubble-এর Tail top-left-এ থাকবে, body bounds-এর বাইরে দৃশ্যমানভাবে protrude করবে এবং Body-এর সঙ্গে একটানা Shape হবে.
   2. Message ও timestamp native Compose Text হিসেবে render হবে।
@@ -46,9 +46,9 @@
   6. সব app implementation একটিমাত্র `.kt` ফাইলে থাকবে; নতুন dependency লাগবে না।
   7. CodeAssist Build, Preview এবং device verification সফল হলে তবেই Verified হবে।
 - **Related:** CHG-001, ADR-005.
-- **Build:** CHG-001 source Build #1 successful (user-confirmed); CHG-002 tail/file refactor Build pending.
-- **Preview / device:** Pending user.
-- **Next action:** Pull CHG-002 → Build → inspect top-left tail in Light/Dark Preview and device.
+- **Build:** Build #1 (CHG-001) and Build #2 (CHG-002) successful (user-confirmed). CHG-003 is the current source update and requires a new Build.
+- **Preview / device:** Not confirmed.
+- **Next action:** Pull CHG-003 → Build → inspect straight top tail edge and bottom-right timestamp.
 
 ## Feature entry template
 
