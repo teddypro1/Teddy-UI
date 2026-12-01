@@ -148,3 +148,22 @@
 - **Changed file:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`.
 - **Code commit:** `c8c6280423074a732580aca7467f42de303a7dfa`.
 - **Build:** Pending user Pull and Build; no compile success claimed.
+
+
+### CHG-007 — Lower inline timestamp for WhatsApp-like visual baseline
+- **Date:** 2026-12-01
+- **Type:** UI / Visual refinement
+- **Reason:** User's Live Preview screenshot showed that the inline timestamp's bottom alignment made it appear to share exactly the same vertical line position as the final message line. User requested the subtle lower placement seen in WhatsApp while preserving the message line layout.
+- **Previous → new:** Inline timestamp was bottom-aligned to the final message line's measured bottom → timestamp is shifted down by 2dp when it fits beside the final line; the additional vertical extent is included in the custom layout height, preserving the outer bottom padding.
+- **Changed file:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`.
+- **Implementation:** Added a placement-only 2dp offset for the inline timestamp. Message Text measurement, line breaking, final-word position, timestamp horizontal alignment, and the separate-line overflow behavior are unchanged. No dependency added.
+- **Related:** FEAT-003, ADR-008, ADR-009.
+- **Code commit:** `1949fb3e8e1717608595a81ee86369c36f3f5940` — CHG-007 Lower inline timestamp for WhatsApp-like baseline.
+- **Build / Preview / Device:** Build pending user Pull; screenshot feedback prompted this change. New Preview/device result pending.
+- **Status:** Implemented-Unverified; Pull → Build → inspect inline-fit and overflow states, especially timestamp-to-message vertical offset and bottom padding.
+
+### DOC-014 — Record CHG-007 and Build #4
+- **Date:** 2026-12-01
+- **Summary:** Recorded the user-confirmed FIX-003 Build #4 and the new CHG-007 inline timestamp visual refinement across the project status and verification records.
+- **Code commit:** `1949fb3e8e1717608595a81ee86369c36f3f5940`.
+- **Verification:** Documentation-only sync; app Build not applicable.
