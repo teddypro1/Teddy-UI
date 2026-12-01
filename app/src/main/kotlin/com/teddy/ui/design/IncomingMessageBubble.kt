@@ -18,10 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
@@ -75,19 +72,6 @@ fun IncomingMessageBubble(
         )
     }
 
-    val messageWithTime = buildAnnotatedString {
-        append(message)
-        append("  ")
-        withStyle(
-            SpanStyle(
-                color = timeColor,
-                fontSize = 11.sp
-            )
-        ) {
-            append(timestamp)
-        }
-    }
-
     Box(
         modifier = modifier
             .widthIn(max = maxWidth)
@@ -103,14 +87,22 @@ fun IncomingMessageBubble(
                 bottom = verticalPadding
             )
     ) {
-        Text(
-            text = messageWithTime,
-            color = messageColor,
-            style = TextStyle(
-                fontSize = 14.sp,
-                lineHeight = 20.sp
+        Column {
+            Text(
+                text = message,
+                color = messageColor,
+                style = TextStyle(
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp
+                )
             )
-        )
+            Text(
+                text = timestamp,
+                modifier = Modifier.align(Alignment.End),
+                color = timeColor,
+                style = TextStyle(fontSize = 11.sp)
+            )
+        }
     }
 }
 
@@ -179,15 +171,8 @@ class IncomingBubbleShape(
                 tailTipY
             )
 
-            // Curved upper edge of the tail joins the body's top-left corner.
-            cubicTo(
-                tailW * 0.30f,
-                tailTipY,
-                tailW * 0.58f,
-                0f,
-                tailW + radius,
-                0f
-            )
+            // Keep the tail's upper edge straight and level with the bubble's top edge.
+            lineTo(tailW + radius, 0f)
             close()
         }
 
