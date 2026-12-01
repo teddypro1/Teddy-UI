@@ -1,0 +1,55 @@
+# Teddy-UI — Testing & Verification Record
+
+Build, Compose Preview, device execution এবং automated tests আলাদা verification layer। একটির ফল অন্যটি প্রমাণ করে না।
+
+## Verification status at documentation baseline
+
+| Layer | Status | Evidence |
+|---|---|---|
+| GitHub source commit | Passed | Initial source and current MainActivity inspected |
+| CodeAssist Build | Not Run / not user-confirmed | No confirmation available |
+| Compose Live Preview | Not confirmed | No user report |
+| Emulator / physical device | Not confirmed | No user report |
+| Automated tests | Not established | No test suite confirmed |
+| Release/package install | Not established | No release record |
+
+## Verification template
+
+### Build
+- Exact code commit tested:
+- CodeAssist Build: Not Run / Pending User / Passed / Failed
+- Date:
+- Error/log (if failed):
+- User confirmation/reference:
+
+### Compose Live Preview
+- Exact source commit:
+- Preview function/screen:
+- Result: Not Run / Pending User / Passed / Failed / Not Applicable
+- Visual issue:
+
+### Device / Emulator
+- Device or emulator/API level (if provided):
+- Exact commit:
+- Launch result:
+- Interaction scenarios:
+- Screen size/orientation/accessibility observations:
+- Result:
+
+### Automated tests
+- Test command/task:
+- Test cases:
+- Result/report:
+- Exact commit:
+
+## Attempt log
+
+Initial documentation upgrade-এর সময় কোনো failed বা successful app verification attempt confirm করা হয়নি।
+
+## Rules
+
+1. Failed/pending attempts এখানে থাকবে; successful build current Build History-তেও summary হবে।
+2. Build History-তে শুধু user-confirmed successful app build, code commit-এর সঙ্গে linked থাকবে।
+3. Tested commit অজানা হলে uncertainty লিখুন।
+4. Preview render APK build বা runtime behavior প্রমাণ করে না।
+5. Verification method প্রযোজ্য না হলে Not Applicable ও কারণ লিখুন।

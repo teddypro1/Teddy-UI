@@ -1,93 +1,139 @@
 # Teddy-UI — Master Documentation
 
-> **এই ফাইলই Teddy-UI project-এর primary progress tracker এবং নতুন chat-এর handover document।** নতুন chat শুরু হলে কোনো code change করার আগে এই ফাইলটি এবং এখানে নির্দেশিত Build-History file পড়তে হবে। ব্যবহারকারীকে documentation update করার কথা আবার মনে করিয়ে দিতে বলা যাবে না।
+> এটি project dashboard এবং নতুন conversation-এর handover entry point। কাজ শুরুর আগে live GitHub state যাচাই করুন; stale documentation-কে live repository-এর চেয়ে বেশি authoritative ধরে নেবেন না।
 
 ## 1. Project identity
 
-- **Repository:** `teddypro1/Teddy-UI`
-- **Repository URL:** https://github.com/teddypro1/Teddy-UI
-- **Working branch:** `main` (এই project-এর documented workflow-তে শুধু `main` ব্যবহার করতে হবে)
-- **IDE:** CodeAssist
-- **App language / UI:** Kotlin, Jetpack Compose, Material 3
-- **Namespace:** `com.teddy.ui.design`
-- **Current source entry point:** `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt`
+- **Repository:** [teddypro1/Teddy-UI](https://github.com/teddypro1/Teddy-UI)
+- **Working branch:** main — user অনুমতি না দিলে অন্য branch নয়
+- **IDE / workflow:** CodeAssist + GitHub
+- **Language / UI:** Kotlin, Jetpack Compose, Material 3
+- **Namespace:** com.teddy.ui.design
+- **Current Activity:** app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt
+- **Documentation index:** [README](README.md)
 
-## 2. Current repository state
+## 2. Live repository baseline (2026-12-01)
 
-### Latest code commit (source baseline)
+- **Latest repository HEAD at this upgrade:** b4a0d1805c5928b588aca7224220d8382754f855
+- **HEAD message:** Add Teddy-UI master progress documentation
+- **Branch:** main
+- **Latest known app-code commit:** 48c71c35a5ff38c593061709101327be9b51d93c — First Commit
+- **Current source file blob:** 197b17b123c322400ebc99751ddad578250cf396
+- **Source observation:** MainActivity still shows Greeting("World"); Click Me implementation is not present.
+- **Build status:** No user-confirmed successful CodeAssist Build recorded.
+- **Device/Emulator status:** Not confirmed.
+- **Release status:** No release recorded.
 
-- **Message:** `First Commit`
-- **Commit SHA:** `48c71c35a5ff38c593061709101327be9b51d93c`
-- **Date:** 2026-12-01 11:46:11 UTC
-- **Observed source state:** Android app starter structure is present. `MainActivity.kt` currently displays `Greeting("World")` and includes Compose Preview functions.
+এই section upgrade commit-এর সময়কার verified snapshot। পরবর্তী commit-এর পর latest values update করতে হবে। নতুন chat-এ live main HEAD ও source পুনরায় inspect করতে হবে।
 
-### Documentation initialization commits
+## 3. Current project dashboard
 
-- `6ad0e74bc6f93513a65bf4139de6282793419f54` — added `docs/README.md`.
-- `07d1d6966fb27cb47f0b36a1968845daf3b97705` — added `docs/Build-History-01.md`.
+### Completed
+- [x] Repository, source tree ও current MainActivity inspect করা হয়েছে।
+- [x] প্রথম documentation set তৈরি হয়েছিল।
+- [x] Expanded documentation hub ও tracking framework তৈরি করা হচ্ছে।
 
-At the time this Master Documentation was initialized, the repository HEAD was `07d1d6966fb27cb47f0b36a1968845daf3b97705` on `main`. These documentation-only commits are not counted as app builds.
+### In progress / not verified
+- [ ] এই documentation upgrade-এর পর CodeAssist-এ Pull।
+- [ ] প্রথম meaningful app UI change implement করা।
+- [ ] CodeAssist Build verification।
+- [ ] Device/Emulator verification।
 
-### Build verification status
+### Next app task
+Starter Greeting screen-এ centered Click Me button:
+- Button text: Click Me
+- Tap করলে Toast: Hello from Teddy-UI!
+- Existing package ও Compose setup অক্ষুণ্ণ রাখা।
+- কাজ শেষে code commit, documentation sync, CodeAssist Pull, তারপর Build।
 
-**No confirmed successful CodeAssist Build is recorded yet.** The source baseline and documentation commits must not be described as successfully built unless the user confirms the corresponding CodeAssist Build result.
+## 4. Canonical documentation by subject
 
-## 3. Current progress
+| Concern | Canonical record |
+|---|---|
+| Current status / next task | This Master |
+| Every meaningful code change | [CHANGELOG](CHANGELOG.md) |
+| Feature status and acceptance | [FEATURES](FEATURES.md) |
+| Source structure and design | [ARCHITECTURE](ARCHITECTURE.md) |
+| Build and test evidence | [TESTING](TESTING.md) + [Build History](build-history/Build-History-01.md) |
+| Bugs and fixes | [BUGS](BUGS.md) |
+| Decisions and rationale | [DECISIONS](DECISIONS.md) |
+| Release/version record | [RELEASES](RELEASES.md) |
+| Commit/Pull/Build/Preview instructions | [DEVELOPMENT WORKFLOW](DEVELOPMENT_WORKFLOW.md) |
 
-- [x] Teddy-UI GitHub repository inspected.
-- [x] Current Android source tree and `MainActivity.kt` inspected.
-- [x] Documentation index created at `docs/README.md`.
-- [x] Build history file 01 created.
-- [ ] First meaningful UI implementation and its CodeAssist Build verification.
+Master-এ summary/status থাকবে; বিস্তারিত canonical file-এ থাকবে। অকারণে একই তথ্য duplicate করবেন না।
 
-## 4. Next planned work
+## 5. Tracking IDs and status vocabulary
 
-The next planned UI task carried forward from the project discussion is to replace the starter Greeting screen with a simple centered button:
+- Change ID: CHG-001, CHG-002 … প্রতিটি meaningful code change-এর জন্য।
+- Feature ID: FEAT-001, FEAT-002 …
+- Bug ID: BUG-001, BUG-002 …
+- Decision ID: ADR-001, ADR-002 …
+- Build number: successful build-এর global sequence; প্রতি history file-এ ১০টি।
+- Task ID (optional): TASK-001 … বড় task/epic-এর জন্য।
 
-- Button label: `Click Me`
-- On click: show Toast text `Hello from Teddy-UI!`
-- Implement in the existing `MainActivity.kt` path and preserve the package `com.teddy.ui.design`.
-- Use the existing Kotlin + Jetpack Compose + Material 3 project setup.
+Status:
+- Work: Planned / In Progress / Implemented / Blocked / Deferred
+- Verification: Not Run / Pending User / Passed / Failed / Not Applicable
+- Feature: Planned / In Progress / Implemented-Unverified / Verified / Deprecated
+- Bug: Open / Investigating / Fixed-Unverified / Verified / Won't Fix
 
-This is the next planned task, not a completed implementation. After the source change, create a focused commit on `main`, then ask the user to Pull/Build in CodeAssist and report the result.
+Implemented মানেই Verified নয়। Code commit হলেই Feature Verified বা Build Passed হয় না।
 
-## 5. Build definition and history rules
+## 6. Commit and verification rules
 
-For this project, a **Build History entry** means a meaningful code-change commit followed by a successful CodeAssist Build, with that success explicitly confirmed by the user. A commit alone is not a successful build.
+1. প্রতিটি meaningful app code change focused commit পাবে এবং Change ID থাকবে।
+2. Code commit-এর পর docs sync commit হবে—Changelog, Master ও প্রভাবিত Feature/Architecture/Bug/Test record update করে। Code SHA এবং docs SHA আলাদা করে লিখতে হবে।
+3. প্রতিটি commit-এর পর CodeAssist-এ Pull করতে user-কে বলতে হবে।
+4. Pull-এর পর change type অনুযায়ী সঠিক action:
+   - Kotlin/UI/resource/manifest/dependency/build-config পরিবর্তন → CodeAssist Build; UI হলে Build সফল হওয়ার পর Live Preview বা device run।
+   - শুধু documentation/Markdown → Pull করে document review; app Build দরকার নেই।
+   - Preview-only UI iteration, যেখানে নতুন code commit নেই এবং project আগে build হয়েছে → Live Preview; Preview error হলে Build।
+   - Build system/dependency/manifest/resource/Kotlin source change হলে Live Preview একা যথেষ্ট নয়; Build আবশ্যক।
+5. User যা নিশ্চিত করেছেন শুধু সেটুকুই Passed লিখুন। GitHub commit দেখে CodeAssist Build/Preview হয়েছে ধরে নেবেন না।
+6. Build fail হলে error/log, affected commit, fix ও retest নথিভুক্ত করুন; সফল Build History-তে গণনা নয়।
+7. Device test, Emulator test, Compose Preview এবং Build আলাদা evidence।
+8. Docs-only commit Build History-তে গণনা হবে না।
 
-1. Keep one file for every 10 confirmed successful builds: `Build-History-01.md`, `Build-History-02.md`, `Build-History-03.md`, and so on.
-2. Each entry must be detailed: build number, date, commit message and SHA, changed files, purpose, implementation details, user-confirmed Build result, Preview/device verification state, known limitations, and next steps.
-3. Never invent or assume Build success. Until user confirmation, mark it **Pending user confirmation** and do not count it among the 10 successful builds.
-4. Failed builds may be noted as failed/pending context in the Master Documentation when useful, but must not be counted as successful Build History entries.
-5. Once a Build-History file contains 10 successful entries, stop adding entries to it. Create the next numbered file and update the current-history link in this Master Documentation and `docs/README.md`.
-6. Keep the Master Documentation's latest code commit, current status, next plan, and current Build-History link accurate.
+## 7. Build History policy
 
-## 6. Mandatory assistant workflow for every future chat
+প্রতি history file-এ সর্বোচ্চ ১০টি user-confirmed successful app build থাকবে। Current file: [Build-History-01](build-history/Build-History-01.md), এখন 0/10।
 
-**এই নির্দেশনাগুলো স্থায়ী project workflow হিসেবে মানতে হবে:**
+একটি entry-র জন্য দরকার: meaningful code commit/SHA, CodeAssist Build success-এর user confirmation, changed files, purpose, implementation summary, date/number, Preview/device status, known issue ও next step।
 
-1. Before editing code, read this `docs/MASTER_DOCUMENTATION.md`, `docs/README.md`, the current Build-History file, and inspect the live GitHub `main` HEAD plus relevant source files.
-2. Work only on `main`; do not create or switch to another branch unless the user explicitly changes this rule.
-3. Make focused changes. Do not overwrite unrelated user work or assume an old source path is still current.
-4. After every meaningful code commit, update this Master Documentation with the new code commit SHA/message, changed files, current Build status (`Pending user confirmation` until confirmed), and next plan. Do not wait for a later chat to do this.
-5. Ask the user to Pull and Build in CodeAssist when a build is needed. Do not claim to have run a CodeAssist Build; GitHub access does not expose the user's IDE Build result.
-6. When the user confirms Build Successful, update the current `Build-History-XX.md` with the full entry and update this Master Documentation's latest confirmed build/status. If the user reports a failure, record the failure/pending state in the Master Documentation and fix it before treating the change as successful.
-7. After documentation writes, verify the committed file contents and latest GitHub commit. Never report a write as complete without checking the result.
-8. Documentation-only commits do not count as app builds and must not be added as successful Build History entries.
-9. Do not store passwords, access tokens, private keys, keystore passwords, or other secrets in repository documentation.
-10. Preserve the user's requested language preference: normally communicate in Bangla, using English technical terms where useful.
+Failed/pending attempt [TESTING.md](TESTING.md)-এ থাকবে। ১০টি পূর্ণ হলে next numbered file তৈরি করে README ও Master link update করুন।
 
-## 7. Current Build-History file
+## 8. Mandatory handover checklist for every new chat
 
-[Build-History-01.md](Build-History-01.md) — currently 0/10 confirmed successful builds.
+কাজ শুরুর আগে:
+1. এই Master, README, Development Workflow, Changelog, Features, current Build History পড়ুন।
+2. Live GitHub main HEAD, recent commits, tree এবং relevant source inspect করুন।
+3. Docs বনাম live code mismatch হলে live source-কে সত্য ধরে docs reconcile করুন।
+4. Existing IDs, pending changes, user feedback, Build/Test status ও next task বুঝুন।
+5. Scope ছোট রাখুন; unrelated user code overwrite করবেন না।
 
-## 8. Documentation structure
+কাজের পর:
+1. Changed files ও diff যাচাই করুন।
+2. Code commit ও documentation sync commit তৈরি করুন (যেখানে প্রযোজ্য)।
+3. SHA, commit message, Change ID, Feature status ও next task লিখুন।
+4. CodeAssist Pull নির্দেশ দিন।
+5. Change অনুযায়ী Build অথবা Live Preview/device verification নির্দেশ দিন।
+6. User confirmation না পাওয়া পর্যন্ত verification Pending রাখুন।
+7. GitHub-এ final docs ও HEAD fetch করে যাচাই করুন।
 
-```text
-docs/
-├── README.md
-├── MASTER_DOCUMENTATION.md
-└── Build-History-01.md
-```
+## 9. Additional quality gates
 
-এই structure বড় হলে নতুন history files একই `docs/` folder-এ sequential numbering অনুযায়ী যোগ হবে।
+- **No silent scope creep:** নতুন feature/dependency যোগের আগে goal ও impact যাচাই করুন।
+- **Dependency discipline:** version, reason, compatibility ও build result নথিভুক্ত করুন।
+- **Security:** token, password, keystore, signing key বা private data docs/commit-এ নয়। Secret leak হলে credential rotate করতে হবে।
+- **Data safety:** storage/network/auth change-এ failure, offline, permission ও data-loss scenario বিবেচনা করুন।
+- **Accessibility:** interactive UI-তে semantics, content description, touch target, contrast ও font scaling বিবেচনা করুন।
+- **Responsive UI:** screen size, orientation ও system bars প্রাসঙ্গিক হলে যাচাই করুন।
+- **Regression awareness:** shared component/navigation বদলালে পুরোনো feature পুনরায় পরীক্ষা করুন।
+- **No fabricated evidence:** Build/test/release/security claim evidence-ভিত্তিক হবে।
+- **Reversible changes:** বড় refactor-এর আগে risk, rollback ও migration impact নথিভুক্ত করুন।
+
+## 10. History and immediate next action
+
+Initial app source baseline: First Commit, SHA 48c71c35a5ff38c593061709101327be9b51d93c। Initial docs commits: 6ad0e74, 07d1d69, b4a0d18 (পূর্ণ SHA Git history-তে)। এগুলো documentation commits, app build নয়।
+
+**Immediate next action:** এই documentation commit CodeAssist-এ Pull করুন। এটি docs-only—Build দরকার নেই; updated Markdown documents review করুন। পরবর্তী app task centered Click Me + Toast implementation; সেটির পরে Build আবশ্যক।

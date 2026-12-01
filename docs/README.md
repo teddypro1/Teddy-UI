@@ -1,14 +1,29 @@
-# Teddy-UI Documentation
+# Teddy-UI Documentation Hub
 
-এই folder-এ Teddy-UI project-এর progress, commit context এবং successful build history সংরক্ষণ করা হয়।
+এই folder হলো Teddy-UI-এর project memory ও engineering record। প্রথমে [Master Documentation](MASTER_DOCUMENTATION.md) পড়ুন; সেটি বর্তমান অবস্থা ও পরবর্তী কাজ দেখায়।
 
-## মূল নথি
+## Documentation map
 
-- [Master Documentation](MASTER_DOCUMENTATION.md) — সর্বশেষ code commit, confirmed build, পরবর্তী পরিকল্পনা এবং documentation update protocol।
-- [Build History 01](Build-History-01.md) — প্রথম ১০টি confirmed successful build-এর বিস্তারিত history।
+| File | কী পাওয়া যাবে |
+|---|---|
+| [Master Documentation](MASTER_DOCUMENTATION.md) | Project dashboard, latest commits, current status, next task, handover |
+| [Development Workflow](DEVELOPMENT_WORKFLOW.md) | Task, commit, Pull, Build/Preview এবং documentation sync |
+| [Changelog](CHANGELOG.md) | প্রতিটি meaningful code change-এর chronological record |
+| [Feature Registry](FEATURES.md) | Feature status, acceptance criteria ও source files |
+| [Architecture](ARCHITECTURE.md) | Source tree ও technical design |
+| [Testing Strategy](TESTING.md) | Build, Preview, device test ও evidence |
+| [Bug Tracker](BUGS.md) | Bug, reproduction, fix ও verification |
+| [Decision Log](DECISIONS.md) | Technical/product decision ও rationale |
+| [Release History](RELEASES.md) | Version, release readiness ও published release |
+| [Build History 01](build-history/Build-History-01.md) | প্রথম ১০টি confirmed successful app build |
 
-## নিয়ম
+## Ground rules
 
-নতুন chat শুরু হলে কাজের আগে Master Documentation এবং সেখানে নির্দেশিত current Build-History file পড়তে হবে। প্রতিটি code change-এর পর commit এবং CodeAssist Build status যাচাই করতে হবে। Build সফল হওয়ার user confirmation না পাওয়া পর্যন্ত কোনো change-কে successful build হিসেবে নথিভুক্ত করা যাবে না।
+1. GitHub source/commit হলো code-এর source of truth; docs হলো ব্যাখ্যা, পরিকল্পনা ও verification record।
+2. Evidence ছাড়া কোনো কাজ complete, Build successful, test passed বা release published বলা যাবে না।
+3. প্রতিটি meaningful code commit-এর পর Changelog ও প্রাসঙ্গিক register sync করতে হবে।
+4. প্রতিটি commit-এর পর CodeAssist Pull করতে হবে; এরপর change অনুযায়ী Build বা Live Preview বেছে নিতে হবে। [Workflow](DEVELOPMENT_WORKFLOW.md) দেখুন।
+5. নতুন chat-এ কাজের আগে Master, Workflow, Changelog, Features, current Build History ও সংশ্লিষ্ট source পড়তে হবে।
+6. পুরোনো record মুছবেন না; ভুল হলে correction note যোগ করুন। Change/Feature/Bug/Decision ID স্থায়ী reference।
 
-প্রতি Build-History file-এ সর্বোচ্চ ১০টি confirmed successful build থাকবে। ১০টি পূর্ণ হলে পরেরটি Build-History-02.md, তারপর Build-History-03.md—এভাবে তৈরি হবে।
+প্রতি Build-History file-এ ১০টি confirmed successful build থাকবে। পরবর্তী ফাইলগুলো build-history/Build-History-02.md, 03.md ইত্যাদি হবে।
