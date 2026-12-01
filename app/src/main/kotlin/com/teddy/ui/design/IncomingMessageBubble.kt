@@ -186,8 +186,13 @@ private fun MessageWithTimestamp(
         }
 
         val timestampX = contentWidth - timestampPlaceable.width
+        // WhatsApp's compact timestamp sits slightly lower than the message
+        // glyphs on the final visual line. Keep this as a placement-only offset:
+        // it must not affect the message's line breaking or final-word position.
+        val inlineTimestampDrop = if (timestampFits) 2.dp.roundToPx() else 0
         val timestampY = if (timestampFits) {
-            (lastLineBottom.toInt() - timestampPlaceable.height).coerceAtLeast(0)
+            (lastLineBottom.toInt() - timestampPlaceable.height + inlineTimestampDrop)
+                .coerceAtLeast(0)
         } else {
             messagePlaceable.height
         }
