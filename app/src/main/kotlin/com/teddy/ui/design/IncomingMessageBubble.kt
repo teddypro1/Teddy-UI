@@ -3,6 +3,7 @@ package com.teddy.ui.design
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -13,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.sp
 /**
  * Customizable incoming message bubble with a visible, outward-facing top-left tail.
  *
+ * The bubble's maximum width adapts to the bounded width supplied by its parent.
  * The text remains a native Compose Text. Only the bubble silhouette is custom-shaped.
  */
 @Composable
@@ -40,7 +41,6 @@ fun IncomingMessageBubble(
     backgroundColor: Color? = null,
     textColor: Color? = null,
     timestampColor: Color? = null,
-    maxWidth: Dp = 520.dp,
     cornerRadius: Dp = 16.dp,
     tailWidth: Dp = 14.dp,
     tailHeight: Dp = 17.dp,
@@ -73,36 +73,48 @@ fun IncomingMessageBubble(
         )
     }
 
-    Box(
-        modifier = modifier
-            .widthIn(max = maxWidth)
-            .background(
-                color = bubbleColor,
-                shape = bubbleShape
-            )
-            .padding(
-                // Reserve space for the tail so message text starts inside the body.
-                start = horizontalPadding + tailWidth,
-                top = verticalPadding,
-                end = horizontalPadding,
-                bottom = verticalPadding
-            )
-    ) {
-        Column {
-            Text(
-                text = message,
-                color = messageColor,
-                style = TextStyle(
-                    fontSize = 14.sp,
-                    lineHeight = 16.sp
+    // Measure the usable width supplied by the parent chat area rather than
+    // relying on a fixed device-independent width.
+    BoxWithConstraints(modifier = modifier) {
+        val bubbleWidthFraction = when {
+            maxWidth < 600.dp -> 0.88f
+            maxWidth < 840.dp -> 0.72f
+            maxWidth < 1200.dp -> 0.60f
+            else -> 0.52f
+        }
+        val responsiveMaxWidth = maxWidth * bubbleWidthFraction
+
+        Box(
+            modifier = Modifier
+                .widthIn(max = responsiveMaxWidth)
+                .background(
+                    color = bubbleColor,
+                    shape = bubbleShape
                 )
-            )
-            Text(
-                text = timestamp,
-                modifier = Modifier.align(Alignment.End),
-                color = timeColor,
-                style = TextStyle(fontSize = 11.sp)
-            )
+                .padding(
+                    // Reserve space for the tail so message text starts inside the body.
+                    start = horizontalPadding + tailWidth,
+                    top = verticalPadding,
+                    end = horizontalPadding,
+                    bottom = verticalPadding
+                )
+        ) {
+            Column {
+                Text(
+                    text = message,
+                    color = messageColor,
+                    style = TextStyle(
+                        fontSize = 14.sp,
+                        lineHeight = 16.sp
+                    )
+                )
+                Text(
+                    text = timestamp,
+                    modifier = Modifier.align(Alignment.End),
+                    color = timeColor,
+                    style = TextStyle(fontSize = 11.sp)
+                )
+            }
         }
     }
 }
