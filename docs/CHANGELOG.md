@@ -39,5 +39,5 @@
 ### DOC-002 — Documentation system expansion
 - **Date:** 2026-12-01
 - **Summary:** Master dashboard, change/feature/bug/decision tracking, architecture, testing, release records and Pull → Build/Preview workflow introduced. Build History moved under docs/build-history/.
-- **Commit SHA:** To be filled after commit.
+- **Commit SHA:** 6980261f0e984e5e8aa74b1214ff5a3eae4b4fac — Expand project documentation and change tracking system.
 - **Verification:** GitHub docs/tree verification; app Build Not Applicable.
