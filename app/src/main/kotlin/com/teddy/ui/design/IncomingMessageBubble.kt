@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
@@ -98,7 +99,7 @@ fun IncomingMessageBubble(
             )
             Text(
                 text = timestamp,
-                modifier = Modifier.align(Alignment.End),
+                modifier = Modifier.align(Alignment.End).offset(y = 4.dp),
                 color = timeColor,
                 style = TextStyle(fontSize = 11.sp)
             )
