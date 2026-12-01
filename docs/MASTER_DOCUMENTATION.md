@@ -14,7 +14,8 @@
 
 ## 2. Live repository baseline (2026-12-01)
 
-- **Latest repository HEAD at this upgrade:** b4a0d1805c5928b588aca7224220d8382754f855
+- **Repository HEAD immediately before this documentation upgrade:** b4a0d1805c5928b588aca7224220d8382754f855
+- **Documentation upgrade commit:** 6980261f0e984e5e8aa74b1214ff5a3eae4b4fac — Expand project documentation and change tracking system
 - **HEAD message:** Add Teddy-UI master progress documentation
 - **Branch:** main
 - **Latest known app-code commit:** 48c71c35a5ff38c593061709101327be9b51d93c — First Commit
