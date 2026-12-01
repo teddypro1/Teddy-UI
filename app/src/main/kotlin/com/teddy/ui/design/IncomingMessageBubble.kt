@@ -40,12 +40,12 @@ fun IncomingMessageBubble(
     backgroundColor: Color? = null,
     textColor: Color? = null,
     timestampColor: Color? = null,
-    maxWidth: Dp = 320.dp,
+    maxWidth: Dp = 520.dp,
     cornerRadius: Dp = 16.dp,
     tailWidth: Dp = 14.dp,
     tailHeight: Dp = 17.dp,
-    horizontalPadding: Dp = 12.dp,
-    verticalPadding: Dp = 9.dp
+    horizontalPadding: Dp = 7.dp,
+    verticalPadding: Dp = 5.dp
 ) {
     val isDark = isSystemInDarkTheme()
 
@@ -94,12 +94,12 @@ fun IncomingMessageBubble(
                 color = messageColor,
                 style = TextStyle(
                     fontSize = 14.sp,
-                    lineHeight = 20.sp
+                    lineHeight = 16.sp
                 )
             )
             Text(
                 text = timestamp,
-                modifier = Modifier.align(Alignment.End).offset(y = 4.dp),
+                modifier = Modifier.align(Alignment.End),
                 color = timeColor,
                 style = TextStyle(fontSize = 11.sp)
             )
@@ -195,7 +195,7 @@ internal fun IncomingBubbleDemoScreen() {
             .fillMaxSize()
             .background(chatBackground)
             .safeDrawingPadding()
-            .padding(16.dp),
+            .padding(20.dp),
         contentAlignment = Alignment.TopStart
     ) {
         Column {
