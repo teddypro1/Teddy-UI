@@ -134,7 +134,7 @@ class IncomingBubbleShape(
             cornerRadius.toPx()
         }.coerceAtMost(minOf(bodyWidth, size.height) / 2f)
 
-        val tailTipY = with(density) { 2.dp.toPx() }
+        val tailTipY = 0f
 
         val path = Path().apply {
             // Top edge of the body.
