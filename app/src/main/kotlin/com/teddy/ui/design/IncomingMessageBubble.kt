@@ -1,0 +1,266 @@
+package com.teddy.ui.design
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+/**
+ * Customizable incoming message bubble with a visible, outward-facing top-left tail.
+ *
+ * The text remains a native Compose Text. Only the bubble silhouette is custom-shaped.
+ */
+@Composable
+fun IncomingMessageBubble(
+    message: String,
+    timestamp: String,
+    modifier: Modifier = Modifier,
+    backgroundColor: Color? = null,
+    textColor: Color? = null,
+    timestampColor: Color? = null,
+    maxWidth: Dp = 320.dp,
+    cornerRadius: Dp = 16.dp,
+    tailWidth: Dp = 14.dp,
+    tailHeight: Dp = 17.dp,
+    horizontalPadding: Dp = 12.dp,
+    verticalPadding: Dp = 9.dp
+) {
+    val isDark = isSystemInDarkTheme()
+
+    val bubbleColor = backgroundColor ?: if (isDark) {
+        Color(0xFF202C33)
+    } else {
+        Color.White
+    }
+    val messageColor = textColor ?: if (isDark) {
+        Color(0xFFE9EDEF)
+    } else {
+        Color(0xFF111B21)
+    }
+    val timeColor = timestampColor ?: if (isDark) {
+        Color(0xFF8696A0)
+    } else {
+        Color(0xFF667781)
+    }
+
+    val bubbleShape = remember(cornerRadius, tailWidth, tailHeight) {
+        IncomingBubbleShape(
+            cornerRadius = cornerRadius,
+            tailWidth = tailWidth,
+            tailHeight = tailHeight
+        )
+    }
+
+    val messageWithTime = buildAnnotatedString {
+        append(message)
+        append("  ")
+        withStyle(
+            SpanStyle(
+                color = timeColor,
+                fontSize = 11.sp
+            )
+        ) {
+            append(timestamp)
+        }
+    }
+
+    Box(
+        modifier = modifier
+            .widthIn(max = maxWidth)
+            .background(
+                color = bubbleColor,
+                shape = bubbleShape
+            )
+            .padding(
+                // Reserve space for the tail so message text starts inside the body.
+                start = horizontalPadding + tailWidth,
+                top = verticalPadding,
+                end = horizontalPadding,
+                bottom = verticalPadding
+            )
+    ) {
+        Text(
+            text = messageWithTime,
+            color = messageColor,
+            style = TextStyle(
+                fontSize = 14.sp,
+                lineHeight = 20.sp
+            )
+        )
+    }
+}
+
+/**
+ * Creates one continuous silhouette: rounded message body plus a tail that
+ * visibly protrudes from the TOP-LEFT. The tail is part of the Shape bounds.
+ */
+class IncomingBubbleShape(
+    private val cornerRadius: Dp = 16.dp,
+    private val tailWidth: Dp = 14.dp,
+    private val tailHeight: Dp = 17.dp
+) : Shape {
+
+    override fun createOutline(
+        size: Size,
+        layoutDirection: LayoutDirection,
+        density: Density
+    ): Outline {
+        val tailW = with(density) {
+            tailWidth.toPx()
+        }.coerceIn(1f, size.width / 3f)
+
+        val tailH = with(density) {
+            tailHeight.toPx()
+        }.coerceIn(1f, size.height * 0.7f)
+
+        val bodyWidth = (size.width - tailW).coerceAtLeast(1f)
+        val radius = with(density) {
+            cornerRadius.toPx()
+        }.coerceAtMost(minOf(bodyWidth, size.height) / 2f)
+
+        val tailTipY = with(density) { 2.dp.toPx() }
+
+        val path = Path().apply {
+            // Top edge of the body.
+            moveTo(tailW + radius, 0f)
+            lineTo(size.width - radius, 0f)
+
+            // Top-right corner and right edge.
+            quadraticTo(size.width, 0f, size.width, radius)
+            lineTo(size.width, size.height - radius)
+
+            // Bottom-right and bottom-left corners.
+            quadraticTo(
+                size.width,
+                size.height,
+                size.width - radius,
+                size.height
+            )
+            lineTo(tailW + radius, size.height)
+            quadraticTo(
+                tailW,
+                size.height,
+                tailW,
+                size.height - radius
+            )
+
+            // Left side of the message body, flowing outward into the tail.
+            lineTo(tailW, tailH + radius * 0.35f)
+            cubicTo(
+                tailW,
+                tailH * 0.70f,
+                tailW * 0.60f,
+                tailTipY,
+                0f,
+                tailTipY
+            )
+
+            // Curved upper edge of the tail joins the body's top-left corner.
+            cubicTo(
+                tailW * 0.30f,
+                tailTipY,
+                tailW * 0.58f,
+                0f,
+                tailW + radius,
+                0f
+            )
+            close()
+        }
+
+        return Outline.Generic(path)
+    }
+}
+
+@Composable
+internal fun IncomingBubbleDemoScreen() {
+    val isDark = isSystemInDarkTheme()
+    val chatBackground = if (isDark) {
+        Color(0xFF0B141A)
+    } else {
+        Color(0xFFEFEAE2)
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(chatBackground)
+            .safeDrawingPadding()
+            .padding(16.dp),
+        contentAlignment = Alignment.TopStart
+    ) {
+        Column {
+            IncomingMessageBubble(
+                message = "Hello! Welcome to Teddy-UI 👋\nThis is our first WhatsApp-style incoming message bubble.",
+                timestamp = "10:45 AM"
+            )
+        }
+    }
+}
+
+@Preview(
+    name = "Incoming Bubble - Light",
+    showBackground = true,
+    backgroundColor = 0xFFEFEAE2
+)
+@Composable
+private fun IncomingMessageBubbleLightPreview() {
+    Box(
+        modifier = Modifier
+            .background(Color(0xFFEFEAE2))
+            .padding(16.dp)
+    ) {
+        IncomingMessageBubble(
+            message = "Hello! Welcome to Teddy-UI 👋\nThis is our first WhatsApp-style incoming message bubble.",
+            timestamp = "10:45 AM",
+            backgroundColor = Color.White,
+            textColor = Color(0xFF111B21),
+            timestampColor = Color(0xFF667781)
+        )
+    }
+}
+
+@Preview(
+    name = "Incoming Bubble - Dark",
+    showBackground = true,
+    backgroundColor = 0xFF0B141A
+)
+@Composable
+private fun IncomingMessageBubbleDarkPreview() {
+    Box(
+        modifier = Modifier
+            .background(Color(0xFF0B141A))
+            .padding(16.dp)
+    ) {
+        IncomingMessageBubble(
+            message = "Hello! Welcome to Teddy-UI 👋\nThis is our first WhatsApp-style incoming message bubble.",
+            timestamp = "10:45 AM",
+            backgroundColor = Color(0xFF202C33),
+            textColor = Color(0xFFE9EDEF),
+            timestampColor = Color(0xFF8696A0)
+        )
+    }
+}
