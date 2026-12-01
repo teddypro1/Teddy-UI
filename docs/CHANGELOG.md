@@ -67,7 +67,7 @@
 - **Changed file:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`.
 - **Implementation:** Replaced the tail's upper cubic segment with a straight Path line; changed the inner content to a Column with message Text followed by end-aligned timestamp Text. No new dependency.
 - **Related:** FEAT-003, ADR-005.
-- **Code commit:** `4e334445bc11a9c4bcf278e27d483ae8d02e1997` — CHG-003 Straighten tail top edge and anchor timestamp bottom-right.
+- **Code commit:** `4e334445bc11a9c4bcf278e27d483ae8d02e1997` and `47459a4961572399572fecbb4cb3b0eccfcf34b5` — CHG-003 Straighten tail top edge and anchor it exactly to the bubble top; place timestamp bottom-right.
 - **Build / Preview / Device:** CHG-003 Build pending; Preview and device not confirmed.
 - **Status:** Implemented-Unverified; Pull → Build → inspect straight tail edge and bottom-right timestamp.
 
