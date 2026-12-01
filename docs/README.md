@@ -15,9 +15,12 @@
 | [Bug Tracker](BUGS.md) | Bug, reproduction, fix ও verification |
 | [Decision Log](DECISIONS.md) | Technical/product decision ও rationale |
 | [Release History](RELEASES.md) | Version, release readiness ও published release |
+| [Security & Privacy](SECURITY.md) | Public repository hygiene, secret handling ও commit identity privacy |
 | [Build History 01](build-history/Build-History-01.md) | প্রথম ১০টি confirmed successful app build |
 
 ## Ground rules
+
+0. Repository Public হলে tracked files, documentation ও commit metadata-কে public ধরে নিন; secret বা ব্যক্তিগত তথ্য commit করবেন না। [Security & Privacy](SECURITY.md) অনুসরণ করুন।
 
 1. GitHub source/commit হলো code-এর source of truth; docs হলো ব্যাখ্যা, পরিকল্পনা ও verification record।
 2. Evidence ছাড়া কোনো কাজ complete, Build successful, test passed বা release published বলা যাবে না।
