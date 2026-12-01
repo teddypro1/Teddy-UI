@@ -7,7 +7,7 @@ Build, Compose Preview, device execution এবং automated tests আলাদ�
 | Layer | Status | Evidence |
 |---|---|---|
 | GitHub source commit | Passed | CHG-001 commits `5e16e9c` and `be947f5`; latest source fetched and inspected |
-| CodeAssist Build | Passed (user-confirmed) | User confirmed successful Build for CHG-001; CHG-002 is a later source change and still requires Build |
+| CodeAssist Build | Passed (user-confirmed) | Build #1: CHG-001; Build #2: CHG-002, exact tested HEAD `c301888575a136b0a476c7757291ddd4664e4ecc`. CHG-003 is newer and awaits Build |
 | Compose Live Preview | Not confirmed | No user report |
 | Emulator / physical device | Not confirmed | No user report |
 | Automated tests | Not established | No test suite confirmed |
