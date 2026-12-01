@@ -54,9 +54,22 @@
 - **Implementation:** Native Compose Text/layout; custom Shape/Path only for the combined bubble body and outward top-left tail. Start padding reserves the tail area. No new dependency.
 - **Related:** FEAT-003, ADR-005, ADR-006.
 - **Code commit:** `24fe10251497082620f37d1192d39c473f7abb0b` — CHG-002 Move incoming bubble to dedicated file and fix top-left tail.
-- **Documentation sync:** See latest Documentation sync commit in Master Documentation.
-- **Build / Preview / Device:** CHG-002 Build pending; CHG-001 Build #1 was successful but does not verify this correction.
-- **Status:** Implemented-Unverified; Pull → Build → visual verification pending.
+- **Documentation sync:** DOC-008 (Build #2 and CHG-003 update).
+- **Build:** Build #2 successful (user-confirmed) for exact tested HEAD `c301888575a136b0a476c7757291ddd4664e4ecc`.
+- **Preview / Device:** Not confirmed.
+- **Status:** Implemented and Build-tested; visual verification of tail remains user feedback.
+
+### CHG-003 — Straight tail upper edge and bottom-right timestamp
+- **Date:** 2026-12-01
+- **Type:** UI / Fix
+- **Reason:** User confirmed CHG-002 Build success and requested a straight, unbent upper tail edge plus timestamp at the bubble's bottom-right rather than inline after the final message line.
+- **Previous → new:** Tail's upper boundary was curved; it is now a straight horizontal edge level with the bubble top. Timestamp was appended to the message's annotated text; it is now a separate native Compose Text aligned to the end beneath the message.
+- **Changed file:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`.
+- **Implementation:** Replaced the tail's upper cubic segment with a straight Path line; changed the inner content to a Column with message Text followed by end-aligned timestamp Text. No new dependency.
+- **Related:** FEAT-003, ADR-005.
+- **Code commit:** `4e334445bc11a9c4bcf278e27d483ae8d02e1997` — CHG-003 Straighten tail top edge and anchor timestamp bottom-right.
+- **Build / Preview / Device:** CHG-003 Build pending; Preview and device not confirmed.
+- **Status:** Implemented-Unverified; Pull → Build → inspect straight tail edge and bottom-right timestamp.
 
 ## Documentation / workflow history
 
