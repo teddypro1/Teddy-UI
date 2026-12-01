@@ -198,8 +198,8 @@ private fun MessageWithTimestamp(
             messagePlaceable.height + timestampPlaceable.height
         }
 
-        val layoutWidth = constraints.constrainWidth(contentWidth)
-        val layoutHeight = constraints.constrainHeight(contentHeight)
+        val layoutWidth = contentWidth.coerceIn(constraints.minWidth, constraints.maxWidth)
+        val layoutHeight = contentHeight.coerceIn(constraints.minHeight, constraints.maxHeight)
 
         layout(layoutWidth, layoutHeight) {
             messagePlaceable.placeRelative(0, 0)
