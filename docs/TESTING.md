@@ -7,7 +7,7 @@ Build, Compose Preview, device execution এবং automated tests আলাদ�
 | Layer | Status | Evidence |
 |---|---|---|
 | GitHub source commit | Passed | CHG-001 commits `5e16e9c` and `be947f5`; latest source fetched and inspected |
-| CodeAssist Build | Passed (user-confirmed) for historical builds; latest pending | Build #1: CHG-001; Build #2: CHG-002, exact tested HEAD `c301888575a136b0a476c7757291ddd4664e4ecc`. CHG-004 is newer and awaits Build |
+| CodeAssist Build | Passed (user-confirmed) for historical builds; CHG-005 pending | Build #1: CHG-001; Build #2: CHG-002, exact tested HEAD `c301888575a136b0a476c7757291ddd4664e4ecc`. CHG-004 is newer and awaits Build |
 | Compose Live Preview | Not confirmed | No user report |
 | Emulator / physical device | Not confirmed | No user report |
 | Automated tests | Not established | No test suite confirmed |
@@ -53,3 +53,17 @@ Initial documentation upgrade-এর সময় কোনো failed বা succes
 3. Tested commit অজানা হলে uncertainty লিখুন।
 4. Preview render APK build বা runtime behavior প্রমাণ করে না।
 5. Verification method প্রযোজ্য না হলে Not Applicable ও কারণ লিখুন।
+
+
+### CHG-005 — Timestamp final-line layout attempt
+- **Source commit:** `cb79ee33c47b3c86418bca1842d0ae4528c9971b`
+- **CodeAssist Pull:** Pending user
+- **CodeAssist Build:** Pending User
+- **Compose Live Preview:** Not Run / Not confirmed
+- **Device / Emulator:** Not Run / Not confirmed
+- **Scenarios to inspect after Build:**
+  1. Short one-line message where timestamp fits beside the final line.
+  2. Multi-line message where timestamp fits after the final word.
+  3. Multi-line message where some horizontal space remains but is insufficient for the complete timestamp; timestamp should move below while the final message word stays on its original line.
+  4. Confirm the additional timestamp line increases bubble height and remains right-aligned.
+- **Expected constraint:** Timestamp placement must not change message word wrapping.

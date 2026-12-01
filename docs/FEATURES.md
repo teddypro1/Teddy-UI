@@ -36,20 +36,21 @@
 - **Status:** Implemented-Unverified
 - **Purpose:** একটি reusable ও user-customizable Incoming Message Bubble তৈরি করা, যা WhatsApp-এর classic received-message appearance অনুসরণ করে।
 - **Source:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`; demo and previews are in the same file. MainActivity is only the host.
-- **Behavior:** Bubble body থেকে বাইরে বের হওয়া top-left tail; tail-এর upper edge bubble top-এর সঙ্গে straight; rounded body; native message text এবং আলাদা bottom-right timestamp; system Light/Dark default colors; long text wrapping.
+- **Behavior:** Bubble body থেকে বাইরে বের হওয়া top-left tail; tail-এর upper edge bubble top-এর সঙ্গে straight; rounded body; native message text এবং adaptive final-line timestamp; system Light/Dark default colors; long text wrapping.
 - **Acceptance criteria:**
   1. Bubble-এর Tail top-left-এ থাকবে, body bounds-এর বাইরে দৃশ্যমানভাবে protrude করবে এবং Body-এর সঙ্গে একটানা Shape হবে.
   2. Message ও timestamp native Compose Text হিসেবে render হবে।
-  3. Message content parent chat-area width থেকে responsive maximum width পাবে; short message natural width-এ থাকবে এবং দীর্ঘ message সেই সীমায় wrap করবে।
-  4. Light ও Dark color variants থাকবে।
-  5. Corner radius, tail dimensions, padding ও colors function parameters থেকে পরিবর্তনযোগ্য হবে; maximum width fixed Dp নয়, parent width অনুযায়ী adaptive হবে।
-  6. সব app implementation একটিমাত্র `.kt` ফাইলে থাকবে; নতুন dependency লাগবে না।
-  7. CodeAssist Build, Preview এবং device verification সফল হলে তবেই Verified হবে।
-- **Related:** CHG-001, CHG-004, ADR-005, ADR-007.
-- **Build:** Build #1 (CHG-001) and Build #2 (CHG-002) successful (user-confirmed). CHG-003 is the current source update and requires a new Build.
+  3. Message নিজের available width অনুযায়ী timestamp ছাড়াই wrap হবে; timestamp শেষ visual line-এর অবশিষ্ট জায়গায় পুরোটা ধরলে সেখানেই বসবে, না ধরলে একাই নতুন right-aligned line-এ যাবে। Timestamp-এর কারণে message-এর শব্দ নতুন line-এ সরে যাবে না।
+  4. Message content parent chat-area width থেকে responsive maximum width পাবে; short message natural width-এ থাকবে এবং দীর্ঘ message সেই সীমায় wrap করবে।
+  5. Light ও Dark color variants থাকবে.
+  6. Corner radius, tail dimensions, padding ও colors function parameters থেকে পরিবর্তনযোগ্য হবে; maximum width fixed Dp নয়, parent width অনুযায়ী adaptive হবে.
+  7. সব app implementation একটিমাত্র `.kt` ফাইলে থাকবে; নতুন dependency লাগবে না।
+  8. CodeAssist Build, Preview এবং device verification সফল হলে তবেই Verified হবে.
+- **Related:** CHG-001, CHG-004, CHG-005, ADR-005, ADR-007, ADR-008.
+- **Build:** Build #1 (CHG-001) and Build #2 (CHG-002) successful (user-confirmed). CHG-005 is the current source update and requires a new Build.
 - **Preview / device:** Not confirmed.
 - **Responsive width (CHG-004):** 88% / 72% / 60% / 52% of bounded parent width across increasing width tiers; these are project heuristics. Parent should represent the usable chat-content area.
-- **Next action:** Pull CHG-004 → Build → inspect short/long messages across narrow, medium and wide layouts.
+- **Next action:** Pull CHG-005 → Build → inspect timestamp placement when it fits on the final line and when it must move below; confirm message wrapping is unchanged.
 
 ## Feature entry template
 
