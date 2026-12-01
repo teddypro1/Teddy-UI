@@ -23,7 +23,8 @@ app/
 └── src/main/
     ├── AndroidManifest.xml
     ├── kotlin/com/teddy/ui/design/
-    │   └── MainActivity.kt  # Activity, demo screen, incoming bubble, custom Shape and previews
+    │   ├── MainActivity.kt  # Minimal Activity host
+    │   └── IncomingMessageBubble.kt  # Bubble component, custom Shape, demo screen and previews
     └── res/
         ├── drawable/
         ├── mipmap/
@@ -34,17 +35,17 @@ app/
 ## Current MainActivity flow (observed after CHG-001)
 
 1. MainActivity.onCreate() calls enableEdgeToEdge().
-2. Compose content is installed through setContent { IncomingBubbleDemoScreen() }.
+2. Compose content is installed through setContent { IncomingBubbleDemoScreen() }, implemented in IncomingMessageBubble.kt.
 3. IncomingBubbleDemoScreen selects a chat-like background for system Light/Dark mode and applies safeDrawingPadding().
-4. IncomingMessageBubble() renders the message and timestamp with native Compose Text inside a width-constrained Box.
-5. IncomingBubbleShape creates one continuous rounded body and curved top-left tail using Compose Path; the whole message is not Canvas-drawn.
-6. IncomingMessageBubbleLightPreview and IncomingMessageBubbleDarkPreview provide visual variants.
+4. IncomingMessageBubble() renders native Compose Text and timestamp inside a width-constrained Box.
+5. IncomingBubbleShape builds a single rounded body plus an outward-protruding top-left tail using Compose Path; message text is not Canvas-drawn.
+6. Light/Dark Preview functions live alongside the component in IncomingMessageBubble.kt.
 
 ## CHG-001 component design
 
-- **Single-file rule:** Activity, demo screen, public bubble Composable, custom Shape and Preview functions all remain in `MainActivity.kt` as requested.
+- **File separation:** MainActivity.kt contains only the Activity host; the full editable bubble implementation, demo screen and Preview functions live together in IncomingMessageBubble.kt.
 - **Native UI:** Box, Text, Modifier.background, widthIn and padding handle layout and text rendering.
-- **Custom geometry:** `IncomingBubbleShape` is the only custom-drawn element. It returns an Outline.Generic Path containing the body and top-left tail as one silhouette.
+- **Custom geometry:** `IncomingBubbleShape` returns an Outline.Generic Path containing the body and outward top-left tail as one silhouette. The prior path did not protrude beyond the body; CHG-002 adds explicit tail space and reserves matching content padding.
 - **Customization:** The Composable exposes message, timestamp, colors, maxWidth, cornerRadius, tailWidth, tailHeight and padding parameters.
 - **Dependencies:** No dependency or module configuration change.
 - **Verification:** Source committed; Build, Preview and device result pending user confirmation.

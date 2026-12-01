@@ -4,7 +4,23 @@
 
 ## Build log
 
-এখনো কোনো user-confirmed successful app build নথিভুক্ত হয়নি (0/10)।
+### Build #01 — Initial Incoming Message Bubble implementation
+- **Date:** 2026-12-01
+- **Change ID(s):** CHG-001
+- **Code commit message:** CHG-001 Fix Compose system theme import (bubble implementation initially added in preceding CHG-001 commit)
+- **Code commit SHA:** `be947f518d15e02dcff574755f77ee623f421ae1`
+- **Changed source/config files:** `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt`
+- **Purpose / previous → new behavior:** Starter Greeting replaced by a WhatsApp-inspired incoming message bubble demo.
+- **Implementation summary:** Native Compose text and layout; custom top-left bubble Shape.
+- **CodeAssist Build result:** Passed (user-confirmed)
+- **Exact commit tested:** `e5175fcc39686b923d7b457a5789ec2e644adc6a` (docs-only HEAD; CHG-001 source unchanged)
+- **Compose Live Preview:** Not confirmed
+- **Device/Emulator test:** Not confirmed
+- **Automated tests:** Not confirmed
+- **Known limitations / related Bug IDs:** User subsequently reported tail was not visible; corrected in CHG-002.
+- **Next task:** Build and visually inspect CHG-002.
+
+**Count: 1/10 confirmed successful app builds.**
 
 ## Entry template
 

@@ -35,14 +35,28 @@
 - **Type:** UI / Feature
 - **Summary:** Starter Greeting UI-কে একটি Incoming Message Bubble demo দিয়ে প্রতিস্থাপন করা হয়েছে। User requirement অনুযায়ী Bubble Tail top-left-এ এবং সব implementation একটিমাত্র Kotlin source file-এ রাখা হয়েছে।
 - **Previous behavior → new behavior:** `Greeting("World")` text → customizable incoming bubble demo with message, timestamp, curved top-left tail, Light/Dark colors and Compose Previews.
-- **Changed source:** `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt` (only app source file changed).
+- **Changed source (initial version):** `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt`.
 - **Implementation:** Native Compose `Box`/`Text`; one custom `Shape`/`Path` defines the continuous rounded body + top-left tail. No Canvas-based text drawing and no new dependency.
 - **Customization:** message, timestamp, colors, max width, corner radius, tail width/height and horizontal/vertical padding.
 - **Related Feature/Decision:** FEAT-003; ADR-005.
 - **Code commits:** `5e16e9cdcad8d7578496e1a9f2bd4e524bd99dfa` — Add single-file incoming message bubble with top-left tail; `be947f518d15e02dcff574755f77ee623f421ae1` — Fix Compose system theme import.
 - **Documentation sync commit SHA:** ebf1d31829bf3d223995dde32e2479b188e3ee85 — DOC-005 Record CHG-001 incoming bubble implementation.
-- **Build / Preview / Device / Tests:** Not run / not user-confirmed.
-- **Status:** Implemented-Unverified; Pull and CodeAssist Build pending.
+- **Build:** Build #1 successful (user-confirmed) for the CHG-001 source, before CHG-002 correction.
+- **Preview / Device / Tests:** Not confirmed.
+- **Status:** Initial implementation built; tail visibility defect reported by user and corrected under CHG-002.
+
+### CHG-002 — Move bubble into dedicated file and correct visible top-left tail
+- **Date:** 2026-12-01
+- **Type:** UI / Fix / Refactor
+- **Reason:** User reported that the previous tail was not visible and requested a dedicated `IncomingMessageBubble.kt` so MainActivity stays small.
+- **Previous → new:** Bubble implementation and preview were embedded in MainActivity; now MainActivity only hosts the screen and all bubble code is in IncomingMessageBubble.kt. Previous path did not extend beyond the body bounds; new path includes a left-side tail region and draws the tail outward from the body's top-left.
+- **Changed files:** `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt`; new `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`.
+- **Implementation:** Native Compose Text/layout; custom Shape/Path only for the combined bubble body and outward top-left tail. Start padding reserves the tail area. No new dependency.
+- **Related:** FEAT-003, ADR-005, ADR-006.
+- **Code commit:** `24fe10251497082620f37d1192d39c473f7abb0b` — CHG-002 Move incoming bubble to dedicated file and fix top-left tail.
+- **Documentation sync:** See latest Documentation sync commit in Master Documentation.
+- **Build / Preview / Device:** CHG-002 Build pending; CHG-001 Build #1 was successful but does not verify this correction.
+- **Status:** Implemented-Unverified; Pull → Build → visual verification pending.
 
 ## Documentation / workflow history
 

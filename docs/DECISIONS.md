@@ -32,12 +32,20 @@
 - **Date:** 2026-12-01
 - **Status:** Accepted
 - **Context/problem:** User wants a WhatsApp-inspired Incoming Message Bubble, including the top-left tail, with all implementation kept in one editable Kotlin file.
-- **Decision:** Use native Jetpack Compose layout and Text components. Define the bubble silhouette (rounded body + curved top-left tail) with one custom `Shape` backed by `Path`. Keep Activity, demo, Composable, Shape and previews together in `MainActivity.kt`.
+- **Decision:** Use native Jetpack Compose layout and Text components. Define the bubble silhouette (rounded body + curved top-left tail) with one custom `Shape` backed by `Path`. Initially all code was placed in MainActivity.kt; later user requested a dedicated component file, recorded in ADR-006.
 - **Alternatives considered:** Draw the entire bubble and text on Canvas; use only a rounded rectangle with no tail; split the component across multiple Kotlin files.
 - **Why chosen:** Native Text retains text layout, accessibility and font scaling; a custom Shape provides the required tail without drawing text manually; one file matches the user's editability requirement.
-- **Consequences/trade-offs:** Tail geometry is custom and needs visual verification against the intended reference. This is an independently implemented approximation of the visible design, not WhatsApp's proprietary source code. No new dependency is required.
+- **Consequences/trade-offs:** Tail geometry is custom and needs visual verification against the intended reference. CHG-001 path was not visibly protruding; CHG-002 corrected the geometry. This is an independently implemented approximation of the visible design, not WhatsApp's proprietary source code. No new dependency is required.
 - **Related Change/Feature IDs:** CHG-001, FEAT-003.
 - **Review trigger:** User visual feedback, Tail geometry mismatch, grouping requirements or future reusable-library extraction.
+
+### ADR-006 — Keep bubble implementation in a dedicated Kotlin file
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Context/problem:** User wants to edit the bubble independently without making MainActivity large.
+- **Decision:** Keep all bubble code, custom Shape, demo screen and previews in `IncomingMessageBubble.kt`; MainActivity remains a small Activity host.
+- **Why chosen:** Clear separation while preserving the user's one-file customization requirement for the bubble.
+- **Related:** CHG-002, FEAT-003.
 
 ## Decision entry template
 

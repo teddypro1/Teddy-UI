@@ -15,19 +15,16 @@
 ## 2. Live repository baseline (verified 2026-12-01)
 
 - **Repository:** teddypro1/Teddy-UI; visibility: Public; branch: main
-- **Latest inspected code HEAD before this docs sync:** be947f518d15e02dcff574755f77ee623f421ae1 — CHG-001 Fix Compose system theme import
-- **Documentation sync commit:** ebf1d31829bf3d223995dde32e2479b188e3ee85 — DOC-005 Record CHG-001 incoming bubble implementation
-- **Initial feature code commit:** 5e16e9cdcad8d7578496e1a9f2bd4e524bd99dfa — CHG-001 Add single-file incoming message bubble with top-left tail
-- **Latest code commit:** be947f518d15e02dcff574755f77ee623f421ae1
-- **Current source:** app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt
-- **Current source file blob:** 2b14375bce510658511aa113e6b8e8dee4dcf1e7
-- **Source observation:** MainActivity now displays the Incoming Message Bubble demo. The component, custom top-left-tail Shape, Light/Dark previews and demo screen are all in this single Kotlin file.
-- **Build status:** CodeAssist Build not run / not user-confirmed.
-- **Compose Preview status:** Not confirmed.
-- **Device/Emulator status:** Not confirmed.
+- **Latest app-code commit:** 24fe10251497082620f37d1192d39c473f7abb0b — CHG-002 Move incoming bubble to dedicated file and fix top-left tail
+- **Previous code commit:** be947f518d15e02dcff574755f77ee623f421ae1 — CHG-001 bubble implementation
+- **Current source files:** `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt` and `IncomingMessageBubble.kt`
+- **Source observation:** MainActivity is now a minimal Activity host. Bubble implementation, custom top-left tail Shape, demo screen and previews live in IncomingMessageBubble.kt.
+- **Tail fix:** Previous Path was drawn within the body bounds and did not protrude; new Shape allocates a left tail region and draws an outward curved tail.
+- **Build status:** Build #1 for CHG-001 confirmed successful by user; CHG-002 Build pending.
+- **Compose Preview / Device:** Not confirmed.
 - **Release status:** No release recorded.
 
-এই section সর্বশেষ docs sync-এর আগে verified snapshot। নতুন chat-এ live main HEAD ও source পুনরায় inspect করতে হবে।
+এই section সর্বশেষ docs sync-এর সময় verified snapshot। নতুন chat-এ live main HEAD ও source পুনরায় inspect করতে হবে.
 
 ## 3. Current project dashboard
 
@@ -37,21 +34,22 @@
 - [x] Expanded documentation hub ও tracking framework তৈরি করা হচ্ছে।
 
 ### In progress / not verified
-- [ ] এই documentation upgrade-এর পর CodeAssist-এ Pull।
-- [x] প্রথম meaningful app UI change (Incoming Message Bubble) GitHub-এ implement করা হয়েছে; verification pending।
-- [ ] CodeAssist Build verification।
+- [ ] CHG-002 code ও docs sync CodeAssist-এ Pull।
+- [x] Incoming Bubble implementation এবং dedicated source file GitHub-এ তৈরি।
+- [x] CHG-001 Build #1 সফল (user-confirmed)।
+- [ ] CHG-002 Build ও visual Tail verification।
 - [ ] Device/Emulator verification।
 
 ### Current app feature
 **FEAT-003 — WhatsApp-inspired Incoming Message Bubble**
-- Single source file: `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt`
-- Custom rounded Bubble Shape with a curved **top-left tail**.
-- Native Compose Text for message and timestamp; Light/Dark color handling.
-- Customization parameters: colors, maximum width, corner radius, tail width/height and padding.
-- Code is committed; CodeAssist Build, Preview and device verification are pending.
+- Bubble source: `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt` (single dedicated component file).
+- `MainActivity.kt` only hosts the screen.
+- Native Compose Text plus one custom Shape/Path with an outward-curved **top-left tail**.
+- Light/Dark colors and editable width, corner radius, tail dimensions, padding and colors.
+- CHG-002 committed; Pull and Build pending.
 
 ### Next action
-CodeAssist → Source Control → Pull, then Build. After a successful Build, inspect the Light/Dark Compose Previews and run the app to verify the bubble tail, wrapping and timestamp.
+CodeAssist → Source Control → Pull, then Build CHG-002. Inspect Light/Dark Preview and device UI, especially the outward top-left tail, text wrapping and timestamp.
 
 ## 4. Canonical documentation by subject
 
@@ -104,7 +102,7 @@ Implemented মানেই Verified নয়। Code commit হলেই Feature 
 
 ## 7. Build History policy
 
-প্রতি history file-এ সর্বোচ্চ ১০টি user-confirmed successful app build থাকবে। Current file: [Build-History-01](build-history/Build-History-01.md), এখন 0/10।
+প্রতি history file-এ সর্বোচ্চ ১০টি user-confirmed successful app build থাকবে। Current file: [Build-History-01](build-history/Build-History-01.md), এখন 1/10 (Build #1 user-confirmed)।
 
 একটি entry-র জন্য দরকার: meaningful code commit/SHA, CodeAssist Build success-এর user confirmation, changed files, purpose, implementation summary, date/number, Preview/device status, known issue ও next step।
 
@@ -144,4 +142,4 @@ Failed/pending attempt [TESTING.md](TESTING.md)-এ থাকবে। ১০ট
 
 Initial app source baseline: First Commit, SHA 48c71c35a5ff38c593061709101327be9b51d93c। Initial docs commits: 6ad0e74, 07d1d69, b4a0d18 (পূর্ণ SHA Git history-তে)। এগুলো documentation commits, app build নয়।
 
-**Immediate next action:** সর্বশেষ code ও documentation commits CodeAssist-এ Pull করুন। Kotlin/Compose source পরিবর্তিত হয়েছে, তাই Pull-এর পর CodeAssist Build আবশ্যক। Build সফল হলে Light/Dark Preview এবং device run-এ Tail-এর অবস্থান, text wrapping ও timestamp যাচাই করুন। User confirmation না পাওয়া পর্যন্ত verification Pending থাকবে।
+**Immediate next action:** CHG-002 code ও docs commits CodeAssist-এ Pull করুন, তারপর Build করুন। Build সফল হলে Light/Dark Preview ও device-এ Tail-এর protrusion, text wrapping এবং timestamp যাচাই করুন।
