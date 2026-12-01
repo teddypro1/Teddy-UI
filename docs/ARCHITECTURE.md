@@ -37,18 +37,18 @@ app/
 1. MainActivity.onCreate() calls enableEdgeToEdge().
 2. Compose content is installed through setContent { IncomingBubbleDemoScreen() }, implemented in IncomingMessageBubble.kt.
 3. IncomingBubbleDemoScreen selects a chat-like background for system Light/Dark mode and applies safeDrawingPadding().
-4. IncomingMessageBubble() renders native Compose Text and timestamp inside a width-constrained Box.
-5. IncomingBubbleShape builds a single rounded body plus an outward-protruding top-left tail using Compose Path; message text is not Canvas-drawn.
+4. IncomingMessageBubble() renders the message and a separate end-aligned timestamp using native Compose Text inside a width-constrained Box/Column.
+5. IncomingBubbleShape builds a single rounded body plus an outward-protruding top-left tail using Compose Path; the tail's upper edge is straight and level with the bubble top; message text is not Canvas-drawn.
 6. Light/Dark Preview functions live alongside the component in IncomingMessageBubble.kt.
 
 ## CHG-001 component design
 
 - **File separation:** MainActivity.kt contains only the Activity host; the full editable bubble implementation, demo screen and Preview functions live together in IncomingMessageBubble.kt.
-- **Native UI:** Box, Text, Modifier.background, widthIn and padding handle layout and text rendering.
-- **Custom geometry:** `IncomingBubbleShape` returns an Outline.Generic Path containing the body and outward top-left tail as one silhouette. The prior path did not protrude beyond the body; CHG-002 adds explicit tail space and reserves matching content padding.
+- **Native UI:** Box, Column, Text, Modifier.background, widthIn and padding handle layout and text rendering. Timestamp is a separate Text aligned to the content's end.
+- **Custom geometry:** `IncomingBubbleShape` returns an Outline.Generic Path containing the body and outward top-left tail as one silhouette. CHG-002 adds explicit tail space and reserves matching content padding; CHG-003 makes the tail's upper edge straight.
 - **Customization:** The Composable exposes message, timestamp, colors, maxWidth, cornerRadius, tailWidth, tailHeight and padding parameters.
 - **Dependencies:** No dependency or module configuration change.
-- **Verification:** Source committed; Build, Preview and device result pending user confirmation.
+- **Verification:** CHG-002 Build #2 confirmed successful by user. CHG-003 source update is committed; its Build, Preview and device result are pending.
 
 ## Architecture not yet established
 
