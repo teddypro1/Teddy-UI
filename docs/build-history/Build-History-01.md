@@ -54,7 +54,25 @@
 - **Known limitations / related Bug IDs:** Timestamp placement subsequently revised in CHG-005/CHG-006; BUG-001 remains Fixed-Unverified.
 - **Next task:** Pull and Build CHG-006; visually verify timestamp alignment and line-fit/overflow behavior.
 
-**Count: 3/10 confirmed successful app builds.**
+
+
+### Build #04 — Compose SubcomposeLayout constraints correction (FIX-003)
+- **Date:** 2026-12-01
+- **Change ID(s):** CHG-006, FIX-002, FIX-003
+- **Code commit message:** FIX-003 Clamp custom layout size to Compose constraints
+- **Code commit SHA:** `c8c6280423074a732580aca7467f42de303a7dfa`
+- **Changed source/config files:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`
+- **Purpose / previous → new behavior:** Fixed the two unsupported custom-layout constraint calls after the SubcomposeLayout import corrections.
+- **Implementation summary:** Replaced unavailable constrainWidth/constrainHeight calls with min/max range clamping. User confirmed “Successfully Build Completed!” after this correction.
+- **CodeAssist Build result:** Passed (user-confirmed)
+- **Exact commit tested:** FIX-003 code commit `c8c6280423074a732580aca7467f42de303a7dfa` (exact IDE HEAD not separately supplied)
+- **Compose Live Preview:** Not confirmed; subsequent screenshot was supplied and prompted CHG-007.
+- **Device/Emulator test:** Not confirmed
+- **Automated tests:** Not confirmed
+- **Known limitations / related Bug IDs:** Inline timestamp appeared too vertically aligned with the final message line; refined in CHG-007.
+- **Next task:** Pull and Build CHG-007, then compare inline-fit and overflow timestamp placement.
+
+**Count: 4/10 confirmed successful app builds.**
 
 ## Entry template
 
