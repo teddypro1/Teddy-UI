@@ -20,7 +20,23 @@
 - **Known limitations / related Bug IDs:** User subsequently reported tail was not visible; corrected in CHG-002.
 - **Next task:** Build and visually inspect CHG-002.
 
-**Count: 1/10 confirmed successful app builds.**
+### Build #02 — Visible top-left tail and dedicated bubble file
+- **Date:** 2026-12-01
+- **Change ID(s):** CHG-002
+- **Code commit message:** CHG-002 Move incoming bubble to dedicated file and fix top-left tail
+- **Code commit SHA:** `24fe10251497082620f37d1192d39c473f7abb0b`
+- **Changed source/config files:** `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt`; `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`
+- **Purpose / previous → new behavior:** Extracted bubble implementation from MainActivity and corrected the tail so it visibly protrudes from the top-left.
+- **Implementation summary:** Dedicated bubble source file; custom Shape reserves tail space and draws the outward tail.
+- **CodeAssist Build result:** Passed (user-confirmed)
+- **Exact commit tested:** `c301888575a136b0a476c7757291ddd4664e4ecc` (documentation-only commit after CHG-002 source; CHG-002 code unchanged)
+- **Compose Live Preview:** Not confirmed
+- **Device/Emulator test:** Not confirmed
+- **Automated tests:** Not confirmed
+- **Known limitations / related Bug IDs:** User reports the tail is now visible; requested a straight upper edge, addressed in CHG-003.
+- **Next task:** Pull and Build CHG-003; inspect tail edge and timestamp position.
+
+**Count: 2/10 confirmed successful app builds.**
 
 ## Entry template
 
