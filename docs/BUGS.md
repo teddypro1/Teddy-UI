@@ -60,3 +60,14 @@ Reproduction steps invent করবেন না এবং relevant retest ছ�
 - **Fix:** Corrected the SubcomposeLayout package and removed the invalid roundToPx import.
 - **Fix commit:** `3284597833638e723cd260b8877c3dc1283174d6`.
 - **Retest:** Pull FIX-002 and Build. Confirm whether any independent compiler errors remain.
+
+
+### BUG-003 — Unsupported Constraints constrainWidth/constrainHeight calls
+- **Status:** Fix committed; Build unverified
+- **Date:** 2026-12-01
+- **Affected source:** CHG-006 custom SubcomposeLayout
+- **Symptom:** CodeAssist reported unresolved references for `constraints.constrainWidth(contentWidth)` and `constraints.constrainHeight(contentHeight)`.
+- **Root cause:** The Compose Constraints API available to this project does not expose those methods in this compilation context.
+- **Fix:** Clamp the calculated dimensions with `coerceIn(constraints.minWidth, constraints.maxWidth)` and `coerceIn(constraints.minHeight, constraints.maxHeight)`.
+- **Fix commit:** `c8c6280423074a732580aca7467f42de303a7dfa`.
+- **Retest:** Pull FIX-003 and Build; inspect any remaining independent diagnostics.

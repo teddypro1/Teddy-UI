@@ -90,3 +90,11 @@ Initial documentation upgrade-এর সময় কোনো failed বা succes
 - **CodeAssist Pull:** Pending user
 - **CodeAssist Build:** Pending user
 - **Expected:** The unresolved receiver and cascading measurement errors should clear once SubcomposeLayout resolves. Any remaining independent diagnostics must be reviewed from the next Build output.
+
+
+### FIX-003 — Custom layout constraints compile correction
+- **Code commit:** `c8c6280423074a732580aca7467f42de303a7dfa`
+- **Correction:** Replaced unavailable `constrainWidth/constrainHeight` calls with min/max range clamping via `coerceIn`.
+- **CodeAssist Pull:** Pending user
+- **CodeAssist Build:** Pending user
+- **Expected:** The two reported unresolved references should be resolved. Any new diagnostics should be reviewed separately.

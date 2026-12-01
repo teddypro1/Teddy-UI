@@ -138,3 +138,13 @@
 - **Changed file:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`.
 - **Code commit:** `3284597833638e723cd260b8877c3dc1283174d6`.
 - **Build:** Pending user Pull and Build; no compile success claimed.
+
+
+### FIX-003 — Clamp custom layout dimensions using Constraints ranges
+- **Date:** 2026-12-01
+- **Related change:** CHG-006
+- **Problem:** CodeAssist reported unresolved `Constraints.constrainWidth()` and `constrainHeight()` calls.
+- **Fix:** Replaced both calls with the supported integer range operation: `contentWidth.coerceIn(constraints.minWidth, constraints.maxWidth)` and the equivalent height expression. This clamps the custom Layout's reported dimensions to the incoming minimum and maximum constraints without relying on unavailable helper methods.
+- **Changed file:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`.
+- **Code commit:** `c8c6280423074a732580aca7467f42de303a7dfa`.
+- **Build:** Pending user Pull and Build; no compile success claimed.

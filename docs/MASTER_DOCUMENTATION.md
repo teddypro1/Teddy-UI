@@ -15,14 +15,14 @@
 ## 2. Live repository baseline (verified 2026-12-01)
 
 - **Repository:** teddypro1/Teddy-UI; visibility: Public; branch: main
-- **Latest app-code commit:** `3284597833638e723cd260b8877c3dc1283174d6` — FIX-002 correct SubcomposeLayout imports
+- **Latest app-code commit:** `c8c6280423074a732580aca7467f42de303a7dfa` — FIX-003 clamp custom layout size to constraints
 - **Recent user source commits:** `35f892cc7de676d7553220454705d8238dd4a2ec` and `de57047c46fd161677c4f4f94864cccf3f36f0c5` — padding/line-height and timestamp refinements, preserved before CHG-004.
 - **Previous app-code baseline:** `47459a4961572399572fecbb4cb3b0eccfcf34b5` — CHG-003 tail/timestamp layout.
 - **Current source files:** `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt` and `IncomingMessageBubble.kt`
 - **Source observation:** MainActivity remains a minimal Activity host. Bubble implementation, custom Shape, demo screen and previews live in IncomingMessageBubble.kt.
 - **Responsive width update:** CHG-004 removes the fixed `maxWidth: Dp` parameter and calculates a maximum width from the bounded parent chat-area width using adaptive fractions.
 - **Build status:** Build #1 (CHG-001), #2 (CHG-002), and #3 (CHG-004) confirmed successful by user; CHG-006/FIX-002 source Build pending. CHG-005 was superseded before user Build confirmation.
-- **Latest documentation sync:** DOC-012 (this update).
+- **Latest documentation sync:** DOC-013 (this update).
 - **Compose Preview / Device:** Not confirmed.
 - **Release status:** No release recorded.
 
@@ -52,7 +52,7 @@
 - CHG-006 committed; Pull and Build pending.
 
 ### Next action
-CodeAssist → Source Control → Pull, then Build FIX-002. Verify short single-line sizing, multi-line final-line fit, and timestamp overflow without changing message word wrapping.
+CodeAssist → Source Control → Pull, then Build FIX-003. Verify short single-line sizing, multi-line final-line fit, and timestamp overflow without changing message word wrapping.
 
 ## 4. Canonical documentation by subject
 
