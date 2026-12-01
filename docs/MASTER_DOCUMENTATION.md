@@ -15,7 +15,8 @@
 ## 2. Live repository baseline (verified 2026-12-01)
 
 - **Repository:** teddypro1/Teddy-UI; visibility: Public; branch: main
-- **Latest inspected HEAD before this docs sync:** be947f518d15e02dcff574755f77ee623f421ae1 — CHG-001 Fix Compose system theme import
+- **Latest inspected code HEAD before this docs sync:** be947f518d15e02dcff574755f77ee623f421ae1 — CHG-001 Fix Compose system theme import
+- **Documentation sync commit:** ebf1d31829bf3d223995dde32e2479b188e3ee85 — DOC-005 Record CHG-001 incoming bubble implementation
 - **Initial feature code commit:** 5e16e9cdcad8d7578496e1a9f2bd4e524bd99dfa — CHG-001 Add single-file incoming message bubble with top-left tail
 - **Latest code commit:** be947f518d15e02dcff574755f77ee623f421ae1
 - **Current source:** app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt

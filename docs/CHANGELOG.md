@@ -40,7 +40,7 @@
 - **Customization:** message, timestamp, colors, max width, corner radius, tail width/height and horizontal/vertical padding.
 - **Related Feature/Decision:** FEAT-003; ADR-005.
 - **Code commits:** `5e16e9cdcad8d7578496e1a9f2bd4e524bd99dfa` — Add single-file incoming message bubble with top-left tail; `be947f518d15e02dcff574755f77ee623f421ae1` — Fix Compose system theme import.
-- **Documentation sync commit SHA:** Pending creation.
+- **Documentation sync commit SHA:** ebf1d31829bf3d223995dde32e2479b188e3ee85 — DOC-005 Record CHG-001 incoming bubble implementation.
 - **Build / Preview / Device / Tests:** Not run / not user-confirmed.
 - **Status:** Implemented-Unverified; Pull and CodeAssist Build pending.
 
