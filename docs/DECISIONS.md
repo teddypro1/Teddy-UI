@@ -73,3 +73,15 @@ Significant architecture, storage, security, navigation, networking, dependency 
 - **Consequences/trade-offs:** The fractions and thresholds are project design heuristics, not Android-mandated values, and should be visually reviewed on real target layouts. The parent must provide bounded width constraints corresponding to the chat-content area.
 - **Related Change/Feature IDs:** CHG-004, FEAT-003.
 - **Review trigger:** Screenshot/device feedback, chat-pane width changes, or observed line-length/readability problems.
+
+
+### ADR-008 — Keep message wrapping independent from timestamp placement
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Context/problem:** WhatsApp reference screenshots show timestamp beside the final message line when the full timestamp fits in the remaining horizontal space; otherwise timestamp moves to a new line. The message's final word must not be pushed to another line merely to make room for timestamp.
+- **Decision:** Measure the message Text at its normal available width first. Use its final visual line geometry to place the complete timestamp beside that line only when it fits with a small gap; otherwise place timestamp alone on a right-aligned additional line. The additional line increases bubble height.
+- **Alternatives considered:** Always place timestamp in a separate Column row; include timestamp as an inline placeholder that participates in text wrapping; reserve timestamp width before measuring the message.
+- **Why chosen:** It preserves message word wrapping while matching the two distinct timestamp-fit cases in the user's reference screenshot.
+- **Consequences/trade-offs:** The custom Layout depends on TextLayoutResult geometry and needs visual verification for font scaling, explicit newlines, long timestamps and narrow widths. Message and timestamp remain native Compose Text; no dependency is added.
+- **Related Change/Feature IDs:** CHG-005, FEAT-003, ADR-005.
+- **Review trigger:** User screenshot/device feedback or observed text baseline, RTL, font-scale or width-edge issues.

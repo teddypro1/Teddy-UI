@@ -37,14 +37,14 @@ app/
 1. MainActivity.onCreate() calls enableEdgeToEdge().
 2. Compose content is installed through setContent { IncomingBubbleDemoScreen() }, implemented in IncomingMessageBubble.kt.
 3. IncomingBubbleDemoScreen selects a chat-like background for system Light/Dark mode and applies safeDrawingPadding().
-4. IncomingMessageBubble() renders the message and a separate end-aligned timestamp using native Compose Text inside a width-constrained Box/Column.
+4. IncomingMessageBubble() renders message and timestamp with native Compose Text inside a width-constrained Box. A custom Layout measures message wrapping independently and places timestamp beside the final visual line only when the complete timestamp fits; otherwise it adds a right-aligned timestamp line.
 5. IncomingBubbleShape builds a single rounded body plus an outward-protruding top-left tail using Compose Path; the tail's upper edge is straight and level with the bubble top; message text is not Canvas-drawn.
 6. Light/Dark Preview functions live alongside the component in IncomingMessageBubble.kt.
 
 ## CHG-001 component design
 
 - **File separation:** MainActivity.kt contains only the Activity host; the full editable bubble implementation, demo screen and Preview functions live together in IncomingMessageBubble.kt.
-- **Native UI:** Box, Column, Text, Modifier.background, widthIn and padding handle layout and text rendering. Timestamp is a separate Text aligned to the content's end.
+- **Native UI:** Box, BoxWithConstraints, Layout, Text, Modifier.background, widthIn and padding handle layout and text rendering. Message and timestamp remain native Text; MessageWithTimestamp uses TextLayoutResult final-line geometry to place timestamp without changing message wrapping.
 - **Custom geometry:** `IncomingBubbleShape` returns an Outline.Generic Path containing the body and outward top-left tail as one silhouette. CHG-002 adds explicit tail space and reserves matching content padding; CHG-003 makes the tail's upper edge straight.
 - **Responsive sizing (CHG-004):** `BoxWithConstraints` reads the available parent width. The bubble's maximum width uses adaptive fractions (0.88 / 0.72 / 0.60 / 0.52) across increasing width tiers; `widthIn(max = ...)` caps growth without forcing short messages to fill the available width. The parent should provide bounded constraints for the chat-content area.
 - **Customization:** The Composable exposes message, timestamp, colors, cornerRadius, tailWidth, tailHeight and padding parameters. Maximum width is derived from parent constraints rather than a fixed Dp argument.
@@ -58,3 +58,13 @@ Inspected starter source does not establish dedicated layers/modules for Navigat
 ## Update rules
 
 Source structure বদলালে tree ও responsibility/dependency direction update করুন। নতুন library/version যোগ হলে reason লিখুন। Secret বা signing configuration এখানে রাখবেন না।
+
+
+## CHG-005 timestamp layout
+- `MessageWithTimestamp` is a private custom Compose `Layout` in the same component file.
+- Message Text is measured at the available content width without reserving space for timestamp, preserving natural word wrapping.
+- The final visual line's right edge and bottom are read from `TextLayoutResult`.
+- If the complete timestamp plus a 4dp gap fits after that edge, timestamp is placed beside the final line and bottom-aligned to it. Otherwise it is placed on its own next line, aligned to the content end, increasing bubble height.
+- Both elements remain native Compose Text; no Canvas text drawing and no new dependency.
+- This models the user's WhatsApp screenshot behavior as an independent UI implementation, not WhatsApp source.
+- **Verification:** CHG-005 Build, Preview and device behavior are pending user confirmation.

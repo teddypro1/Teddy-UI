@@ -15,14 +15,14 @@
 ## 2. Live repository baseline (verified 2026-12-01)
 
 - **Repository:** teddypro1/Teddy-UI; visibility: Public; branch: main
-- **Latest app-code commit:** `611a52127b1cf731348e1434e558348539383f93` — CHG-004 adaptive incoming bubble width
+- **Latest app-code commit:** `cb79ee33c47b3c86418bca1842d0ae4528c9971b` — CHG-005 adaptive final-line timestamp layout
 - **Recent user source commits:** `35f892cc7de676d7553220454705d8238dd4a2ec` and `de57047c46fd161677c4f4f94864cccf3f36f0c5` — padding/line-height and timestamp refinements, preserved before CHG-004.
 - **Previous app-code baseline:** `47459a4961572399572fecbb4cb3b0eccfcf34b5` — CHG-003 tail/timestamp layout.
 - **Current source files:** `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt` and `IncomingMessageBubble.kt`
 - **Source observation:** MainActivity remains a minimal Activity host. Bubble implementation, custom Shape, demo screen and previews live in IncomingMessageBubble.kt.
 - **Responsive width update:** CHG-004 removes the fixed `maxWidth: Dp` parameter and calculates a maximum width from the bounded parent chat-area width using adaptive fractions.
-- **Build status:** Build #1 (CHG-001) and Build #2 (CHG-002) confirmed successful by user; latest CHG-004 source Build pending.
-- **Latest documentation sync:** DOC-009 (this update).
+- **Build status:** Build #1 (CHG-001) and Build #2 (CHG-002) confirmed successful by user; CHG-005 source Build pending.
+- **Latest documentation sync:** DOC-010 (this update).
 - **Compose Preview / Device:** Not confirmed.
 - **Release status:** No release recorded.
 
@@ -47,12 +47,12 @@
 - Bubble source: `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt` (single dedicated component file).
 - `MainActivity.kt` only hosts the screen.
 - Native Compose Text plus one custom Shape/Path with an outward **top-left tail** whose upper edge is straight.
-- Timestamp is a separate Text aligned to the bubble's bottom-right.
+- Timestamp uses a custom native Compose layout: message wrapping is measured independently; timestamp joins the final visual line only if its full width fits, otherwise it occupies a right-aligned additional line.
 - Light/Dark colors and editable width, corner radius, tail dimensions, padding and colors.
 - CHG-003 committed; Pull and Build pending.
 
 ### Next action
-CodeAssist → Source Control → Pull, then Build CHG-003. Inspect the straight top edge of the outward tail and the bottom-right timestamp; Preview/device verification remains separate.
+CodeAssist → Source Control → Pull, then Build CHG-005. Verify timestamp placement for short, long and last-line-fit/no-fit cases; Preview/device verification remains separate.
 
 ## 4. Canonical documentation by subject
 

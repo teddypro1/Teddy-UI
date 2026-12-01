@@ -99,3 +99,17 @@
 - **Documentation sync:** DOC-009 (this commit).
 - **Build / Preview / Device:** Pending user Pull and Build; Preview/device not confirmed.
 - **Status:** Implemented-Unverified; Pull → Build → test across narrow, medium and wide parent widths.
+
+
+### CHG-005 — Adaptive final-line timestamp placement
+- **Date:** 2026-12-01
+- **Type:** UI / Text layout refinement
+- **Reason:** User's WhatsApp reference shows the timestamp should share the final visual message line only when the complete timestamp fits in its remaining horizontal space. If it does not fit, timestamp moves to a new right-aligned line; message words must keep their independently calculated wrapping.
+- **Previous → new:** Separate Column rows always placed timestamp below the message → custom Compose Layout measures message text independently, then positions timestamp beside the final line when possible or below it when not.
+- **Changed file:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`.
+- **Implementation:** Native Compose Text remains responsible for both message and timestamp. The custom Layout reads the message TextLayoutResult final-line geometry, checks the complete timestamp width plus a 4dp gap, and places timestamp at the final line's lower edge or on a separate right-aligned line. No dependency added; existing responsive width, shape, tail and colors retained.
+- **Related:** FEAT-003, ADR-008.
+- **Code commit:** `cb79ee33c47b3c86418bca1842d0ae4528c9971b` — CHG-005 Add adaptive final-line timestamp layout.
+- **Documentation sync:** DOC-010 (this commit).
+- **Build / Preview / Device:** Pending user Pull and Build; Preview/device not confirmed.
+- **Status:** Implemented-Unverified; Pull → Build → visually inspect both timestamp-fit and timestamp-overflow cases, ensuring message word wrapping is unchanged.
