@@ -7,3 +7,16 @@ local.properties
 *.jks
 *.keystore
 .DS_Store
+
+# Local environment and credentials (never commit real secrets)
+.env
+.env.*
+!.env.example
+secrets.properties
+key.properties
+*.pem
+*.p12
+*.pfx
+*.mobileprovision
+service-account*.json
+credentials*.json
