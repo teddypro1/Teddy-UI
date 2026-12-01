@@ -212,7 +212,7 @@ internal fun IncomingBubbleDemoScreen() {
     ) {
         Column {
             IncomingMessageBubble(
-                message = "Hello! Welcome to Teddy-UI 👋\nThis is our first WhatsApp-style incoming message bubble.",
+                message = "Hello! Welcome to Teddy-UI 👋 This is our first WhatsApp-style incoming message bubble.",
                 timestamp = "10:45 AM"
             )
         }
