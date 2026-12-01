@@ -15,14 +15,14 @@
 ## 2. Live repository baseline (verified 2026-12-01)
 
 - **Repository:** teddypro1/Teddy-UI; visibility: Public; branch: main
-- **Latest app-code commit:** `c8c6280423074a732580aca7467f42de303a7dfa` — FIX-003 clamp custom layout size to constraints
+- **Latest app-code commit:** `1949fb3e8e1717608595a81ee86369c36f3f5940` — CHG-007 lower inline timestamp by 2dp for WhatsApp-like visual baseline
 - **Recent user source commits:** `35f892cc7de676d7553220454705d8238dd4a2ec` and `de57047c46fd161677c4f4f94864cccf3f36f0c5` — padding/line-height and timestamp refinements, preserved before CHG-004.
 - **Previous app-code baseline:** `47459a4961572399572fecbb4cb3b0eccfcf34b5` — CHG-003 tail/timestamp layout.
 - **Current source files:** `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt` and `IncomingMessageBubble.kt`
 - **Source observation:** MainActivity remains a minimal Activity host. Bubble implementation, custom Shape, demo screen and previews live in IncomingMessageBubble.kt.
 - **Responsive width update:** CHG-004 removes the fixed `maxWidth: Dp` parameter and calculates a maximum width from the bounded parent chat-area width using adaptive fractions.
-- **Build status:** Build #1 (CHG-001), #2 (CHG-002), and #3 (CHG-004) confirmed successful by user; CHG-006/FIX-002 source Build pending. CHG-005 was superseded before user Build confirmation.
-- **Latest documentation sync:** DOC-013 (this update).
+- **Build status:** Build #1 (CHG-001), #2 (CHG-002), #3 (CHG-004), and #4 (FIX-003) confirmed successful by user; CHG-007 is the latest source update and requires a fresh Build. CHG-005 was superseded before user Build confirmation.
+- **Latest documentation sync:** DOC-014 (CHG-007 visual timestamp refinement).
 - **Compose Preview / Device:** Not confirmed.
 - **Release status:** No release recorded.
 
@@ -36,10 +36,10 @@
 - [x] Expanded documentation hub ও tracking framework তৈরি করা হচ্ছে।
 
 ### In progress / not verified
-- [ ] CHG-006 code ও DOC-011 docs CodeAssist-এ Pull এবং Build।
+- [x] FIX-003-এর পর user-confirmed Build #4 সম্পন্ন।
 - [x] Incoming Bubble implementation এবং dedicated source file GitHub-এ তৈরি।
 - [x] CHG-001 Build #1 এবং CHG-002 Build #2 সফল (user-confirmed)।
-- [ ] CHG-006 Pull ও Build; timestamp right alignment ও line-fit/overflow যাচাই।
+- [ ] CHG-007 Pull ও Build; inline timestamp-এর 2dp lower placement এবং overflow case যাচাই।
 - [ ] Device/Emulator verification।
 
 ### Current app feature
@@ -49,10 +49,10 @@
 - Native Compose Text plus one custom Shape/Path with an outward **top-left tail** whose upper edge is straight.
 - Timestamp uses `SubcomposeLayout`: native message Text is measured first, then timestamp is positioned at the content's right edge on the final line if it fits; otherwise it occupies a right-aligned additional line. A one-line bubble may grow naturally to accommodate its timestamp.
 - Light/Dark colors and editable width, corner radius, tail dimensions, padding and colors.
-- CHG-006 committed; Pull and Build pending.
+- CHG-007 committed; Pull and Build pending. Inline-fit timestamp is shifted down 2dp without changing message measurement or wrapping.
 
 ### Next action
-CodeAssist → Source Control → Pull, then Build FIX-003. Verify short single-line sizing, multi-line final-line fit, and timestamp overflow without changing message word wrapping.
+CodeAssist → Source Control → Pull, then Build CHG-007. Inspect that inline timestamp sits subtly lower than the final message line, with balanced bottom padding; also verify timestamp-overflow and unchanged message wrapping.
 
 ## 4. Canonical documentation by subject
 
@@ -105,7 +105,7 @@ Implemented মানেই Verified নয়। Code commit হলেই Feature 
 
 ## 7. Build History policy
 
-প্রতি history file-এ সর্বোচ্চ ১০টি user-confirmed successful app build থাকবে। Current file: [Build-History-01](build-history/Build-History-01.md), এখন 2/10 (Build #1 and #2 user-confirmed)।
+প্রতি history file-এ সর্বোচ্চ ১০টি user-confirmed successful app build থাকবে। Current file: [Build-History-01](build-history/Build-History-01.md), এখন 4/10 (Build #1–#4 user-confirmed)।
 
 একটি entry-র জন্য দরকার: meaningful code commit/SHA, CodeAssist Build success-এর user confirmation, changed files, purpose, implementation summary, date/number, Preview/device status, known issue ও next step।
 
