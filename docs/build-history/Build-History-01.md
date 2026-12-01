@@ -36,7 +36,25 @@
 - **Known limitations / related Bug IDs:** User reports the tail is now visible; requested a straight upper edge, addressed in CHG-003.
 - **Next task:** Pull and Build CHG-003; inspect tail edge and timestamp position.
 
-**Count: 2/10 confirmed successful app builds.**
+
+
+### Build #03 — Adaptive incoming bubble width (CHG-004)
+- **Date:** 2026-12-01
+- **Change ID(s):** CHG-004
+- **Code commit message:** CHG-004 Add adaptive incoming bubble width
+- **Code commit SHA:** `611a52127b1cf731348e1434e558348539383f93`
+- **Changed source/config files:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`
+- **Purpose / previous → new behavior:** Fixed maximum width was replaced by adaptive maximum width derived from the bounded parent chat-area width.
+- **Implementation summary:** Responsive fractions by available-width tier; short messages remain natural width and longer messages wrap within an adaptive maximum.
+- **CodeAssist Build result:** Passed (user-confirmed: “Successfully Build Completed!” after CHG-004)
+- **Exact commit tested:** CHG-004 code commit `611a52127b1cf731348e1434e558348539383f93` (the confirmation followed the CHG-004 code/docs Pull request sequence; exact IDE HEAD was not separately supplied).
+- **Compose Live Preview:** Not confirmed
+- **Device/Emulator test:** Not confirmed
+- **Automated tests:** Not confirmed
+- **Known limitations / related Bug IDs:** Timestamp placement subsequently revised in CHG-005/CHG-006; BUG-001 remains Fixed-Unverified.
+- **Next task:** Pull and Build CHG-006; visually verify timestamp alignment and line-fit/overflow behavior.
+
+**Count: 3/10 confirmed successful app builds.**
 
 ## Entry template
 

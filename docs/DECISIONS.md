@@ -85,3 +85,14 @@ Significant architecture, storage, security, navigation, networking, dependency 
 - **Consequences/trade-offs:** The custom Layout depends on TextLayoutResult geometry and needs visual verification for font scaling, explicit newlines, long timestamps and narrow widths. Message and timestamp remain native Compose Text; no dependency is added.
 - **Related Change/Feature IDs:** CHG-005, FEAT-003, ADR-005.
 - **Review trigger:** User screenshot/device feedback or observed text baseline, RTL, font-scale or width-edge issues.
+
+
+### ADR-009 — Use SubcomposeLayout for current-pass timestamp geometry
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Context/problem:** The initial CHG-005 implementation stored TextLayoutResult in Compose state and placed timestamp immediately after the final glyph. This could use stale geometry after constraints changed and did not consistently align timestamp to the content's right edge.
+- **Decision:** Use SubcomposeLayout to measure native message Text first and capture its TextLayoutResult during the same measure pass; then measure timestamp and place it at the content's right edge. A one-line bubble can expand naturally for timestamp; multi-line message width is retained and timestamp moves to a separate right-aligned line when the full timestamp does not fit.
+- **Alternatives considered:** Keep a state-backed regular Layout; draw text manually; combine timestamp into the message's wrapping text.
+- **Why chosen:** Keeps both elements as native Compose Text, avoids stale state-based line geometry, and maintains the user's constraint that timestamp must not force message words to wrap earlier.
+- **Consequences/trade-offs:** SubcomposeLayout adds layout complexity and needs visual checks for explicit newlines, font scaling, RTL, very narrow widths and long metadata.
+- **Related Change/Bug/Feature IDs:** CHG-006, BUG-001, FEAT-003, ADR-008.

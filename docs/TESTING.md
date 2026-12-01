@@ -7,7 +7,7 @@ Build, Compose Preview, device execution এবং automated tests আলাদ�
 | Layer | Status | Evidence |
 |---|---|---|
 | GitHub source commit | Passed | CHG-001 commits `5e16e9c` and `be947f5`; latest source fetched and inspected |
-| CodeAssist Build | Passed (user-confirmed) for historical builds; CHG-005 pending | Build #1: CHG-001; Build #2: CHG-002, exact tested HEAD `c301888575a136b0a476c7757291ddd4664e4ecc`. CHG-004 is newer and awaits Build |
+| CodeAssist Build | Passed (user-confirmed) for historical builds; CHG-006 pending | Build #1: CHG-001; Build #2: CHG-002, exact tested HEAD `c301888575a136b0a476c7757291ddd4664e4ecc`. CHG-004 Build #3 confirmed by user; CHG-006 is newer and awaits Build |
 | Compose Live Preview | Not confirmed | No user report |
 | Emulator / physical device | Not confirmed | No user report |
 | Automated tests | Not established | No test suite confirmed |
@@ -67,3 +67,18 @@ Initial documentation upgrade-এর সময় কোনো failed বা succes
   3. Multi-line message where some horizontal space remains but is insufficient for the complete timestamp; timestamp should move below while the final message word stays on its original line.
   4. Confirm the additional timestamp line increases bubble height and remains right-aligned.
 - **Expected constraint:** Timestamp placement must not change message word wrapping.
+
+
+### CHG-006 — Timestamp alignment / measurement correction
+- **Source commit:** `508ab9ed4c1ecc2ae4b34ec025b3c21967ff3fa8`
+- **CodeAssist Pull:** Pending user
+- **CodeAssist Build:** Pending User
+- **Compose Live Preview:** Not Run / not confirmed
+- **Device / Emulator:** Not Run / not confirmed
+- **Scenarios to inspect after Build:**
+  1. Short one-line message: bubble grows to include timestamp; timestamp right edge aligns with bubble content right edge.
+  2. Multi-line message whose last line has enough room: timestamp is right-aligned on that final line.
+  3. Multi-line message with insufficient room: final message word remains in place; timestamp alone moves to an additional right-aligned line.
+  4. Resize parent width while keeping same message; timestamp position updates using current text geometry.
+  5. Explicit newline in demo message remains a multi-line test.
+- **Expected constraint:** Timestamp must not reserve width that changes message word wrapping.

@@ -113,3 +113,18 @@
 - **Documentation sync:** DOC-010 (this commit).
 - **Build / Preview / Device:** Pending user Pull and Build; Preview/device not confirmed.
 - **Status:** Implemented-Unverified; Pull → Build → visually inspect both timestamp-fit and timestamp-overflow cases, ensuring message word wrapping is unchanged.
+
+
+### CHG-006 — Fix timestamp right alignment and layout measurement
+- **Date:** 2026-12-01
+- **Type:** UI / Bug fix
+- **Reason:** Review of the merged CHG-005 source found that timestamp was placed immediately after the final text glyph rather than aligned to the right edge of the bubble content. The state-held TextLayoutResult could also be stale after width changes.
+- **Previous → new:** Timestamp x-position used `lastLineRight + gap` and layout state retained a prior TextLayoutResult → SubcomposeLayout obtains the message's current TextLayoutResult during the current measure pass and positions timestamp against the content's right edge.
+- **Layout behavior:** A single-line bubble may grow naturally to fit its timestamp beside the message. For multi-line text, timestamp shares the final line only if the complete timestamp plus 4dp gap fits inside the message-established width; otherwise timestamp alone occupies a right-aligned additional line. Message word wrapping is not narrowed to reserve timestamp space. Timestamp line-height is 16sp to match the message line rhythm.
+- **Additional correction:** Restored the explicit newline in the demo message changed by the user's `line breaking` commit, preserving a multi-line preview scenario while retaining that commit in history.
+- **Changed file:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`.
+- **Related:** BUG-001, FEAT-003, ADR-008.
+- **Code commit:** `508ab9ed4c1ecc2ae4b34ec025b3c21967ff3fa8` — CHG-006 Fix timestamp alignment and measurement.
+- **Documentation sync:** DOC-011 (this commit).
+- **Build / Preview / Device:** Pending user Pull and Build; no successful verification claimed.
+- **Status:** Implemented-Unverified; verify single-line, multi-line-fit, multi-line-overflow and width-change cases.

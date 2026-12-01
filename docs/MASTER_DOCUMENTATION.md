@@ -15,14 +15,14 @@
 ## 2. Live repository baseline (verified 2026-12-01)
 
 - **Repository:** teddypro1/Teddy-UI; visibility: Public; branch: main
-- **Latest app-code commit:** `cb79ee33c47b3c86418bca1842d0ae4528c9971b` — CHG-005 adaptive final-line timestamp layout
+- **Latest app-code commit:** `508ab9ed4c1ecc2ae4b34ec025b3c21967ff3fa8` — CHG-006 fix timestamp alignment and measurement
 - **Recent user source commits:** `35f892cc7de676d7553220454705d8238dd4a2ec` and `de57047c46fd161677c4f4f94864cccf3f36f0c5` — padding/line-height and timestamp refinements, preserved before CHG-004.
 - **Previous app-code baseline:** `47459a4961572399572fecbb4cb3b0eccfcf34b5` — CHG-003 tail/timestamp layout.
 - **Current source files:** `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt` and `IncomingMessageBubble.kt`
 - **Source observation:** MainActivity remains a minimal Activity host. Bubble implementation, custom Shape, demo screen and previews live in IncomingMessageBubble.kt.
 - **Responsive width update:** CHG-004 removes the fixed `maxWidth: Dp` parameter and calculates a maximum width from the bounded parent chat-area width using adaptive fractions.
-- **Build status:** Build #1 (CHG-001) and Build #2 (CHG-002) confirmed successful by user; CHG-005 source Build pending.
-- **Latest documentation sync:** DOC-010 (this update).
+- **Build status:** Build #1 (CHG-001), #2 (CHG-002), and #3 (CHG-004) confirmed successful by user; CHG-006 source Build pending. CHG-005 was superseded before user Build confirmation.
+- **Latest documentation sync:** DOC-011 (this update).
 - **Compose Preview / Device:** Not confirmed.
 - **Release status:** No release recorded.
 
@@ -36,10 +36,10 @@
 - [x] Expanded documentation hub ও tracking framework তৈরি করা হচ্ছে।
 
 ### In progress / not verified
-- [ ] CHG-003 code ও docs sync CodeAssist-এ Pull।
+- [ ] CHG-006 code ও DOC-011 docs CodeAssist-এ Pull এবং Build।
 - [x] Incoming Bubble implementation এবং dedicated source file GitHub-এ তৈরি।
 - [x] CHG-001 Build #1 এবং CHG-002 Build #2 সফল (user-confirmed)।
-- [ ] CHG-003 Pull ও Build; straight tail edge এবং timestamp যাচাই।
+- [ ] CHG-006 Pull ও Build; timestamp right alignment ও line-fit/overflow যাচাই।
 - [ ] Device/Emulator verification।
 
 ### Current app feature
@@ -47,12 +47,12 @@
 - Bubble source: `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt` (single dedicated component file).
 - `MainActivity.kt` only hosts the screen.
 - Native Compose Text plus one custom Shape/Path with an outward **top-left tail** whose upper edge is straight.
-- Timestamp uses a custom native Compose layout: message wrapping is measured independently; timestamp joins the final visual line only if its full width fits, otherwise it occupies a right-aligned additional line.
+- Timestamp uses `SubcomposeLayout`: native message Text is measured first, then timestamp is positioned at the content's right edge on the final line if it fits; otherwise it occupies a right-aligned additional line. A one-line bubble may grow naturally to accommodate its timestamp.
 - Light/Dark colors and editable width, corner radius, tail dimensions, padding and colors.
-- CHG-003 committed; Pull and Build pending.
+- CHG-006 committed; Pull and Build pending.
 
 ### Next action
-CodeAssist → Source Control → Pull, then Build CHG-005. Verify timestamp placement for short, long and last-line-fit/no-fit cases; Preview/device verification remains separate.
+CodeAssist → Source Control → Pull, then Build CHG-006. Verify short single-line sizing, multi-line final-line fit, and timestamp overflow without changing message word wrapping.
 
 ## 4. Canonical documentation by subject
 

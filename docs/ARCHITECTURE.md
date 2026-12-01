@@ -37,14 +37,14 @@ app/
 1. MainActivity.onCreate() calls enableEdgeToEdge().
 2. Compose content is installed through setContent { IncomingBubbleDemoScreen() }, implemented in IncomingMessageBubble.kt.
 3. IncomingBubbleDemoScreen selects a chat-like background for system Light/Dark mode and applies safeDrawingPadding().
-4. IncomingMessageBubble() renders message and timestamp with native Compose Text inside a width-constrained Box. A custom Layout measures message wrapping independently and places timestamp beside the final visual line only when the complete timestamp fits; otherwise it adds a right-aligned timestamp line.
+4. IncomingMessageBubble() renders message and timestamp with native Compose Text inside a width-constrained Box. SubcomposeLayout measures the message and obtains its current TextLayoutResult, then positions timestamp at the content's right edge on the final visual line when it fits; otherwise it adds a right-aligned timestamp line. A one-line bubble can expand naturally to fit metadata.
 5. IncomingBubbleShape builds a single rounded body plus an outward-protruding top-left tail using Compose Path; the tail's upper edge is straight and level with the bubble top; message text is not Canvas-drawn.
 6. Light/Dark Preview functions live alongside the component in IncomingMessageBubble.kt.
 
 ## CHG-001 component design
 
 - **File separation:** MainActivity.kt contains only the Activity host; the full editable bubble implementation, demo screen and Preview functions live together in IncomingMessageBubble.kt.
-- **Native UI:** Box, BoxWithConstraints, Layout, Text, Modifier.background, widthIn and padding handle layout and text rendering. Message and timestamp remain native Text; MessageWithTimestamp uses TextLayoutResult final-line geometry to place timestamp without changing message wrapping.
+- **Native UI:** Box, BoxWithConstraints, Layout, Text, Modifier.background, widthIn and padding handle layout and text rendering. Message and timestamp remain native Text; MessageWithTimestamp uses SubcomposeLayout and current TextLayoutResult final-line geometry to right-align timestamp without changing multi-line message wrapping.
 - **Custom geometry:** `IncomingBubbleShape` returns an Outline.Generic Path containing the body and outward top-left tail as one silhouette. CHG-002 adds explicit tail space and reserves matching content padding; CHG-003 makes the tail's upper edge straight.
 - **Responsive sizing (CHG-004):** `BoxWithConstraints` reads the available parent width. The bubble's maximum width uses adaptive fractions (0.88 / 0.72 / 0.60 / 0.52) across increasing width tiers; `widthIn(max = ...)` caps growth without forcing short messages to fill the available width. The parent should provide bounded constraints for the chat-content area.
 - **Customization:** The Composable exposes message, timestamp, colors, cornerRadius, tailWidth, tailHeight and padding parameters. Maximum width is derived from parent constraints rather than a fixed Dp argument.
@@ -68,3 +68,14 @@ Source structure বদলালে tree ও responsibility/dependency direction
 - Both elements remain native Compose Text; no Canvas text drawing and no new dependency.
 - This models the user's WhatsApp screenshot behavior as an independent UI implementation, not WhatsApp source.
 - **Verification:** CHG-005 Build, Preview and device behavior are pending user confirmation.
+
+
+## CHG-006 timestamp measurement correction
+- `MessageWithTimestamp` now uses `SubcomposeLayout` rather than a regular `Layout` plus remembered state.
+- The message Text is subcomposed and measured first; its `TextLayoutResult` is captured during that measure pass, avoiding stale remembered geometry when parent width changes.
+- Timestamp is positioned against the right edge of the content width, not immediately after the final glyph.
+- For one-line text, the bubble may expand naturally to include the timestamp if the parent's maximum width permits it.
+- For multi-line text, the established message width is retained; the complete timestamp plus a 4dp gap must fit after the final line's right edge or it moves to its own right-aligned line.
+- The timestamp uses a 16sp line height to keep the extra metadata row aligned with the message line rhythm.
+- Demo message explicit newline restored to keep multi-line preview coverage.
+- **Verification:** CHG-006 Build/Preview/device remain pending user confirmation.
