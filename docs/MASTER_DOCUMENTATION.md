@@ -59,6 +59,7 @@ Starter Greeting screen-এ centered Click Me button:
 | Bugs and fixes | [BUGS](BUGS.md) |
 | Decisions and rationale | [DECISIONS](DECISIONS.md) |
 | Release/version record | [RELEASES](RELEASES.md) |
+| Security/privacy hygiene | [SECURITY](SECURITY.md) |
 | Commit/Pull/Build/Preview instructions | [DEVELOPMENT WORKFLOW](DEVELOPMENT_WORKFLOW.md) |
 
 Master-এ summary/status থাকবে; বিস্তারিত canonical file-এ থাকবে। অকারণে একই তথ্য duplicate করবেন না।
@@ -125,7 +126,7 @@ Failed/pending attempt [TESTING.md](TESTING.md)-এ থাকবে। ১০ট
 
 - **No silent scope creep:** নতুন feature/dependency যোগের আগে goal ও impact যাচাই করুন।
 - **Dependency discipline:** version, reason, compatibility ও build result নথিভুক্ত করুন।
-- **Security:** token, password, keystore, signing key বা private data docs/commit-এ নয়। Secret leak হলে credential rotate করতে হবে।
+- **Security:** token, password, keystore, signing key বা private data docs/commit-এ নয়। Secret leak হলে credential rotate করতে হবে। [Security & Privacy](SECURITY.md) অনুসরণ করুন। Repository public থাকলে commit metadata-ও public; future commit-এ private email প্রকাশ না করতে GitHub noreply email ব্যবহার করুন।
 - **Data safety:** storage/network/auth change-এ failure, offline, permission ও data-loss scenario বিবেচনা করুন।
 - **Accessibility:** interactive UI-তে semantics, content description, touch target, contrast ও font scaling বিবেচনা করুন।
 - **Responsive UI:** screen size, orientation ও system bars প্রাসঙ্গিক হলে যাচাই করুন।
