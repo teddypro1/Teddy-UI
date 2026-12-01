@@ -61,3 +61,15 @@
 - **Review trigger:**
 
 Significant architecture, storage, security, navigation, networking, dependency and data migration choices এখানে record করুন।
+
+
+### ADR-007 — Derive incoming bubble maximum width from parent constraints
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Context/problem:** A fixed Dp maximum width is not robust across different chat-pane sizes, split-screen, orientation changes and larger windows. A percentage should apply to the usable chat content area, not the physical device display.
+- **Decision:** Use Compose `BoxWithConstraints` to read the parent-provided width and choose a maximum-width fraction by available-width tier: 0.88 below 600dp, 0.72 below 840dp, 0.60 below 1200dp, and 0.52 at/above 1200dp. Apply it with `widthIn(max = ...)`; do not force the bubble to occupy that width.
+- **Alternatives considered:** Fixed `Dp` maximum; one constant fraction at every width; forcing every bubble to fill a percentage of the chat area.
+- **Why chosen:** Responsive to the actual available layout space; short messages remain compact, while long messages wrap at an adaptive limit. Lower fractions on wider layouts reduce excessively long text lines.
+- **Consequences/trade-offs:** The fractions and thresholds are project design heuristics, not Android-mandated values, and should be visually reviewed on real target layouts. The parent must provide bounded width constraints corresponding to the chat-content area.
+- **Related Change/Feature IDs:** CHG-004, FEAT-003.
+- **Review trigger:** Screenshot/device feedback, chat-pane width changes, or observed line-length/readability problems.

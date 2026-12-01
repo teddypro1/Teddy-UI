@@ -15,13 +15,14 @@
 ## 2. Live repository baseline (verified 2026-12-01)
 
 - **Repository:** teddypro1/Teddy-UI; visibility: Public; branch: main
-- **Latest app-code commit:** `47459a4961572399572fecbb4cb3b0eccfcf34b5` — CHG-003 Straighten tail top edge and anchor timestamp bottom-right
-- **Previous app-code commit:** `24fe10251497082620f37d1192d39c473f7abb0b` — CHG-002 dedicated bubble file and visible top-left tail
+- **Latest app-code commit:** `611a52127b1cf731348e1434e558348539383f93` — CHG-004 adaptive incoming bubble width
+- **Recent user source commits:** `35f892cc7de676d7553220454705d8238dd4a2ec` and `de57047c46fd161677c4f4f94864cccf3f36f0c5` — padding/line-height and timestamp refinements, preserved before CHG-004.
+- **Previous app-code baseline:** `47459a4961572399572fecbb4cb3b0eccfcf34b5` — CHG-003 tail/timestamp layout.
 - **Current source files:** `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt` and `IncomingMessageBubble.kt`
 - **Source observation:** MainActivity remains a minimal Activity host. Bubble implementation, custom Shape, demo screen and previews live in IncomingMessageBubble.kt.
-- **Tail/timestamp update:** CHG-003 makes the tail's upper edge straight and level with the bubble top, and positions timestamp as a separate bottom-right line.
-- **Build status:** Build #1 (CHG-001) and Build #2 (CHG-002) confirmed successful by user; CHG-003 Build pending.
-- **Latest documentation sync:** DOC-008 (this update).
+- **Responsive width update:** CHG-004 removes the fixed `maxWidth: Dp` parameter and calculates a maximum width from the bounded parent chat-area width using adaptive fractions.
+- **Build status:** Build #1 (CHG-001) and Build #2 (CHG-002) confirmed successful by user; latest CHG-004 source Build pending.
+- **Latest documentation sync:** DOC-009 (this update).
 - **Compose Preview / Device:** Not confirmed.
 - **Release status:** No release recorded.
 
@@ -144,4 +145,4 @@ Failed/pending attempt [TESTING.md](TESTING.md)-এ থাকবে। ১০ট
 
 Initial app source baseline: First Commit, SHA 48c71c35a5ff38c593061709101327be9b51d93c। Initial docs commits: 6ad0e74, 07d1d69, b4a0d18 (পূর্ণ SHA Git history-তে)। এগুলো documentation commits, app build নয়।
 
-**Immediate next action:** CHG-003 code ও docs commits CodeAssist-এ Pull করুন, তারপর Build করুন। Build সফল হলে straight tail upper edge এবং bottom-right timestamp যাচাই করুন।
+**Immediate next action:** CHG-004 code ও docs commits CodeAssist-এ Pull করুন, তারপর Build করুন। Build সফল হলে narrow/medium/wide chat-area width-এ short ও long message bubble-এর natural sizing এবং wrapping যাচাই করুন।

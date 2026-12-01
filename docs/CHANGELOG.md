@@ -84,3 +84,18 @@
 - **Summary:** Master dashboard, change/feature/bug/decision tracking, architecture, testing, release records and Pull → Build/Preview workflow introduced. Build History moved under docs/build-history/.
 - **Commit SHA:** 6980261f0e984e5e8aa74b1214ff5a3eae4b4fac — Expand project documentation and change tracking system.
 - **Verification:** GitHub docs/tree verification; app Build Not Applicable.
+
+
+### CHG-004 — Adaptive maximum width for incoming bubble
+- **Date:** 2026-12-01
+- **Type:** UI / Responsive layout
+- **Reason:** A fixed `maxWidth: Dp` does not adapt reliably across phones, split-screen, landscape and larger windows. The width should be derived from the actual space available to the chat content.
+- **Previous → new:** Fixed `maxWidth = 520.dp` → maximum width calculated from the parent constraints through `BoxWithConstraints`.
+- **Changed file:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`.
+- **Implementation:** Removed the public fixed `maxWidth` parameter and added adaptive fractions of the available parent width: 0.88 below 600dp, 0.72 below 840dp, 0.60 below 1200dp, and 0.52 at/above 1200dp. `widthIn(max = responsiveMaxWidth)` remains a maximum constraint, so short messages retain their natural width and longer messages wrap at the responsive limit. The measured parent should be the bounded chat-content area, not the physical display width.
+- **Rationale note:** These fractions are project design heuristics, not mandatory Android platform percentages. No new dependency.
+- **Related:** FEAT-003, ADR-007.
+- **Code commit:** `611a52127b1cf731348e1434e558348539383f93` — CHG-004 Add adaptive incoming bubble width.
+- **Documentation sync:** DOC-009 (this commit).
+- **Build / Preview / Device:** Pending user Pull and Build; Preview/device not confirmed.
+- **Status:** Implemented-Unverified; Pull → Build → test across narrow, medium and wide parent widths.

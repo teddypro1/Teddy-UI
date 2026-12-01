@@ -46,9 +46,10 @@ app/
 - **File separation:** MainActivity.kt contains only the Activity host; the full editable bubble implementation, demo screen and Preview functions live together in IncomingMessageBubble.kt.
 - **Native UI:** Box, Column, Text, Modifier.background, widthIn and padding handle layout and text rendering. Timestamp is a separate Text aligned to the content's end.
 - **Custom geometry:** `IncomingBubbleShape` returns an Outline.Generic Path containing the body and outward top-left tail as one silhouette. CHG-002 adds explicit tail space and reserves matching content padding; CHG-003 makes the tail's upper edge straight.
-- **Customization:** The Composable exposes message, timestamp, colors, maxWidth, cornerRadius, tailWidth, tailHeight and padding parameters.
+- **Responsive sizing (CHG-004):** `BoxWithConstraints` reads the available parent width. The bubble's maximum width uses adaptive fractions (0.88 / 0.72 / 0.60 / 0.52) across increasing width tiers; `widthIn(max = ...)` caps growth without forcing short messages to fill the available width. The parent should provide bounded constraints for the chat-content area.
+- **Customization:** The Composable exposes message, timestamp, colors, cornerRadius, tailWidth, tailHeight and padding parameters. Maximum width is derived from parent constraints rather than a fixed Dp argument.
 - **Dependencies:** No dependency or module configuration change.
-- **Verification:** CHG-002 Build #2 confirmed successful by user. CHG-003 source update is committed; its Build, Preview and device result are pending.
+- **Verification:** CHG-002 Build #2 confirmed successful by user. CHG-004 is the latest source update; its Build, Preview and device result are pending.
 
 ## Architecture not yet established
 

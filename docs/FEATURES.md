@@ -40,15 +40,16 @@
 - **Acceptance criteria:**
   1. Bubble-এর Tail top-left-এ থাকবে, body bounds-এর বাইরে দৃশ্যমানভাবে protrude করবে এবং Body-এর সঙ্গে একটানা Shape হবে.
   2. Message ও timestamp native Compose Text হিসেবে render হবে।
-  3. Message content maximum width-এর মধ্যে wrap করবে।
+  3. Message content parent chat-area width থেকে responsive maximum width পাবে; short message natural width-এ থাকবে এবং দীর্ঘ message সেই সীমায় wrap করবে।
   4. Light ও Dark color variants থাকবে।
-  5. Corner radius, tail dimensions, padding, width ও colors function parameters থেকে পরিবর্তনযোগ্য হবে।
+  5. Corner radius, tail dimensions, padding ও colors function parameters থেকে পরিবর্তনযোগ্য হবে; maximum width fixed Dp নয়, parent width অনুযায়ী adaptive হবে।
   6. সব app implementation একটিমাত্র `.kt` ফাইলে থাকবে; নতুন dependency লাগবে না।
   7. CodeAssist Build, Preview এবং device verification সফল হলে তবেই Verified হবে।
-- **Related:** CHG-001, ADR-005.
+- **Related:** CHG-001, CHG-004, ADR-005, ADR-007.
 - **Build:** Build #1 (CHG-001) and Build #2 (CHG-002) successful (user-confirmed). CHG-003 is the current source update and requires a new Build.
 - **Preview / device:** Not confirmed.
-- **Next action:** Pull CHG-003 → Build → inspect straight top tail edge and bottom-right timestamp.
+- **Responsive width (CHG-004):** 88% / 72% / 60% / 52% of bounded parent width across increasing width tiers; these are project heuristics. Parent should represent the usable chat-content area.
+- **Next action:** Pull CHG-004 → Build → inspect short/long messages across narrow, medium and wide layouts.
 
 ## Feature entry template
 
