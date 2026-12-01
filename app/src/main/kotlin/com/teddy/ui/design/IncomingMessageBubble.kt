@@ -5,17 +5,14 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Layout
+import androidx.compose.foundation.layout.SubcomposeLayout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Size
@@ -31,6 +28,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.roundToPx
+import kotlin.math.ceil
 import androidx.compose.ui.unit.sp
 
 /**
@@ -116,9 +114,10 @@ fun IncomingMessageBubble(
 }
 
 /**
- * Measures message wrapping without reserving timestamp space. The timestamp
- * is appended to the final visual line only if its complete width fits;
- * otherwise it occupies its own right-aligned line without moving message words.
+ * Measures the message at its natural bubble width first. For a single-line
+ * message, the bubble may grow to fit the timestamp. For multi-line messages,
+ * the timestamp shares the final line only if it fits inside the message's
+ * established width; otherwise it gets its own right-aligned line.
  */
 @Composable
 private fun MessageWithTimestamp(
@@ -127,20 +126,24 @@ private fun MessageWithTimestamp(
     messageColor: Color,
     timestampColor: Color
 ) {
-    val messageStyle = remember { TextStyle(fontSize = 14.sp, lineHeight = 16.sp) }
-    val timestampStyle = remember { TextStyle(fontSize = 11.sp) }
-    var messageLayout by remember(message) {
-        mutableStateOf<TextLayoutResult?>(null)
-    }
+    val messageStyle = TextStyle(fontSize = 14.sp, lineHeight = 16.sp)
+    val timestampStyle = TextStyle(fontSize = 11.sp, lineHeight = 16.sp)
 
-    Layout(
-        content = {
+    SubcomposeLayout { constraints ->
+        var messageTextLayout: TextLayoutResult? = null
+
+        val messagePlaceable = subcompose("message") {
             Text(
                 text = message,
                 color = messageColor,
                 style = messageStyle,
-                onTextLayout = { messageLayout = it }
+                onTextLayout = { messageTextLayout = it }
             )
+        }.first().measure(
+            constraints.copy(minWidth = 0, minHeight = 0)
+        )
+
+        val timestampPlaceable = subcompose("timestamp") {
             Text(
                 text = timestamp,
                 color = timestampColor,
@@ -148,52 +151,56 @@ private fun MessageWithTimestamp(
                 maxLines = 1,
                 softWrap = false
             )
-        }
-    ) { measurables, constraints ->
-        val messagePlaceable = measurables[0].measure(
-            constraints.copy(minWidth = 0, minHeight = 0)
-        )
-        val timestampPlaceable = measurables[1].measure(
+        }.first().measure(
             constraints.copy(minWidth = 0, minHeight = 0)
         )
 
-        val lineIndex = ((messageLayout?.lineCount ?: 1) - 1).coerceAtLeast(0)
-        val lastLineRight = messageLayout
+        val textLayout = messageTextLayout
+        val lineCount = textLayout?.lineCount ?: 1
+        val lastLineIndex = (lineCount - 1).coerceAtLeast(0)
+        val lastLineRight = textLayout
             ?.takeIf { it.lineCount > 0 }
-            ?.getLineRight(lineIndex)
+            ?.getLineRight(lastLineIndex)
             ?: messagePlaceable.width.toFloat()
-        val lastLineBottom = messageLayout
+        val lastLineBottom = textLayout
             ?.takeIf { it.lineCount > 0 }
-            ?.getLineBottom(lineIndex)
+            ?.getLineBottom(lastLineIndex)
             ?: messagePlaceable.height.toFloat()
 
         val gap = 4.dp.roundToPx()
-        val fitsBesideMessage =
-            lastLineRight + gap + timestampPlaceable.width <= constraints.maxWidth
+        val requiredTimestampWidth =
+            ceil(lastLineRight).toInt() + gap + timestampPlaceable.width
 
-        val timestampX: Int
-        val timestampY: Int
-        val contentWidth: Int
-        val contentHeight: Int
-
-        if (fitsBesideMessage) {
-            timestampX = lastLineRight.toInt() + gap
-            timestampY = (lastLineBottom.toInt() - timestampPlaceable.height)
-                .coerceAtLeast(0)
-            contentWidth = maxOf(messagePlaceable.width, timestampX + timestampPlaceable.width)
-            contentHeight = maxOf(
-                messagePlaceable.height,
-                timestampY + timestampPlaceable.height
-            )
+        // A one-line bubble can grow naturally to accommodate its timestamp.
+        // For multi-line text, keep the width established by the message itself.
+        val timestampFits = if (lineCount == 1) {
+            requiredTimestampWidth <= constraints.maxWidth
         } else {
-            contentWidth = maxOf(messagePlaceable.width, timestampPlaceable.width)
-            timestampX = contentWidth - timestampPlaceable.width
-            timestampY = messagePlaceable.height
-            contentHeight = messagePlaceable.height + timestampPlaceable.height
+            requiredTimestampWidth <= messagePlaceable.width
         }
 
-        val layoutWidth = contentWidth.coerceIn(constraints.minWidth, constraints.maxWidth)
-        val layoutHeight = contentHeight.coerceIn(constraints.minHeight, constraints.maxHeight)
+        val contentWidth = when {
+            timestampFits && lineCount == 1 ->
+                maxOf(messagePlaceable.width, requiredTimestampWidth)
+            else ->
+                maxOf(messagePlaceable.width, timestampPlaceable.width)
+        }
+
+        val timestampX = contentWidth - timestampPlaceable.width
+        val timestampY = if (timestampFits) {
+            (lastLineBottom.toInt() - timestampPlaceable.height).coerceAtLeast(0)
+        } else {
+            messagePlaceable.height
+        }
+
+        val contentHeight = if (timestampFits) {
+            maxOf(messagePlaceable.height, timestampY + timestampPlaceable.height)
+        } else {
+            messagePlaceable.height + timestampPlaceable.height
+        }
+
+        val layoutWidth = constraints.constrainWidth(contentWidth)
+        val layoutHeight = constraints.constrainHeight(contentHeight)
 
         layout(layoutWidth, layoutHeight) {
             messagePlaceable.placeRelative(0, 0)
@@ -295,7 +302,7 @@ internal fun IncomingBubbleDemoScreen() {
     ) {
         Column {
             IncomingMessageBubble(
-                message = "Hello! Welcome to Teddy-UI 👋 This is our first WhatsApp-style incoming message bubble.",
+                message = "Hello! Welcome to Teddy-UI 👋\nThis is our first WhatsApp-style incoming message bubble.",
                 timestamp = "10:45 AM"
             )
         }
