@@ -82,3 +82,11 @@ Initial documentation upgrade-এর সময় কোনো failed বা succes
   4. Resize parent width while keeping same message; timestamp position updates using current text geometry.
   5. Explicit newline in demo message remains a multi-line test.
 - **Expected constraint:** Timestamp must not reserve width that changes message word wrapping.
+
+
+### FIX-002 — Compile error retest
+- **Code commit:** `3284597833638e723cd260b8877c3dc1283174d6`
+- **Correction:** SubcomposeLayout imported from `androidx.compose.ui.layout`; invalid top-level roundToPx import removed.
+- **CodeAssist Pull:** Pending user
+- **CodeAssist Build:** Pending user
+- **Expected:** The unresolved receiver and cascading measurement errors should clear once SubcomposeLayout resolves. Any remaining independent diagnostics must be reviewed from the next Build output.

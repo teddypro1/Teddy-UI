@@ -128,3 +128,13 @@
 - **Documentation sync:** DOC-011 (this commit).
 - **Build / Preview / Device:** Pending user Pull and Build; no successful verification claimed.
 - **Status:** Implemented-Unverified; verify single-line, multi-line-fit, multi-line-overflow and width-change cases.
+
+
+### FIX-002 — Correct Compose SubcomposeLayout imports
+- **Date:** 2026-12-01
+- **Related change:** CHG-006
+- **Problem:** CodeAssist compiler reported unresolved `SubcomposeLayout` and `roundToPx`. The SubcomposeLayout import incorrectly referenced `androidx.compose.foundation.layout`; the actual API package is `androidx.compose.ui.layout`. `Dp.roundToPx()` is available from the active Density/MeasureScope receiver and does not need a top-level import.
+- **Fix:** Changed the SubcomposeLayout import to `androidx.compose.ui.layout.SubcomposeLayout` and removed the invalid `androidx.compose.ui.unit.roundToPx` import. The remaining receiver/type errors were cascading from the unresolved layout API and are expected to resolve with the corrected import.
+- **Changed file:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`.
+- **Code commit:** `3284597833638e723cd260b8877c3dc1283174d6`.
+- **Build:** Pending user Pull and Build; no compile success claimed.

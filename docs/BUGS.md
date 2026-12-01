@@ -49,3 +49,14 @@ Reproduction steps invent করবেন না এবং relevant retest ছ�
 - **Retest evidence / exact commit:** Pending user Pull and Build; device retest not confirmed.
 - **Regression checks:** Single-line, multi-line fit, multi-line overflow, width resize, explicit newline, font scaling and RTL.
 - **Notes:** Fixed-Unverified until CodeAssist Build and visual/device review are confirmed.
+
+
+### BUG-002 — Incorrect SubcomposeLayout and roundToPx imports
+- **Status:** Fix committed; Build unverified
+- **Date:** 2026-12-01
+- **Affected commit:** CHG-006 `508ab9ed4c1ecc2ae4b34ec025b3c21967ff3fa8`
+- **Symptom:** CodeAssist reported unresolved `SubcomposeLayout` and `roundToPx`; related measure-scope, constraints and subcompose errors cascaded from the unresolved layout import.
+- **Root cause:** SubcomposeLayout was imported from the Foundation layout package instead of `androidx.compose.ui.layout`; roundToPx was imported as a top-level function though it is available as a Density receiver extension.
+- **Fix:** Corrected the SubcomposeLayout package and removed the invalid roundToPx import.
+- **Fix commit:** `3284597833638e723cd260b8877c3dc1283174d6`.
+- **Retest:** Pull FIX-002 and Build. Confirm whether any independent compiler errors remain.
