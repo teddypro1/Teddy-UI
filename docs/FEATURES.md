@@ -32,6 +32,23 @@
 - **Verification:** CodeAssist Build; তারপর Live Preview বা device run-এ visual/interaction check।
 - **Related:** Master-এর next task।
 
+### FEAT-003 — WhatsApp-inspired Incoming Message Bubble
+- **Status:** Implemented-Unverified
+- **Purpose:** একটি reusable ও user-customizable Incoming Message Bubble তৈরি করা, যা WhatsApp-এর classic received-message appearance অনুসরণ করে।
+- **Source:** `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt` (single-file implementation).
+- **Behavior:** বাম-উপরের দিকে curved tail-সহ rounded bubble; message text ও timestamp; system Light/Dark mode অনুযায়ী default colors; long text-এর natural wrapping.
+- **Acceptance criteria:**
+  1. Bubble-এর Tail top-left-এ থাকবে এবং Body-এর সঙ্গে একটানা Shape হবে।
+  2. Message ও timestamp native Compose Text হিসেবে render হবে।
+  3. Message content maximum width-এর মধ্যে wrap করবে।
+  4. Light ও Dark color variants থাকবে।
+  5. Corner radius, tail dimensions, padding, width ও colors function parameters থেকে পরিবর্তনযোগ্য হবে।
+  6. সব app implementation একটিমাত্র `.kt` ফাইলে থাকবে; নতুন dependency লাগবে না।
+  7. CodeAssist Build, Preview এবং device verification সফল হলে তবেই Verified হবে।
+- **Related:** CHG-001, ADR-005.
+- **Verification:** Pending User; no Build/Preview/device result confirmed.
+- **Next action:** Pull → Build → inspect Light/Dark Preview → device test.
+
 ## Feature entry template
 
 ### FEAT-XXX — Feature name

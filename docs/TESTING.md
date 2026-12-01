@@ -6,8 +6,8 @@ Build, Compose Preview, device execution এবং automated tests আলাদ�
 
 | Layer | Status | Evidence |
 |---|---|---|
-| GitHub source commit | Passed | Initial source and current MainActivity inspected |
-| CodeAssist Build | Not Run / not user-confirmed | No confirmation available |
+| GitHub source commit | Passed | CHG-001 commits `5e16e9c` and `be947f5`; latest source fetched and inspected |
+| CodeAssist Build | Pending User | CHG-001 changes Kotlin/Compose source; no Build result available yet |
 | Compose Live Preview | Not confirmed | No user report |
 | Emulator / physical device | Not confirmed | No user report |
 | Automated tests | Not established | No test suite confirmed |

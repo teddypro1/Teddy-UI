@@ -28,6 +28,22 @@
 - **Verification:** CodeAssist Build / Preview / Device — Not confirmed.
 - **Status:** Baseline only; first confirmed feature change pending.
 
+## App code changes
+
+### CHG-001 — Single-file WhatsApp-inspired Incoming Message Bubble
+- **Date:** 2026-12-01
+- **Type:** UI / Feature
+- **Summary:** Starter Greeting UI-কে একটি Incoming Message Bubble demo দিয়ে প্রতিস্থাপন করা হয়েছে। User requirement অনুযায়ী Bubble Tail top-left-এ এবং সব implementation একটিমাত্র Kotlin source file-এ রাখা হয়েছে।
+- **Previous behavior → new behavior:** `Greeting("World")` text → customizable incoming bubble demo with message, timestamp, curved top-left tail, Light/Dark colors and Compose Previews.
+- **Changed source:** `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt` (only app source file changed).
+- **Implementation:** Native Compose `Box`/`Text`; one custom `Shape`/`Path` defines the continuous rounded body + top-left tail. No Canvas-based text drawing and no new dependency.
+- **Customization:** message, timestamp, colors, max width, corner radius, tail width/height and horizontal/vertical padding.
+- **Related Feature/Decision:** FEAT-003; ADR-005.
+- **Code commits:** `5e16e9cdcad8d7578496e1a9f2bd4e524bd99dfa` — Add single-file incoming message bubble with top-left tail; `be947f518d15e02dcff574755f77ee623f421ae1` — Fix Compose system theme import.
+- **Documentation sync commit SHA:** Pending creation.
+- **Build / Preview / Device / Tests:** Not run / not user-confirmed.
+- **Status:** Implemented-Unverified; Pull and CodeAssist Build pending.
+
 ## Documentation / workflow history
 
 ### DOC-001 — Initial documentation set

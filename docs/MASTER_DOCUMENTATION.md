@@ -12,20 +12,21 @@
 - **Current Activity:** app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt
 - **Documentation index:** [README](README.md)
 
-## 2. Live repository baseline (2026-12-01)
+## 2. Live repository baseline (verified 2026-12-01)
 
-- **Repository HEAD immediately before this documentation upgrade:** b4a0d1805c5928b588aca7224220d8382754f855
-- **Documentation upgrade commit:** 6980261f0e984e5e8aa74b1214ff5a3eae4b4fac — Expand project documentation and change tracking system
-- **HEAD message:** Add Teddy-UI master progress documentation
-- **Branch:** main
-- **Latest known app-code commit:** 48c71c35a5ff38c593061709101327be9b51d93c — First Commit
-- **Current source file blob:** 197b17b123c322400ebc99751ddad578250cf396
-- **Source observation:** MainActivity still shows Greeting("World"); Click Me implementation is not present.
-- **Build status:** No user-confirmed successful CodeAssist Build recorded.
+- **Repository:** teddypro1/Teddy-UI; visibility: Public; branch: main
+- **Latest inspected HEAD before this docs sync:** be947f518d15e02dcff574755f77ee623f421ae1 — CHG-001 Fix Compose system theme import
+- **Initial feature code commit:** 5e16e9cdcad8d7578496e1a9f2bd4e524bd99dfa — CHG-001 Add single-file incoming message bubble with top-left tail
+- **Latest code commit:** be947f518d15e02dcff574755f77ee623f421ae1
+- **Current source:** app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt
+- **Current source file blob:** 2b14375bce510658511aa113e6b8e8dee4dcf1e7
+- **Source observation:** MainActivity now displays the Incoming Message Bubble demo. The component, custom top-left-tail Shape, Light/Dark previews and demo screen are all in this single Kotlin file.
+- **Build status:** CodeAssist Build not run / not user-confirmed.
+- **Compose Preview status:** Not confirmed.
 - **Device/Emulator status:** Not confirmed.
 - **Release status:** No release recorded.
 
-এই section upgrade commit-এর সময়কার verified snapshot। পরবর্তী commit-এর পর latest values update করতে হবে। নতুন chat-এ live main HEAD ও source পুনরায় inspect করতে হবে।
+এই section সর্বশেষ docs sync-এর আগে verified snapshot। নতুন chat-এ live main HEAD ও source পুনরায় inspect করতে হবে।
 
 ## 3. Current project dashboard
 
@@ -36,16 +37,20 @@
 
 ### In progress / not verified
 - [ ] এই documentation upgrade-এর পর CodeAssist-এ Pull।
-- [ ] প্রথম meaningful app UI change implement করা।
+- [x] প্রথম meaningful app UI change (Incoming Message Bubble) GitHub-এ implement করা হয়েছে; verification pending।
 - [ ] CodeAssist Build verification।
 - [ ] Device/Emulator verification।
 
-### Next app task
-Starter Greeting screen-এ centered Click Me button:
-- Button text: Click Me
-- Tap করলে Toast: Hello from Teddy-UI!
-- Existing package ও Compose setup অক্ষুণ্ণ রাখা।
-- কাজ শেষে code commit, documentation sync, CodeAssist Pull, তারপর Build।
+### Current app feature
+**FEAT-003 — WhatsApp-inspired Incoming Message Bubble**
+- Single source file: `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt`
+- Custom rounded Bubble Shape with a curved **top-left tail**.
+- Native Compose Text for message and timestamp; Light/Dark color handling.
+- Customization parameters: colors, maximum width, corner radius, tail width/height and padding.
+- Code is committed; CodeAssist Build, Preview and device verification are pending.
+
+### Next action
+CodeAssist → Source Control → Pull, then Build. After a successful Build, inspect the Light/Dark Compose Previews and run the app to verify the bubble tail, wrapping and timestamp.
 
 ## 4. Canonical documentation by subject
 
@@ -138,4 +143,4 @@ Failed/pending attempt [TESTING.md](TESTING.md)-এ থাকবে। ১০ট
 
 Initial app source baseline: First Commit, SHA 48c71c35a5ff38c593061709101327be9b51d93c। Initial docs commits: 6ad0e74, 07d1d69, b4a0d18 (পূর্ণ SHA Git history-তে)। এগুলো documentation commits, app build নয়।
 
-**Immediate next action:** এই documentation commit CodeAssist-এ Pull করুন। এটি docs-only—Build দরকার নেই; updated Markdown documents review করুন। পরবর্তী app task centered Click Me + Toast implementation; সেটির পরে Build আবশ্যক।
+**Immediate next action:** সর্বশেষ code ও documentation commits CodeAssist-এ Pull করুন। Kotlin/Compose source পরিবর্তিত হয়েছে, তাই Pull-এর পর CodeAssist Build আবশ্যক। Build সফল হলে Light/Dark Preview এবং device run-এ Tail-এর অবস্থান, text wrapping ও timestamp যাচাই করুন। User confirmation না পাওয়া পর্যন্ত verification Pending থাকবে।

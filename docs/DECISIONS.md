@@ -28,6 +28,17 @@
 - **Evidence:** Established project workflow.
 - **Rationale:** Single-branch CodeAssist/GitHub workflow maintain করা।
 
+### ADR-005 — Native Compose bubble with a custom top-left tail
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Context/problem:** User wants a WhatsApp-inspired Incoming Message Bubble, including the top-left tail, with all implementation kept in one editable Kotlin file.
+- **Decision:** Use native Jetpack Compose layout and Text components. Define the bubble silhouette (rounded body + curved top-left tail) with one custom `Shape` backed by `Path`. Keep Activity, demo, Composable, Shape and previews together in `MainActivity.kt`.
+- **Alternatives considered:** Draw the entire bubble and text on Canvas; use only a rounded rectangle with no tail; split the component across multiple Kotlin files.
+- **Why chosen:** Native Text retains text layout, accessibility and font scaling; a custom Shape provides the required tail without drawing text manually; one file matches the user's editability requirement.
+- **Consequences/trade-offs:** Tail geometry is custom and needs visual verification against the intended reference. This is an independently implemented approximation of the visible design, not WhatsApp's proprietary source code. No new dependency is required.
+- **Related Change/Feature IDs:** CHG-001, FEAT-003.
+- **Review trigger:** User visual feedback, Tail geometry mismatch, grouping requirements or future reusable-library extraction.
+
 ## Decision entry template
 
 ### ADR-XXX — Decision title
