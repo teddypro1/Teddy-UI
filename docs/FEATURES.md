@@ -47,7 +47,7 @@
   7. সব app implementation একটিমাত্র `.kt` ফাইলে থাকবে; নতুন dependency লাগবে না।
   8. CodeAssist Build, Preview এবং device verification সফল হলে তবেই Verified হবে.
 - **Related:** CHG-001, CHG-004, CHG-005, CHG-006, BUG-001, ADR-005, ADR-007, ADR-008.
-- **Build:** Build #1 (CHG-001) and Build #2 (CHG-002) successful (user-confirmed). CHG-006 is the current source update and requires a new Build. CHG-004 Build #3 was user-confirmed.
+- **Build:** Build #1 (CHG-001) and Build #2 (CHG-002) successful (user-confirmed). CHG-007 is the current source update and requires a new Build; FIX-003 Build #4 is user-confirmed. CHG-004 Build #3 was user-confirmed.
 - **Preview / device:** Not confirmed.
 - **Responsive width (CHG-004):** 88% / 72% / 60% / 52% of bounded parent width across increasing width tiers; these are project heuristics. Parent should represent the usable chat-content area.
 - **Next action:** Pull CHG-006 → Build → inspect single-line timestamp, multi-line fit/overflow, right alignment and width changes; confirm message wrapping is unchanged.
