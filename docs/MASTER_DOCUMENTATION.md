@@ -15,7 +15,7 @@
 ## 2. Live repository baseline (verified 2026-12-01)
 
 - **Repository:** teddypro1/Teddy-UI; visibility: Public; branch: main
-- **Latest app-code commit:** `4e334445bc11a9c4bcf278e27d483ae8d02e1997` — CHG-003 Straighten tail top edge and anchor timestamp bottom-right
+- **Latest app-code commit:** `47459a4961572399572fecbb4cb3b0eccfcf34b5` — CHG-003 Straighten tail top edge and anchor timestamp bottom-right
 - **Previous app-code commit:** `24fe10251497082620f37d1192d39c473f7abb0b` — CHG-002 dedicated bubble file and visible top-left tail
 - **Current source files:** `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt` and `IncomingMessageBubble.kt`
 - **Source observation:** MainActivity remains a minimal Activity host. Bubble implementation, custom Shape, demo screen and previews live in IncomingMessageBubble.kt.
@@ -35,7 +35,7 @@
 - [x] Expanded documentation hub ও tracking framework তৈরি করা হচ্ছে।
 
 ### In progress / not verified
-- [ ] CHG-002 code ও docs sync CodeAssist-এ Pull।
+- [ ] CHG-003 code ও docs sync CodeAssist-এ Pull।
 - [x] Incoming Bubble implementation এবং dedicated source file GitHub-এ তৈরি।
 - [x] CHG-001 Build #1 এবং CHG-002 Build #2 সফল (user-confirmed)।
 - [ ] CHG-003 Pull ও Build; straight tail edge এবং timestamp যাচাই।
