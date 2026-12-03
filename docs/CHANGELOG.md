@@ -159,11 +159,17 @@
 - **Implementation:** Added a placement-only 2dp offset for the inline timestamp. Message Text measurement, line breaking, final-word position, timestamp horizontal alignment, and the separate-line overflow behavior are unchanged. No dependency added.
 - **Related:** FEAT-003, ADR-008, ADR-009.
 - **Code commit:** `1949fb3e8e1717608595a81ee86369c36f3f5940` — CHG-007 Lower inline timestamp for WhatsApp-like baseline.
-- **Build / Preview / Device:** Build pending user Pull; screenshot feedback prompted this change. New Preview/device result pending.
-- **Status:** Implemented-Unverified; Pull → Build → inspect inline-fit and overflow states, especially timestamp-to-message vertical offset and bottom padding.
+- **Build / Preview / Device:** Build #5 passed (user-confirmed 2026-12-03); updated Live Preview/device screenshot after this refinement is still pending.
+- **Status:** Build-verified; visual verification pending updated screenshot feedback.
 
 ### DOC-014 — Record CHG-007 and Build #4
 - **Date:** 2026-12-01
 - **Summary:** Recorded the user-confirmed FIX-003 Build #4 and the new CHG-007 inline timestamp visual refinement across the project status and verification records.
+- **Code commit:** `1949fb3e8e1717608595a81ee86369c36f3f5940`.
+- **Verification:** Documentation-only sync; app Build not applicable.
+
+### DOC-015 — Record user-confirmed CHG-007 Build #5
+- **Date:** 2026-12-03
+- **Summary:** Recorded successful CodeAssist Build #5 for CHG-007 in Build History, Master and Testing. Live Preview remains unconfirmed.
 - **Code commit:** `1949fb3e8e1717608595a81ee86369c36f3f5940`.
 - **Verification:** Documentation-only sync; app Build not applicable.
