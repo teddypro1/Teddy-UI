@@ -21,7 +21,7 @@
 - **Current source files:** `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt` and `IncomingMessageBubble.kt`
 - **Source observation:** MainActivity remains a minimal Activity host. Bubble implementation, custom Shape, demo screen and previews live in IncomingMessageBubble.kt.
 - **Responsive width update:** CHG-004 removes the fixed `maxWidth: Dp` parameter and calculates a maximum width from the bounded parent chat-area width using adaptive fractions.
-- **Build status:** Build #1 (CHG-001), #2 (CHG-002), #3 (CHG-004), and #4 (FIX-003) confirmed successful by user; CHG-007 is the latest source update and requires a fresh Build. CHG-005 was superseded before user Build confirmation.
+- **Build status:** Build #1 (CHG-001), #2 (CHG-002), #3 (CHG-004), #4 (FIX-003), and #5 (CHG-007) confirmed successful by user. CHG-005 was superseded before user Build confirmation.
 - **Latest documentation sync:** DOC-014 (CHG-007 visual timestamp refinement).
 - **Compose Preview / Device:** Not confirmed.
 - **Release status:** No release recorded.
@@ -39,7 +39,8 @@
 - [x] FIX-003-এর পর user-confirmed Build #4 সম্পন্ন।
 - [x] Incoming Bubble implementation এবং dedicated source file GitHub-এ তৈরি।
 - [x] CHG-001 Build #1 এবং CHG-002 Build #2 সফল (user-confirmed)।
-- [ ] CHG-007 Pull ও Build; inline timestamp-এর 2dp lower placement এবং overflow case যাচাই।
+- [x] CHG-007 Pull ও Build সফল (Build #5, user-confirmed)।
+- [ ] CHG-007-এর updated Live Preview screenshot-এ subtle lower timestamp baseline ও bottom padding যাচাই।
 - [ ] Device/Emulator verification।
 
 ### Current app feature
@@ -49,10 +50,10 @@
 - Native Compose Text plus one custom Shape/Path with an outward **top-left tail** whose upper edge is straight.
 - Timestamp uses `SubcomposeLayout`: native message Text is measured first, then timestamp is positioned at the content's right edge on the final line if it fits; otherwise it occupies a right-aligned additional line. A one-line bubble may grow naturally to accommodate its timestamp.
 - Light/Dark colors and editable width, corner radius, tail dimensions, padding and colors.
-- CHG-007 committed; Pull and Build pending. Inline-fit timestamp is shifted down 2dp without changing message measurement or wrapping.
+- CHG-007 committed and Build #5 successful (user-confirmed). Inline-fit timestamp is shifted down 2dp without changing message measurement or wrapping; visual screenshot confirmation remains pending.
 
 ### Next action
-CodeAssist → Source Control → Pull, then Build CHG-007. Inspect that inline timestamp sits subtly lower than the final message line, with balanced bottom padding; also verify timestamp-overflow and unchanged message wrapping.
+Inspect the updated CHG-007 Live Preview screenshot: confirm the inline timestamp sits subtly lower than the final message line with balanced bottom padding; also check timestamp-overflow and unchanged message wrapping.
 
 ## 4. Canonical documentation by subject
 
@@ -105,7 +106,7 @@ Implemented মানেই Verified নয়। Code commit হলেই Feature 
 
 ## 7. Build History policy
 
-প্রতি history file-এ সর্বোচ্চ ১০টি user-confirmed successful app build থাকবে। Current file: [Build-History-01](build-history/Build-History-01.md), এখন 4/10 (Build #1–#4 user-confirmed)।
+প্রতি history file-এ সর্বোচ্চ ১০টি user-confirmed successful app build থাকবে। Current file: [Build-History-01](build-history/Build-History-01.md), এখন 5/10 (Build #1–#5 user-confirmed)।
 
 একটি entry-র জন্য দরকার: meaningful code commit/SHA, CodeAssist Build success-এর user confirmation, changed files, purpose, implementation summary, date/number, Preview/device status, known issue ও next step।
 
