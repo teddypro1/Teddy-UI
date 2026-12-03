@@ -16,6 +16,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
@@ -51,15 +53,16 @@ fun OutgoingMessageBubble(
     tailWidth: Dp = 8.dp,
     tailHeight: Dp = 13.dp,
     horizontalPadding: Dp = 7.dp,
-    verticalPadding: Dp = 5.dp
+    verticalPadding: Dp = 5.dp,
+    showTail: Boolean = true
 ) {
     val isDark = isSystemInDarkTheme()
     val bubbleColor = backgroundColor ?: if (isDark) Color(0xFF005C4B) else Color(0xFFD9FDD3)
     val messageColor = textColor ?: if (isDark) Color(0xFFE9EDEF) else Color(0xFF111B21)
     val timeColor = timestampColor ?: if (isDark) Color(0xFF8696A0) else Color(0xFF667781)
     val ticksColor = statusColor ?: Color(0xFF53BDEB)
-    val shape = remember(cornerRadius, tailWidth, tailHeight) {
-        OutgoingBubbleShape(cornerRadius, tailWidth, tailHeight)
+    val shape = remember(cornerRadius, tailWidth, tailHeight, showTail) {
+        OutgoingBubbleShape(cornerRadius, tailWidth, tailHeight, showTail)
     }
 
     BoxWithConstraints(modifier = modifier) {
@@ -76,7 +79,7 @@ fun OutgoingMessageBubble(
                 .padding(
                     start = horizontalPadding,
                     top = verticalPadding,
-                    end = horizontalPadding + tailWidth,
+                    end = horizontalPadding + if (showTail) tailWidth else 0.dp,
                     bottom = verticalPadding
                 )
         ) {
@@ -163,13 +166,30 @@ private fun OutgoingMessageWithTimestamp(
 class OutgoingBubbleShape(
     private val cornerRadius: Dp = 12.dp,
     private val tailWidth: Dp = 8.dp,
-    private val tailHeight: Dp = 13.dp
+    private val tailHeight: Dp = 13.dp,
+    private val hasTail: Boolean = true
 ) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
         val tailW = with(density) { tailWidth.toPx() }.coerceIn(1f, size.width / 3f)
         val tailH = with(density) { tailHeight.toPx() }.coerceIn(1f, size.height * 0.7f)
         val radius = with(density) { cornerRadius.toPx() }
             .coerceAtMost(minOf(size.width - tailW, size.height) / 2f)
+        if (!hasTail) {
+            val roundedPath = Path().apply {
+                moveTo(radius, 0f)
+                lineTo(size.width - radius, 0f)
+                quadraticTo(size.width, 0f, size.width, radius)
+                lineTo(size.width, size.height - radius)
+                quadraticTo(size.width, size.height, size.width - radius, size.height)
+                lineTo(radius, size.height)
+                quadraticTo(0f, size.height, 0f, size.height - radius)
+                lineTo(0f, radius)
+                quadraticTo(0f, 0f, radius, 0f)
+                close()
+            }
+            return Outline.Generic(roundedPath)
+        }
+
         val sx = tailW / 8f
         val sy = tailH / 13f
         val path = Path().apply {

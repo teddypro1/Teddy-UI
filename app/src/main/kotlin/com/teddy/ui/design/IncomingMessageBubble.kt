@@ -15,6 +15,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
@@ -48,7 +50,8 @@ fun IncomingMessageBubble(
     tailWidth: Dp = 8.dp,
     tailHeight: Dp = 13.dp,
     horizontalPadding: Dp = 7.dp,
-    verticalPadding: Dp = 5.dp
+    verticalPadding: Dp = 5.dp,
+    showTail: Boolean = true
 ) {
     val isDark = isSystemInDarkTheme()
 
@@ -68,11 +71,12 @@ fun IncomingMessageBubble(
         Color(0xFF667781)
     }
 
-    val bubbleShape = remember(cornerRadius, tailWidth, tailHeight) {
+    val bubbleShape = remember(cornerRadius, tailWidth, tailHeight, showTail) {
         IncomingBubbleShape(
             cornerRadius = cornerRadius,
             tailWidth = tailWidth,
-            tailHeight = tailHeight
+            tailHeight = tailHeight,
+            hasTail = showTail
         )
     }
 
@@ -96,7 +100,7 @@ fun IncomingMessageBubble(
                 )
                 .padding(
                     // Reserve space for the tail so message text starts inside the body.
-                    start = horizontalPadding + tailWidth,
+                    start = horizontalPadding + if (showTail) tailWidth else 0.dp,
                     top = verticalPadding,
                     end = horizontalPadding,
                     bottom = verticalPadding
@@ -220,7 +224,8 @@ private fun MessageWithTimestamp(
 class IncomingBubbleShape(
     private val cornerRadius: Dp = 12.dp,
     private val tailWidth: Dp = 8.dp,
-    private val tailHeight: Dp = 13.dp
+    private val tailHeight: Dp = 13.dp,
+    private val hasTail: Boolean = true
 ) : Shape {
 
     override fun createOutline(
@@ -240,6 +245,22 @@ class IncomingBubbleShape(
         val radius = with(density) {
             cornerRadius.toPx()
         }.coerceAtMost(minOf(bodyWidth, size.height) / 2f)
+
+        if (!hasTail) {
+            val roundedPath = Path().apply {
+                moveTo(radius, 0f)
+                lineTo(size.width - radius, 0f)
+                quadraticTo(size.width, 0f, size.width, radius)
+                lineTo(size.width, size.height - radius)
+                quadraticTo(size.width, size.height, size.width - radius, size.height)
+                lineTo(radius, size.height)
+                quadraticTo(0f, size.height, 0f, size.height - radius)
+                lineTo(0f, radius)
+                quadraticTo(0f, 0f, radius, 0f)
+                close()
+            }
+            return Outline.Generic(roundedPath)
+        }
 
         // The incoming tail follows the supplied HTML reference SVG's
         // original 8x13 viewBox and cubic curve. Scale its coordinates to the

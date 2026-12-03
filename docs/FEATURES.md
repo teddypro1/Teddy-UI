@@ -24,13 +24,19 @@
 ### FEAT-003 — WhatsApp-inspired Incoming Message Bubble
 - **Status:** Implemented-Unverified
 - **Source:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`
-- **Behavior:** Top-left tail, rounded body, native Compose message text, adaptive timestamp placement, responsive width and Light/Dark defaults.
+- **Behavior:** Top-left tail on the first incoming bubble in a consecutive sender group; following same-sender bubbles use a fully rounded no-tail shape. Native Compose text, adaptive timestamp placement, responsive width and Light/Dark defaults.
 - **Verification:** Earlier source history includes user-confirmed builds; current integrated screen Build/Preview verification is pending.
 
 ### FEAT-004 — Chat Header Presence Subtitle Prototype
 - **Status:** Deprecated
 - **Replacement:** `ChatHeader.kt`, ported from the selected Teddy-WebApp header design.
 - **Notes:** This earlier experiment is not used by the current app entry screen. Its source is retained for history only.
+
+### FEAT-006 — Consecutive Message Group Tail Grouping
+- **Status:** Implemented-Unverified
+- **Source files:** `IncomingMessageBubble.kt`, `OutgoingMessageBubble.kt`, `ChatMessageArea.kt`
+- **Behavior:** The first message in each consecutive sender group shows its directional tail. Following messages from the same sender omit the tail and use a standard rounded top corner. A sender change starts a new group and restores the tail. Incoming and outgoing bubbles follow the same rule; group-start spacing is larger than within-group spacing.
+- **Verification:** Code committed; CodeAssist Pull, Build and Live Preview review pending.
 
 ### FEAT-005 — Chat Message Screen UI/UX Prototype
 - **Status:** Implemented-Unverified
@@ -42,6 +48,7 @@
   - `app/src/main/kotlin/com/teddy/ui/design/ChatEncryptionNotice.kt`
   - `app/src/main/kotlin/com/teddy/ui/design/ChatMessageArea.kt`
   - `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`
+  - `app/src/main/kotlin/com/teddy/ui/design/OutgoingMessageBubble.kt`
   - `app/src/main/kotlin/com/teddy/ui/design/ChatMessageScreenPrototype.kt`
 - **Behavior:** Shows the selected chat header, doodle wallpaper, privacy notice, date separator, incoming/outgoing sample messages, and message composer.
 - **Isolation:** Local sample content and local UI state only. No Supabase, repository, authentication, Realtime, persistence, or real message sending.
@@ -49,8 +56,9 @@
   1. App launches directly into the complete chat-message screen prototype.
   2. Header, message area, wallpaper and composer render together.
   3. Header menu and composer controls provide prototype-only feedback.
-  4. Existing incoming bubble tail and adaptive timestamp behavior remain available.
-  5. CodeAssist Build, Live Preview and interaction review are required before marking Verified.
+  4. Incoming and outgoing bubbles show tails only at the start of consecutive sender groups.
+  5. Existing adaptive timestamp behavior remains available.
+  6. CodeAssist Build, Live Preview and interaction review are required before marking Verified.
 - **Verification:** Source committed; user Pull, Build and Live Preview review pending.
 - **Next action:** Pull in CodeAssist, Build, then review the complete chat screen and refine UI/UX here before production integration.
 
