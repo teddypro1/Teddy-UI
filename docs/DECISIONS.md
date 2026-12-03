@@ -96,3 +96,15 @@ Significant architecture, storage, security, navigation, networking, dependency 
 - **Why chosen:** Keeps both elements as native Compose Text, avoids stale state-based line geometry, and maintains the user's constraint that timestamp must not force message words to wrap earlier.
 - **Consequences/trade-offs:** SubcomposeLayout adds layout complexity and needs visual checks for explicit newlines, font scaling, RTL, very narrow widths and long metadata.
 - **Related Change/Bug/Feature IDs:** CHG-006, BUG-001, FEAT-003, ADR-008.
+
+
+### ADR-010 — Reconstruct incoming tail from supplied SVG path
+- **Date:** 2026-12-03
+- **Status:** Accepted
+- **Context/problem:** The earlier Compose tail was an independent approximation. The user supplied an HTML reference whose incoming bubble defines a precise 8×13 SVG path and asked to use it as the visual reference.
+- **Decision:** Recreate the SVG path's original line and cubic Bézier coordinates inside the existing single Compose Shape. Scale the path independently to configurable tailWidth/tailHeight, attach it directly to the bubble body, and use the reference's square top-left body corner. Default tail dimensions become 8dp × 13dp and body corner radius 12dp.
+- **Alternatives considered:** Keep the previous approximate curve; embed the SVG as a separate image; create a separate drawable resource.
+- **Why chosen:** A native Compose Path keeps the component self-contained, scalable, theme-compatible and continuous with the body; message and timestamp remain native Compose Text.
+- **Consequences/trade-offs:** This reproduces the supplied reference geometry, not verified proprietary WhatsApp source. Visual equivalence still requires CodeAssist Preview/device comparison. Non-uniform scaling is allowed when custom tail dimensions do not preserve the 8:13 aspect ratio.
+- **Related Change/Feature IDs:** CHG-008, FEAT-003, ADR-005.
+- **Review trigger:** User screenshot feedback, tail attachment artifacts, custom dimension behavior or RTL support.
