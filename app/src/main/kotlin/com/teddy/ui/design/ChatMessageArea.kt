@@ -1,0 +1,100 @@
+package com.teddy.ui.design
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+private val OutgoingBubbleColor = Color(0xFFD9FDD3)
+private val MessageTextColor = Color(0xFF111B21)
+private val MessageTimeColor = Color(0xFF667781)
+private val MessageTickColor = Color(0xFF53BDEB)
+
+/** Static sample timeline for visual refinement; no repository or backend data. */
+@Composable
+fun ChatMessageArea(modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier.fillMaxSize().padding(start = 4.dp, end = 4.dp, top = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        ChatEncryptionNotice()
+        ChatDateSeparator("Today")
+
+        IncomingMessageBubble(
+            message = "Swipe left or right to preview more themes 🎨✨",
+            timestamp = "4:34 PM"
+        )
+
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+            OutgoingMessageBubble(
+                text = "This will replace your existing default chat theme. Only you see your chat themes.",
+                time = "4:34 PM"
+            )
+        }
+
+        IncomingMessageBubble(
+            message = "That looks great! The new chat theme feels much cleaner.",
+            timestamp = "4:35 PM"
+        )
+
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+            OutgoingMessageBubble(
+                text = "Glad you like it 😊",
+                time = "4:36 PM"
+            )
+        }
+    }
+}
+
+@Composable
+private fun OutgoingMessageBubble(text: String, time: String) {
+    Column(
+        modifier = Modifier.widthIn(max = 300.dp)
+            .drawBehind {
+                val tailWidth = 8.dp.toPx()
+                val tailHeight = 10.dp.toPx()
+                val radius = 9.dp.toPx()
+                val path = Path().apply {
+                    moveTo(0f, 0f)
+                    lineTo(size.width - tailWidth, 0f)
+                    lineTo(size.width, tailHeight)
+                    lineTo(size.width, size.height - radius)
+                    quadraticTo(size.width, size.height, size.width - radius, size.height)
+                    lineTo(radius, size.height)
+                    quadraticTo(0f, size.height, 0f, size.height - radius)
+                    lineTo(0f, radius)
+                    quadraticTo(0f, 0f, radius, 0f)
+                    close()
+                }
+                drawPath(path, OutgoingBubbleColor)
+            }
+            .padding(start = 11.dp, end = 9.dp, top = 6.dp, bottom = 4.dp)
+    ) {
+        Text(text, color = MessageTextColor, fontSize = 16.sp, lineHeight = 21.sp)
+        Row(
+            modifier = Modifier.align(Alignment.End),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(time, color = MessageTimeColor, fontSize = 11.sp)
+            Spacer(Modifier.width(3.dp))
+            Text("✓✓", color = MessageTickColor, fontSize = 12.sp, lineHeight = 12.sp)
+        }
+    }
+}
