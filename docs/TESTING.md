@@ -129,3 +129,24 @@ Initial documentation upgrade-এর সময় কোনো failed বা succes
   5. If custom tail dimensions are used, confirm the scaled curve remains smooth.
 
 - **FIX-004 correction:** The SVG-derived cubic segment's control-point order was reversed to match the source curve while tracing it backward. Latest code commit: `cd1f169fcdec7df80558edbbeb44e90457931eea`; rerun the same tail-shape Build/Preview checks.
+
+
+## CHG-009 — Interactive Chat List & Tick State Lab (pending verification)
+- **Code commits:** `2552ac9526282d75e39691b9d625e5cc641261cd`; `c98932a9af07d824fbad651d7930805261cc2a1a`
+- **CodeAssist Pull:** Pending user
+- **CodeAssist Build:** Pending user
+- **Compose Live Preview:** Not Run / pending user
+- **Device / Emulator:** Not Run / pending user
+- **Automated tests:** Not added
+- **Scenarios after Build:**
+  1. Tap a row repeatedly and confirm Sent → Delivered → Read → Unread cycle.
+  2. Use direct state chips to render Pending clock, single grey tick, double grey tick and double blue tick.
+  3. Select Unread 1: badge must be a centered 20dp circle; select Unread 12: badge must widen into a pill and keep the number centered.
+  4. Confirm unread timestamp changes to green and returns to grey when state is read/sent/delivered.
+  5. Search by contact name and preview text; clear query and restore all rows.
+  6. Toggle Light/Dark and inspect neutral tick colors and text contrast.
+  7. Toggle Layout Bounds and confirm outlines surround avatar, tick and timestamp without changing layout dimensions.
+  8. Confirm avatar remains 48dp and outgoing preview has no “You:” prefix.
+  9. Tap each bottom tab and confirm the selected pill and title change.
+- **Known scope limit:** Prototype state is local only. It does not validate production unread receipt updates or backend behavior.
+- **Status:** Implemented-Unverified; do not mark Passed until user supplies Build and visual/interaction results.

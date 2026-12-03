@@ -72,3 +72,24 @@
 5. Build and regression-test Teddy-WebApp separately.
 
 Build success alone does not mean visual acceptance or runtime correctness.
+
+
+### FEAT-007 — WhatsApp-style Chat List & Tick State Lab
+- **Status:** Implemented-Unverified
+- **Source files:**
+  - `app/src/main/kotlin/com/teddy/ui/design/ChatListPrototype.kt`
+  - `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt` (prototype launch host)
+- **Behavior:** Sample WhatsApp-style chat list with interactive row tick-state cycling, direct Pending/Sent/Delivered/Read/Unread controls, 1-digit and 2-digit unread badge cases, search, bottom-tab switching, Light/Dark theme and Layout Bounds inspection.
+- **Reference geometry:** 48dp avatar; 16×15 tick viewport with exact single/double/pending vector paths; read-blue chat-list tick; green unread timestamp; 20dp minimum circular badge that widens for multiple digits; no “You:” prefix in outgoing preview.
+- **Isolation:** Local mock data and Compose state only; no production backend, auth, Realtime, persistence or real receipt mutation.
+- **Acceptance criteria:**
+  1. Any row tap cycles through Sent → Delivered → Read → Unread and updates its visible tick/time/badge state.
+  2. Direct controls can show Pending, Sent, Delivered, Read, Unread 1 and Unread 12 on the first row.
+  3. A one-digit unread badge is a centered 20dp circle; multi-digit counts widen into a pill without losing vertical centering.
+  4. Search filters chat names and previews.
+  5. Light/Dark toggle changes the list palette and tick neutral color.
+  6. Bounds toggle outlines avatar, tick and timestamp regions.
+  7. Avatar remains 48dp; preview does not prepend “You:”.
+  8. CodeAssist Build, Live Preview and interaction review are completed before marking Verified.
+- **Verification:** Pull/Build/Preview/device review pending user confirmation.
+- **Next action:** Pull CHG-009, Build, then test all interactive states in Live Preview/device before production port.

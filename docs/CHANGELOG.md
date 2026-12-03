@@ -206,3 +206,18 @@
 - Updated MainActivity to host the new prototype for CodeAssist Live Preview.
 - No production repository, backend, Supabase, authentication, presence subscription or call functionality changed.
 - CodeAssist Pull/Build/Preview verification pending user confirmation.
+
+
+### CHG-009 — Interactive WhatsApp-style Chat List & Tick State Lab
+- **Date:** 2026-12-03
+- **Type:** UI / Interactive prototype
+- **Reason:** User reported that the supplied Chat List HTML is interactive and asked for the same kind of interaction in Teddy-UI before any production integration.
+- **Previous → new:** MainActivity launched the chat-message screen prototype → MainActivity now launches an isolated Chat List prototype with local state controls.
+- **Changed files:** `app/src/main/kotlin/com/teddy/ui/design/ChatListPrototype.kt` (new); `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt`.
+- **Implementation:** Compose-only sample chat list; row tap cycles Sent → Delivered → Read → Unread; direct controls cover Pending, Sent, Delivered, Read, Unread 1 and Unread 12. Search, bottom-tab selection, Light/Dark toggle and Layout Bounds inspection are interactive. Tick icons use the supplied 16×15 vector paths. Avatar stays 48dp; unread time is green; the 20dp minimum unread badge expands for multi-digit counts; preview has no “You:” prefix. No new dependency.
+- **Isolation:** Mock content and Compose state only. No production data, backend, auth, persistence, Realtime or receipt writes.
+- **Related Feature:** FEAT-007.
+- **Code commits:** `2552ac9526282d75e39691b9d625e5cc641261cd` — add interactive list; `c98932a9af07d824fbad651d7930805261cc2a1a` — launch it from MainActivity.
+- **Documentation sync:** DOC-019 (this documentation commit).
+- **Build / Preview / Device:** Pending user Pull and Build; Live Preview/device interaction not yet confirmed.
+- **Status:** Implemented-Unverified. Pull → Build → inspect the row states, single/multi-digit unread badges, search, theme, bounds and navigation interactions before visual acceptance.

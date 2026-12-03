@@ -22,11 +22,11 @@ Teddy-UI is the Teddy project's UI/UX Lab. Teddy-WebApp is the Main Application 
 - **Latest app-code commit:** `cd1f169fcdec7df80558edbbeb44e90457931eea` — CHG-008 reconstruct incoming tail from supplied 8×13 SVG path
 - **Recent user source commits:** `35f892cc7de676d7553220454705d8238dd4a2ec` and `de57047c46fd161677c4f4f94864cccf3f36f0c5` — padding/line-height and timestamp refinements, preserved before CHG-004.
 - **Previous app-code baseline:** `47459a4961572399572fecbb4cb3b0eccfcf34b5` — CHG-003 tail/timestamp layout.
-- **Current source files:** `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt` and `IncomingMessageBubble.kt`
-- **Source observation:** MainActivity remains a minimal Activity host. Bubble implementation, custom Shape, demo screen and previews live in IncomingMessageBubble.kt.
+- **Current source files:** `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt`, `ChatListPrototype.kt`, and the retained chat-message/bubble prototype files.
+- **Source observation:** MainActivity remains a minimal Activity host and now launches `ChatListPrototypeScreen()`; the interactive Chat List and local tick-state lab live in `ChatListPrototype.kt`.
 - **Responsive width update:** CHG-004 removes the fixed `maxWidth: Dp` parameter and calculates a maximum width from the bounded parent chat-area width using adaptive fractions.
-- **Build status:** Build #1 (CHG-001), #2 (CHG-002), #3 (CHG-004), #4 (FIX-003), and #5 (CHG-007), and #6 (CHG-008 / FIX-004) confirmed successful by user. CHG-005 was superseded before user Build confirmation.
-- **Latest documentation sync:** DOC-018 (official two-repository strategy and Build #6 record).
+- **Build status:** Builds #1–#6 are recorded as user-confirmed; CHG-009 is the next app-source change and its Build is pending user verification. CHG-005 was superseded before user Build confirmation.
+- **Latest documentation sync:** DOC-019 (interactive Chat List prototype and handover record).
 - **Compose Preview / Device:** Not confirmed.
 - **Release status:** No release recorded.
 
@@ -44,20 +44,23 @@ Teddy-UI is the Teddy project's UI/UX Lab. Teddy-WebApp is the Main Application 
 - [x] Incoming Bubble implementation এবং dedicated source file GitHub-এ তৈরি।
 - [x] CHG-001 Build #1 এবং CHG-002 Build #2 সফল (user-confirmed)।
 - [x] CHG-007 Pull ও Build সফল (Build #5, user-confirmed)।
-- [ ] CHG-008 tail-এর final Live Preview/device screenshot review (Build #6 is confirmed).
+- [ ] CHG-009 interactive Chat List prototype Pull, Build and Live Preview/device interaction review.
 - [ ] Device/Emulator verification।
 
 ### Current app feature
-**FEAT-003 — WhatsApp-inspired Incoming Message Bubble**
-- Bubble source: `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt` (single dedicated component file).
-- `MainActivity.kt` only hosts the screen.
-- Native Compose Text plus one custom Shape/Path with an outward **top-left tail** reconstructed from the supplied SVG's 8×13 geometry and cubic curve.
-- Timestamp uses `SubcomposeLayout`: native message Text is measured first, then timestamp is positioned at the content's right edge on the final line if it fits; otherwise it occupies a right-aligned additional line. A one-line bubble may grow naturally to accommodate its timestamp.
-- Light/Dark colors and editable width, corner radius, tail dimensions, padding and colors.
-- CHG-008 / FIX-004 committed and Build #6 successful (user-confirmed). Inline-fit timestamp is shifted down 2dp without changing message measurement or wrapping; visual screenshot confirmation remains pending.
+**FEAT-007 — WhatsApp-style Chat List & Tick State Lab**
+- Main source: `app/src/main/kotlin/com/teddy/ui/design/ChatListPrototype.kt`; launch host: `MainActivity.kt`.
+- Local sample chat list with search filtering, interactive bottom navigation, Light/Dark toggle and Layout Bounds inspector.
+- Tap any chat row to cycle Sent → Delivered → Read → Unread. The Tick State Lab can set Pending, Sent, Delivered, Read, Unread 1 and Unread 12 directly on the first row.
+- Uses the supplied tick-vector inspector's exact 16×15 single-tick, double-tick and pending-clock path geometry. Read color in the chat list is `#009DE2`; sent/delivered/pending use the light/dark neutral tick colors.
+- Chat-row avatar remains 48dp; row spacing, typography, unread timestamp green, tick/preview gap and unread badge sizing follow the supplied interactive HTML reference. The one-digit badge is constrained to a 20dp circle and naturally widens for multi-digit counts.
+- Outgoing preview is content-only; no “You:” prefix is shown.
+- **Isolation:** All conversations and state changes are local mock data. No production backend, Supabase, auth, Realtime, persistence or real read-receipt mutation is included.
+- **Code commits:** `2552ac9526282d75e39691b9d625e5cc641261cd` and `c98932a9af07d824fbad651d7930805261cc2a1a`.
+- **Verification:** CodeAssist Pull/Build, Live Preview and device interaction are pending user confirmation.
 
 ### Next action
-No new app-source Build is pending. Continue UI/UX experiments in Teddy-UI; after visual/interaction acceptance, adapt the selected change into Teddy-WebApp. See the Repository Strategy.
+CodeAssist → Source Control → Pull the CHG-009 commits, then Build. After a successful Build, inspect Live Preview/device behavior for the row tick cycle, unread 1/12 badge geometry, search, theme toggle and bounds inspector. Only after visual/interaction approval should the accepted UI be adapted into Teddy-WebApp.
 
 ## 4. Canonical documentation by subject
 

@@ -32,14 +32,14 @@ app/
         └── values/
 ```
 
-## Current MainActivity flow (observed after CHG-001)
-
+## Current MainActivity flow (CHG-009)
 1. MainActivity.onCreate() calls enableEdgeToEdge().
-2. Compose content is installed through setContent { IncomingBubbleDemoScreen() }, implemented in IncomingMessageBubble.kt.
-3. IncomingBubbleDemoScreen selects a chat-like background for system Light/Dark mode and applies safeDrawingPadding().
-4. IncomingMessageBubble() renders message and timestamp with native Compose Text inside a width-constrained Box. SubcomposeLayout measures the message and obtains its current TextLayoutResult, then positions timestamp at the content's right edge on the final visual line when it fits; otherwise it adds a right-aligned timestamp line. A one-line bubble can expand naturally to fit metadata.
-5. IncomingBubbleShape builds a single rounded body plus an outward-protruding top-left tail using Compose Path; the tail's upper edge is straight and level with the bubble top; message text is not Canvas-drawn.
-6. Light/Dark Preview functions live alongside the component in IncomingMessageBubble.kt.
+2. Compose content is installed through `setContent { MaterialTheme { ChatListPrototypeScreen() } }`.
+3. ChatListPrototypeScreen owns only local Compose state for the sample conversations, search query, selected bottom tab, Light/Dark theme, bounds-inspector toggle and active tick state.
+4. ChatListPrototypeRow renders each 48dp avatar, contact name, timestamp, status vector, optional media glyph, preview and unread badge. Row taps cycle the selected sample chat's local state.
+5. WhatsAppTick parses the supplied 16×15 SVG path data into an ImageVector. Pending uses the clock path, Sent uses the single-tick path, Delivered/Read use the double-tick path; Read uses the chat-list blue tint.
+6. Tick State Lab directly changes the first sample row, including Unread 1 and Unread 12 to inspect circle-versus-pill badge geometry.
+7. Search, bottom tabs, theme and layout bounds are interactive. No production repository, backend, auth, persistence, Realtime or read-receipt mutation is present.
 
 ## CHG-001 component design
 
@@ -90,3 +90,15 @@ Source structure বদলালে tree ও responsibility/dependency direction
 - **Verification:** Build and visual comparison pending user confirmation.
 
 - **Curve direction correction (FIX-004):** When traversing the source SVG cubic segment in reverse to form the unified body outline, the two Bézier control points are reversed as well. Latest code commit: `cd1f169fcdec7df80558edbbeb44e90457931eea`.
+
+
+## CHG-009 — Interactive Chat List prototype architecture
+- **Entry point:** MainActivity hosts `ChatListPrototypeScreen()`; it remains a minimal Activity.
+- **State ownership:** `remember { mutableStateListOf(...) }` stores only mock chat rows. Local `mutableStateOf` values drive query, theme, bounds inspector, selected tab and test-panel status. No ViewModel or repository layer is introduced.
+- **Rendering:** Native Compose Row/Column/Text/BasicTextField/Surface and local modifiers render the chat list. Rows use 48dp avatars, 16dp horizontal content padding, 12dp avatar gap and 10dp vertical padding.
+- **Tick geometry:** The single, double and pending clock paths are parsed into a 16×15 ImageVector. Tint is selected independently: read-blue `#009DE2` in the list, neutral grey `#667781` in light mode and `#8696A0` in dark mode.
+- **Badge geometry:** The outer badge is constrained to a 20dp minimum before its green circular background; horizontal inner padding allows multi-digit values to expand naturally.
+- **Interactions:** Row state cycle, direct test chips, search, bottom navigation, theme toggle and layout-bound outlines are all local and reversible.
+- **Data boundary:** Sample data only; this prototype must not be connected to production auth, messaging, backend, receipts or persistent storage.
+- **Dependencies:** No new dependency or module configuration change.
+- **Verification:** CHG-009 Build, Preview and device interaction are pending user confirmation.
