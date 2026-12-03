@@ -7,7 +7,7 @@ Build, Compose Preview, device execution এবং automated tests আলাদ�
 | Layer | Status | Evidence |
 |---|---|---|
 | GitHub source commit | Passed | CHG-001 commits `5e16e9c` and `be947f5`; latest source fetched and inspected |
-| CodeAssist Build | Passed (user-confirmed) for historical builds; CHG-007 pending | Build #1: CHG-001; Build #2: CHG-002, exact tested HEAD `c301888575a136b0a476c7757291ddd4664e4ecc`. CHG-004 Build #3 confirmed by user; CHG-006 is newer and awaits Build |
+| CodeAssist Build | Passed (user-confirmed) for historical builds; CHG-007 Passed (user-confirmed Build #5) | Build #1: CHG-001; Build #2: CHG-002, exact tested HEAD `c301888575a136b0a476c7757291ddd4664e4ecc`. CHG-004 Build #3 confirmed by user; CHG-007 Build #5 confirmed successful by user |
 | Compose Live Preview | Not confirmed | No user report |
 | Emulator / physical device | Not confirmed | No user report |
 | Automated tests | Not established | No test suite confirmed |
@@ -103,9 +103,9 @@ Initial documentation upgrade-এর সময় কোনো failed বা succes
 ### CHG-007 — Inline timestamp vertical refinement
 - **Source commit:** `1949fb3e8e1717608595a81ee86369c36f3f5940`
 - **Change:** Inline timestamp is shifted down by 2dp relative to the final message line; custom layout height grows accordingly to retain bottom padding. Message wrapping is not changed.
-- **CodeAssist Pull:** Pending user
-- **CodeAssist Build:** Pending User
-- **Compose Live Preview:** Pending user screenshot after Build
+- **CodeAssist Pull:** User was instructed to Pull before Build; Pull completion not separately reported
+- **CodeAssist Build:** Passed (user-confirmed on 2026-12-03; Build #5)
+- **Compose Live Preview:** Updated screenshot pending
 - **Device / Emulator:** Not confirmed
 - **Scenarios:**
   1. Short one-line message with inline timestamp: timestamp should appear subtly lower, not on the same visual baseline.
