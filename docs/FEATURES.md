@@ -51,15 +51,16 @@
   2. Header, message area, wallpaper and composer render together.
   3. Header menu and composer controls provide prototype-only feedback.
   4. Incoming and outgoing bubbles show tails only at the start of consecutive sender groups.
-  5. Existing adaptive timestamp behavior remains available.
-  6. CodeAssist Build, Live Preview and interaction review are required before marking Verified.
+  5. Tail-less bubbles align to the message body edge of the group's first tail-bearing bubble.
+  6. Existing adaptive timestamp behavior remains available.
+  7. CodeAssist Build, Live Preview and interaction review are required before marking Verified.
 - **Verification:** Source committed; user Pull, Build and Live Preview review pending.
 - **Next action:** Pull in CodeAssist, Build, then review the complete chat screen and refine UI/UX here before production integration.
 
 ### FEAT-006 — Consecutive Message Group Tail Grouping
 - **Status:** Implemented-Unverified
 - **Source files:** `IncomingMessageBubble.kt`, `OutgoingMessageBubble.kt`, `ChatMessageArea.kt`
-- **Behavior:** The first message in each consecutive sender group shows its directional tail. Following messages from the same sender omit the tail and use a standard rounded top corner. A sender change starts a new group and restores the tail. Incoming and outgoing bubbles follow the same rule; group-start spacing is larger than within-group spacing.
+- **Behavior:** The first message in each consecutive sender group shows its directional tail. Following messages from the same sender omit the tail and use a standard rounded shape. A sender change starts a new group and restores the tail. Tail-less incoming bubbles shift right by the tail width; tail-less outgoing bubbles shift left by the same width, aligning both to the first bubble's body edge. Group-start spacing is larger than within-group spacing.
 - **Verification:** Code committed; CodeAssist Pull, Build and Live Preview review pending.
 
 ## Workflow

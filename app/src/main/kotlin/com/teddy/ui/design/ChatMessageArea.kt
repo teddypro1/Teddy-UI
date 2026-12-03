@@ -7,10 +7,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+
+private val BUBBLE_TAIL_WIDTH = 8.dp
 
 private enum class SampleMessageSender { INCOMING, OUTGOING }
 
@@ -43,16 +46,30 @@ fun ChatMessageArea(modifier: Modifier = Modifier) {
                 SampleMessageSender.INCOMING -> IncomingMessageBubble(
                     message = item.message,
                     timestamp = item.timestamp,
-                    showTail = isFirstInSenderGroup
+                    showTail = isFirstInSenderGroup,
+                    tailWidth = BUBBLE_TAIL_WIDTH,
+                    modifier = if (isFirstInSenderGroup) {
+                        Modifier
+                    } else {
+                        // Align the no-tail bubble body with the body edge of
+                        // the group's first bubble, past its left-side tail.
+                        Modifier.offset(x = BUBBLE_TAIL_WIDTH)
+                    }
                 )
                 SampleMessageSender.OUTGOING -> Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(
+                            if (isFirstInSenderGroup) Modifier
+                            else Modifier.padding(end = BUBBLE_TAIL_WIDTH)
+                        ),
                     horizontalArrangement = Arrangement.End
                 ) {
                     OutgoingMessageBubble(
                         message = item.message,
                         timestamp = item.timestamp,
-                        showTail = isFirstInSenderGroup
+                        showTail = isFirstInSenderGroup,
+                        tailWidth = BUBBLE_TAIL_WIDTH
                     )
                 }
             }
