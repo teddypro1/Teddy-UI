@@ -44,9 +44,9 @@ fun IncomingMessageBubble(
     backgroundColor: Color? = null,
     textColor: Color? = null,
     timestampColor: Color? = null,
-    cornerRadius: Dp = 16.dp,
-    tailWidth: Dp = 14.dp,
-    tailHeight: Dp = 17.dp,
+    cornerRadius: Dp = 12.dp,
+    tailWidth: Dp = 8.dp,
+    tailHeight: Dp = 13.dp,
     horizontalPadding: Dp = 7.dp,
     verticalPadding: Dp = 5.dp
 ) {
@@ -218,9 +218,9 @@ private fun MessageWithTimestamp(
  * visibly protrudes from the TOP-LEFT. The tail is part of the Shape bounds.
  */
 class IncomingBubbleShape(
-    private val cornerRadius: Dp = 16.dp,
-    private val tailWidth: Dp = 14.dp,
-    private val tailHeight: Dp = 17.dp
+    private val cornerRadius: Dp = 12.dp,
+    private val tailWidth: Dp = 8.dp,
+    private val tailHeight: Dp = 13.dp
 ) : Shape {
 
     override fun createOutline(
@@ -241,11 +241,16 @@ class IncomingBubbleShape(
             cornerRadius.toPx()
         }.coerceAtMost(minOf(bodyWidth, size.height) / 2f)
 
-        val tailTipY = 0f
+        // The incoming tail follows the supplied HTML reference SVG's
+        // original 8x13 viewBox and cubic curve. Scale its coordinates to the
+        // customizable tail dimensions, then continue directly into the body
+        // outline so the tail and bubble remain one seamless silhouette.
+        val tailScaleX = tailW / 8f
+        val tailScaleY = tailH / 13f
 
         val path = Path().apply {
-            // Top edge of the body.
-            moveTo(tailW + radius, 0f)
+            // Body top-left is intentionally square when the incoming tail is present.
+            moveTo(tailW, 0f)
             lineTo(size.width - radius, 0f)
 
             // Top-right corner and right edge.
@@ -267,19 +272,18 @@ class IncomingBubbleShape(
                 size.height - radius
             )
 
-            // Left side of the message body, flowing outward into the tail.
-            lineTo(tailW, tailH + radius * 0.35f)
+            // Trace the exact reference tail back from its body attachment.
+            lineTo(tailW, 11.193f * tailScaleY)
+            lineTo(1.533f * tailScaleX, 2.568f * tailScaleY)
             cubicTo(
-                tailW,
-                tailH * 0.70f,
-                tailW * 0.60f,
-                tailTipY,
+                1.042f * tailScaleX,
                 0f,
-                tailTipY
+                0.474f * tailScaleX,
+                1.156f * tailScaleY,
+                2.812f * tailScaleX,
+                0f
             )
-
-            // Keep the tail's upper edge straight and level with the bubble's top edge.
-            lineTo(tailW + radius, 0f)
+            lineTo(tailW, 0f)
             close()
         }
 
