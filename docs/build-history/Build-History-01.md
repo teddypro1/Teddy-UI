@@ -72,7 +72,25 @@
 - **Known limitations / related Bug IDs:** Inline timestamp appeared too vertically aligned with the final message line; refined in CHG-007.
 - **Next task:** Pull and Build CHG-007, then compare inline-fit and overflow timestamp placement.
 
-**Count: 4/10 confirmed successful app builds.**
+
+
+### Build #05 — WhatsApp-like inline timestamp vertical refinement (CHG-007)
+- **Date:** 2026-12-03
+- **Change ID(s):** CHG-007
+- **Code commit message:** CHG-007 Lower inline timestamp for WhatsApp-like baseline
+- **Code commit SHA:** `1949fb3e8e1717608595a81ee86369c36f3f5940`
+- **Changed source/config files:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`
+- **Purpose / previous → new behavior:** Inline timestamp previously appeared almost on the same visual baseline as the final message line; it is shifted down 2dp to create the subtle WhatsApp-like lower placement while retaining balanced layout height.
+- **Implementation summary:** Placement-only timestamp offset; message measurement, word wrapping and timestamp overflow behavior remain unchanged.
+- **CodeAssist Build result:** Passed (user-confirmed: “Successfully Build Completed!” on 2026-12-03)
+- **Exact commit tested:** CHG-007 source commit `1949fb3e8e1717608595a81ee86369c36f3f5940`; user confirmed Build after being instructed to Pull the latest source and Build. Exact IDE HEAD not separately supplied.
+- **Compose Live Preview:** Not yet confirmed for the CHG-007 version; screenshot was supplied before this refinement.
+- **Device/Emulator test:** Not confirmed
+- **Automated tests:** Not confirmed
+- **Known limitations / related Bug IDs:** Visual position now compiles; final visual confirmation of the subtle baseline offset and bottom padding remains pending screenshot feedback.
+- **Next task:** User to inspect Live Preview and send screenshot; refine only if visual mismatch remains.
+
+**Count: 5/10 confirmed successful app builds.**
 
 ## Entry template
 
