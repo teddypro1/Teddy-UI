@@ -198,3 +198,11 @@
 - **Changed file:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`.
 - **Code commit:** `cd1f169fcdec7df80558edbbeb44e90457931eea`.
 - **Verification:** Pull → Build → visual comparison pending user confirmation.
+
+
+## 2026-12-03 — FEAT-004 Chat Header presence prototype
+- Added an isolated Chat Header prototype focused only on the missing Online / Last seen subtitle; the existing Teddy-WebApp header was not recreated in production.
+- Added switchable Online and Last seen sample states, plus prototype-only feedback for back, call and overflow actions.
+- Updated MainActivity to host the new prototype for CodeAssist Live Preview.
+- No production repository, backend, Supabase, authentication, presence subscription or call functionality changed.
+- CodeAssist Pull/Build/Preview verification pending user confirmation.

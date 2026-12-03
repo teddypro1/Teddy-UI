@@ -69,3 +69,19 @@
 **CHG-008 update:** Incoming tail now follows the supplied HTML reference's SVG curve; visual verification pending. Code commit: `cd1f169fcdec7df80558edbbeb44e90457931eea`.
 
 **FIX-004:** Corrected the reversed Bézier control-point order in the SVG-derived incoming tail. Latest source commit: `cd1f169fcdec7df80558edbbeb44e90457931eea`; Build/Preview pending.
+
+
+### FEAT-004 — Chat Header Presence Subtitle Prototype
+- **Status:** Implemented-Unverified
+- **Purpose / user flow:** Prototype the missing Online / Last seen subtitle in the existing individual-chat header without rebuilding the already implemented base header in Teddy-WebApp.
+- **Source files:** `app/src/main/kotlin/com/teddy/ui/design/ChatHeaderStatusPrototype.kt`; hosted by `MainActivity.kt`.
+- **Acceptance criteria:**
+  1. Preserve the existing header's core structure: back action, avatar, display name, video call, voice call and overflow menu.
+  2. Add a single-line presence subtitle below the display name.
+  3. Preview both Online and Last seen states.
+  4. Keep the prototype isolated from production data and call/backend behavior.
+  5. Overflow actions and call controls provide prototype feedback only; no real call or account action is performed.
+  6. CodeAssist Build and Live Preview review are required before marking Verified.
+- **Verification evidence:** Source committed; CodeAssist Build and Live Preview pending user confirmation.
+- **Known limitations:** Presence text is sample state only. No presence subscription, privacy rules, avatar loading or real call integration.
+- **Next action:** Pull the Teddy-UI commit, Build, inspect Online and Last seen variants in Live Preview, then approve/refine before production integration.
