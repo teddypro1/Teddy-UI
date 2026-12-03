@@ -18,7 +18,6 @@ import androidx.compose.ui.unit.dp
 private val OutgoingBubbleColor = Color(0xFFD9FDD3)
 private val MessageTextColor = Color(0xFF111B21)
 private val MessageTimeColor = Color(0xFF667781)
-private val MessageTickColor = Color(0xFF53BDEB)
 
 /** Static sample timeline for visual refinement; no repository or backend data. */
 @Composable

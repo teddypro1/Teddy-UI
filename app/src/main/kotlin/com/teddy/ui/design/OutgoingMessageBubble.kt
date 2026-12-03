@@ -1,21 +1,28 @@
 package com.teddy.ui.design
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
@@ -25,6 +32,9 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.ceil
+
+private const val WHATSAPP_DOUBLE_TICK_PATH =
+    "M11.071.653a.457.457 0 0 0-.304-.102.493.493 0 0 0-.381.178l-6.19 7.636-2.405-2.272a.463.463 0 0 0-.336-.146.47.47 0 0 0-.343.146l-.311.31a.445.445 0 0 0-.14.337c0 .136.047.25.14.343l2.996 2.996a.724.724 0 0 0 .501.203.697.697 0 0 0 .546-.266l6.646-8.417a.497.497 0 0 0 .108-.299.441.441 0 0 0-.19-.374l-.337-.273zm3.621 0a.457.457 0 0 0-.304-.102.493.493 0 0 0-.381.178l-6.19 7.636-1.2-1.134-.636.784 1.491 1.491a.724.724 0 0 0 .501.203.697.697 0 0 0 .546-.266l6.646-8.417a.497.497 0 0 0 .108-.299.441.441 0 0 0-.19-.374l-.391-.273z"
 
 /** Outgoing bubble: responsive sizing and timestamp layout match the incoming bubble. */
 @Composable
@@ -78,6 +88,22 @@ fun OutgoingMessageBubble(
 }
 
 @Composable
+private fun WhatsAppDoubleTick(color: Color) {
+    val path = remember {
+        PathParser().parsePathString(WHATSAPP_DOUBLE_TICK_PATH).toPath()
+    }
+    Canvas(Modifier.size(width = 15.dp, height = 10.dp)) {
+        scale(
+            scaleX = size.width / 16f,
+            scaleY = size.height / 11f,
+            pivot = Offset.Zero
+        ) {
+            drawPath(path = path, color = color)
+        }
+    }
+}
+
+@Composable
 private fun OutgoingMessageWithTimestamp(
     message: String,
     timestamp: String,
@@ -88,7 +114,6 @@ private fun OutgoingMessageWithTimestamp(
 ) {
     val messageStyle = TextStyle(fontSize = 14.sp, lineHeight = 16.sp)
     val timestampStyle = TextStyle(fontSize = 11.sp, lineHeight = 16.sp)
-    val statusStyle = TextStyle(fontSize = 12.sp, lineHeight = 16.sp)
 
     SubcomposeLayout { constraints ->
         var textLayout: TextLayoutResult? = null
@@ -97,13 +122,11 @@ private fun OutgoingMessageWithTimestamp(
         }.first().measure(constraints.copy(minWidth = 0, minHeight = 0))
 
         val footerPlaceable = subcompose("timestamp-status") {
-            androidx.compose.foundation.layout.Row(
-                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
-            ) {
+            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 Text(timestamp, color = timestampColor, style = timestampStyle, maxLines = 1, softWrap = false)
                 if (status.isNotEmpty()) {
-                    androidx.compose.foundation.layout.Spacer(Modifier.width(3.dp))
-                    Text(status, color = statusColor, style = statusStyle, maxLines = 1, softWrap = false)
+                    Spacer(Modifier.width(3.dp))
+                    WhatsAppDoubleTick(color = statusColor)
                 }
             }
         }.first().measure(constraints.copy(minWidth = 0, minHeight = 0))
