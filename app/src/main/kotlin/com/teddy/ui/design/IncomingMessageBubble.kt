@@ -15,8 +15,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
@@ -233,9 +231,9 @@ class IncomingBubbleShape(
         layoutDirection: LayoutDirection,
         density: Density
     ): Outline {
-        val tailW = with(density) {
+        val tailW = if (hasTail) with(density) {
             tailWidth.toPx()
-        }.coerceIn(1f, size.width / 3f)
+        }.coerceIn(1f, size.width / 3f) else 0f
 
         val tailH = with(density) {
             tailHeight.toPx()

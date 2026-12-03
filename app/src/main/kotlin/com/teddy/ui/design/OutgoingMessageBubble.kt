@@ -16,8 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
@@ -170,7 +168,7 @@ class OutgoingBubbleShape(
     private val hasTail: Boolean = true
 ) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
-        val tailW = with(density) { tailWidth.toPx() }.coerceIn(1f, size.width / 3f)
+        val tailW = if (hasTail) with(density) { tailWidth.toPx() }.coerceIn(1f, size.width / 3f) else 0f
         val tailH = with(density) { tailHeight.toPx() }.coerceIn(1f, size.height * 0.7f)
         val radius = with(density) { cornerRadius.toPx() }
             .coerceAtMost(minOf(size.width - tailW, size.height) / 2f)

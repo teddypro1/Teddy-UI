@@ -33,9 +33,7 @@ fun ChatMessageArea(modifier: Modifier = Modifier) {
 
     Column(modifier = modifier.fillMaxSize().padding(start = 4.dp, end = 4.dp, top = 8.dp)) {
         ChatEncryptionNotice()
-        Spacer(Modifier.height(8.dp))
         ChatDateSeparator("Today")
-        Spacer(Modifier.height(8.dp))
 
         messages.forEachIndexed { index, item ->
             val isFirstInSenderGroup = index == 0 || messages[index - 1].sender != item.sender

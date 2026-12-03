@@ -32,12 +32,6 @@
 - **Replacement:** `ChatHeader.kt`, ported from the selected Teddy-WebApp header design.
 - **Notes:** This earlier experiment is not used by the current app entry screen. Its source is retained for history only.
 
-### FEAT-006 — Consecutive Message Group Tail Grouping
-- **Status:** Implemented-Unverified
-- **Source files:** `IncomingMessageBubble.kt`, `OutgoingMessageBubble.kt`, `ChatMessageArea.kt`
-- **Behavior:** The first message in each consecutive sender group shows its directional tail. Following messages from the same sender omit the tail and use a standard rounded top corner. A sender change starts a new group and restores the tail. Incoming and outgoing bubbles follow the same rule; group-start spacing is larger than within-group spacing.
-- **Verification:** Code committed; CodeAssist Pull, Build and Live Preview review pending.
-
 ### FEAT-005 — Chat Message Screen UI/UX Prototype
 - **Status:** Implemented-Unverified
 - **Purpose:** Transfer the current Teddy-WebApp chat conversation UI into Teddy-UI as an isolated refinement workspace.
@@ -61,6 +55,12 @@
   6. CodeAssist Build, Live Preview and interaction review are required before marking Verified.
 - **Verification:** Source committed; user Pull, Build and Live Preview review pending.
 - **Next action:** Pull in CodeAssist, Build, then review the complete chat screen and refine UI/UX here before production integration.
+
+### FEAT-006 — Consecutive Message Group Tail Grouping
+- **Status:** Implemented-Unverified
+- **Source files:** `IncomingMessageBubble.kt`, `OutgoingMessageBubble.kt`, `ChatMessageArea.kt`
+- **Behavior:** The first message in each consecutive sender group shows its directional tail. Following messages from the same sender omit the tail and use a standard rounded top corner. A sender change starts a new group and restores the tail. Incoming and outgoing bubbles follow the same rule; group-start spacing is larger than within-group spacing.
+- **Verification:** Code committed; CodeAssist Pull, Build and Live Preview review pending.
 
 ## Workflow
 
