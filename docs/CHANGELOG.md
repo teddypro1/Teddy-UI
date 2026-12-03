@@ -173,3 +173,18 @@
 - **Summary:** Recorded successful CodeAssist Build #5 for CHG-007 in Build History, Master and Testing. Live Preview remains unconfirmed.
 - **Code commit:** `1949fb3e8e1717608595a81ee86369c36f3f5940`.
 - **Verification:** Documentation-only sync; app Build not applicable.
+
+
+### CHG-008 — Match incoming tail to supplied SVG geometry
+- **Date:** 2026-12-03
+- **Type:** UI / Shape geometry refinement
+- **Reason:** User supplied a Gemini Canvas HTML reference containing the exact incoming-tail SVG path and requested that the Android bubble use that geometry.
+- **Previous → new:** The incoming tail used an independently approximated custom curve with 14dp × 17dp defaults and a 16dp body radius → the combined Compose Shape now traces the reference SVG's 8×13 viewBox path and cubic Bézier control points, with defaults of 8dp × 13dp and a 12dp body radius.
+- **Changed file:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`.
+- **Implementation:** Scales the original SVG coordinates to the configurable tail dimensions and joins the tail directly to the rounded body in one Compose Path. The top-left body corner remains square, matching the reference's `border-top-left-radius: 0`. Existing native Text, adaptive width, timestamp SubcomposeLayout, 2dp inline timestamp offset, theme colors and one-file component structure are retained. No dependency added.
+- **Reference:** User-uploaded `WhatsApp Tasdit Chat Screen.html`, SVG incoming-tail path (viewBox 0 0 8 13; path beginning `M1.533 2.568L8 11.193V0H2.812...`).
+- **Related:** FEAT-003, ADR-005, ADR-010.
+- **Code commit:** `f7fdc8ceb0d1f7b40d04670735af994f2ae75f9a` — CHG-008 Match incoming bubble tail to supplied SVG geometry.
+- **Build / Preview / Device:** Pending user Pull and Build; visual tail comparison not yet confirmed.
+- **Status:** Implemented-Unverified; Pull → Build → compare incoming tail silhouette, attachment and body corner against the supplied reference.
+
