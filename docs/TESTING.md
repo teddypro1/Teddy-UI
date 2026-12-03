@@ -112,3 +112,18 @@ Initial documentation upgrade-এর সময় কোনো failed বা succes
   2. Multi-line message with timestamp fitting on the final line: same subtle lower offset.
   3. Timestamp overflow: timestamp remains on its own right-aligned row; message final word must not move.
   4. Compare lower timestamp edge and bubble bottom padding; ensure no clipping.
+
+
+## CHG-008 — Incoming tail SVG geometry (pending verification)
+- **Code commit:** `f7fdc8ceb0d1f7b40d04670735af994f2ae75f9a`
+- **Change:** Replaced the approximate top-left tail curve with the supplied HTML reference's 8×13 SVG path, including its original cubic Bézier control points. Defaults are now tail 8dp × 13dp and corner radius 12dp.
+- **CodeAssist Pull:** Pending user confirmation
+- **CodeAssist Build:** Pending user confirmation
+- **Compose Live Preview:** Pending
+- **Device / Emulator:** Not confirmed
+- **Scenarios:**
+  1. Compare tail outline and curve against the supplied HTML reference at 1× visual scale.
+  2. Confirm tail joins the body without a seam or transparent gap.
+  3. Confirm the top-left body corner is square and the tail remains visible.
+  4. Confirm Light/Dark colors, responsive width and existing timestamp placement are unchanged.
+  5. If custom tail dimensions are used, confirm the scaled curve remains smooth.
