@@ -276,10 +276,10 @@ class IncomingBubbleShape(
             lineTo(tailW, 11.193f * tailScaleY)
             lineTo(1.533f * tailScaleX, 2.568f * tailScaleY)
             cubicTo(
-                1.042f * tailScaleX,
-                0f,
                 0.474f * tailScaleX,
                 1.156f * tailScaleY,
+                1.042f * tailScaleX,
+                0f,
                 2.812f * tailScaleX,
                 0f
             )
