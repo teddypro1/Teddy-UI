@@ -108,3 +108,6 @@ Significant architecture, storage, security, navigation, networking, dependency 
 - **Consequences/trade-offs:** This reproduces the supplied reference geometry, not verified proprietary WhatsApp source. Visual equivalence still requires CodeAssist Preview/device comparison. Non-uniform scaling is allowed when custom tail dimensions do not preserve the 8:13 aspect ratio.
 - **Related Change/Feature IDs:** CHG-008, FEAT-003, ADR-005.
 - **Review trigger:** User screenshot feedback, tail attachment artifacts, custom dimension behavior or RTL support.
+
+
+**Implementation note (FIX-004, 2026-12-03):** The source SVG curve is traversed in reverse when joined to the body boundary, so its Bézier control points are reversed in the Compose cubic segment. This preserves the exact same curve geometry.

@@ -115,7 +115,7 @@ Initial documentation upgrade-এর সময় কোনো failed বা succes
 
 
 ## CHG-008 — Incoming tail SVG geometry (pending verification)
-- **Code commit:** `f7fdc8ceb0d1f7b40d04670735af994f2ae75f9a`
+- **Code commit:** `cd1f169fcdec7df80558edbbeb44e90457931eea`
 - **Change:** Replaced the approximate top-left tail curve with the supplied HTML reference's 8×13 SVG path, including its original cubic Bézier control points. Defaults are now tail 8dp × 13dp and corner radius 12dp.
 - **CodeAssist Pull:** Pending user confirmation
 - **CodeAssist Build:** Pending user confirmation
@@ -127,3 +127,5 @@ Initial documentation upgrade-এর সময় কোনো failed বা succes
   3. Confirm the top-left body corner is square and the tail remains visible.
   4. Confirm Light/Dark colors, responsive width and existing timestamp placement are unchanged.
   5. If custom tail dimensions are used, confirm the scaled curve remains smooth.
+
+- **FIX-004 correction:** The SVG-derived cubic segment's control-point order was reversed to match the source curve while tracing it backward. Latest code commit: `cd1f169fcdec7df80558edbbeb44e90457931eea`; rerun the same tail-shape Build/Preview checks.

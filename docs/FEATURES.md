@@ -66,4 +66,6 @@
 - **Next action:**
 
 
-**CHG-008 update:** Incoming tail now follows the supplied HTML reference's SVG curve; visual verification pending. Code commit: `f7fdc8ceb0d1f7b40d04670735af994f2ae75f9a`.
+**CHG-008 update:** Incoming tail now follows the supplied HTML reference's SVG curve; visual verification pending. Code commit: `cd1f169fcdec7df80558edbbeb44e90457931eea`.
+
+**FIX-004:** Corrected the reversed Bézier control-point order in the SVG-derived incoming tail. Latest source commit: `cd1f169fcdec7df80558edbbeb44e90457931eea`; Build/Preview pending.

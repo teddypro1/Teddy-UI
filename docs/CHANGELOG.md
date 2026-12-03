@@ -184,7 +184,17 @@
 - **Implementation:** Scales the original SVG coordinates to the configurable tail dimensions and joins the tail directly to the rounded body in one Compose Path. The top-left body corner remains square, matching the reference's `border-top-left-radius: 0`. Existing native Text, adaptive width, timestamp SubcomposeLayout, 2dp inline timestamp offset, theme colors and one-file component structure are retained. No dependency added.
 - **Reference:** User-uploaded `WhatsApp Tasdit Chat Screen.html`, SVG incoming-tail path (viewBox 0 0 8 13; path beginning `M1.533 2.568L8 11.193V0H2.812...`).
 - **Related:** FEAT-003, ADR-005, ADR-010.
-- **Code commit:** `f7fdc8ceb0d1f7b40d04670735af994f2ae75f9a` — CHG-008 Match incoming bubble tail to supplied SVG geometry.
+- **Code commit:** `cd1f169fcdec7df80558edbbeb44e90457931eea` — CHG-008 Match incoming bubble tail to supplied SVG geometry.
 - **Build / Preview / Device:** Pending user Pull and Build; visual tail comparison not yet confirmed.
 - **Status:** Implemented-Unverified; Pull → Build → compare incoming tail silhouette, attachment and body corner against the supplied reference.
 
+
+
+### FIX-004 — Preserve the supplied SVG cubic curve direction
+- **Date:** 2026-12-03
+- **Related change:** CHG-008
+- **Problem:** The SVG tail's curved segment is traversed in reverse while joining it to the body outline; its two Bézier control points must also be reversed to preserve the exact source curve.
+- **Fix:** Swapped the two cubic control points in the Compose Path while retaining the same endpoints and SVG geometry.
+- **Changed file:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`.
+- **Code commit:** `cd1f169fcdec7df80558edbbeb44e90457931eea`.
+- **Verification:** Pull → Build → visual comparison pending user confirmation.

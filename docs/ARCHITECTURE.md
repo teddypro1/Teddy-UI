@@ -86,5 +86,7 @@ Source structure বদলালে tree ও responsibility/dependency direction
 - `IncomingBubbleShape` now traces the user-supplied HTML reference's incoming SVG path in its original 8×13 coordinate space: `M1.533 2.568 L8 11.193 V0 H2.812 C1.042 0 0.474 1.156 1.533 2.568 Z`.
 - The path is scaled to the public `tailWidth` and `tailHeight` parameters and joined directly to the rounded body as one `Path`; the body top-left corner is square.
 - Default dimensions are tail 8dp × 13dp and corner radius 12dp. Existing content padding still reserves the tail width; adaptive max width and timestamp measurement are unchanged.
-- **Code commit:** `f7fdc8ceb0d1f7b40d04670735af994f2ae75f9a`.
+- **Code commit:** `cd1f169fcdec7df80558edbbeb44e90457931eea`.
 - **Verification:** Build and visual comparison pending user confirmation.
+
+- **Curve direction correction (FIX-004):** When traversing the source SVG cubic segment in reverse to form the unified body outline, the two Bézier control points are reversed as well. Latest code commit: `cd1f169fcdec7df80558edbbeb44e90457931eea`.

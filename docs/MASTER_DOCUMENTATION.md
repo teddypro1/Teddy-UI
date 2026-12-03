@@ -15,7 +15,7 @@
 ## 2. Live repository baseline (verified 2026-12-01)
 
 - **Repository:** teddypro1/Teddy-UI; visibility: Public; branch: main
-- **Latest app-code commit:** `f7fdc8ceb0d1f7b40d04670735af994f2ae75f9a` — CHG-008 reconstruct incoming tail from supplied 8×13 SVG path
+- **Latest app-code commit:** `cd1f169fcdec7df80558edbbeb44e90457931eea` — CHG-008 reconstruct incoming tail from supplied 8×13 SVG path
 - **Recent user source commits:** `35f892cc7de676d7553220454705d8238dd4a2ec` and `de57047c46fd161677c4f4f94864cccf3f36f0c5` — padding/line-height and timestamp refinements, preserved before CHG-004.
 - **Previous app-code baseline:** `47459a4961572399572fecbb4cb3b0eccfcf34b5` — CHG-003 tail/timestamp layout.
 - **Current source files:** `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt` and `IncomingMessageBubble.kt`
@@ -153,5 +153,8 @@ Initial app source baseline: First Commit, SHA 48c71c35a5ff38c593061709101327be9
 
 - Gemini Canvas HTML reference has been inspected; its incoming tail uses an SVG viewBox of 8×13 and a specific cubic Bézier path.
 - Android source now reproduces that path in the existing Compose Shape. Defaults: tail 8dp × 13dp; corner radius 12dp.
-- **Code commit:** `f7fdc8ceb0d1f7b40d04670735af994f2ae75f9a`.
+- **Code commit:** `cd1f169fcdec7df80558edbbeb44e90457931eea`.
 - **Verification:** Build and Live Preview pending user confirmation.
+
+
+- **CHG-008 geometry correction:** Reversed the cubic Bézier control-point order when tracing the SVG curve from body attachment toward the tail tip. Latest source commit: `cd1f169fcdec7df80558edbbeb44e90457931eea`. Build/Preview pending.
