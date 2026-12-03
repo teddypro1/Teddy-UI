@@ -12,6 +12,10 @@
 - **Current Activity:** app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt
 - **Documentation index:** [README](README.md)
 
+### Official repository role
+
+Teddy-UI is the Teddy project's UI/UX Lab. Teddy-WebApp is the Main Application and owns production backend, database, business logic and final UI integration. Follow [Repository Strategy](REPOSITORY_STRATEGY.md).
+
 ## 2. Live repository baseline (verified 2026-12-01)
 
 - **Repository:** teddypro1/Teddy-UI; visibility: Public; branch: main
@@ -21,8 +25,8 @@
 - **Current source files:** `app/src/main/kotlin/com/teddy/ui/design/MainActivity.kt` and `IncomingMessageBubble.kt`
 - **Source observation:** MainActivity remains a minimal Activity host. Bubble implementation, custom Shape, demo screen and previews live in IncomingMessageBubble.kt.
 - **Responsive width update:** CHG-004 removes the fixed `maxWidth: Dp` parameter and calculates a maximum width from the bounded parent chat-area width using adaptive fractions.
-- **Build status:** Build #1 (CHG-001), #2 (CHG-002), #3 (CHG-004), #4 (FIX-003), and #5 (CHG-007) confirmed successful by user. CHG-005 was superseded before user Build confirmation.
-- **Latest documentation sync:** DOC-014 (CHG-007 visual timestamp refinement).
+- **Build status:** Build #1 (CHG-001), #2 (CHG-002), #3 (CHG-004), #4 (FIX-003), and #5 (CHG-007), and #6 (CHG-008 / FIX-004) confirmed successful by user. CHG-005 was superseded before user Build confirmation.
+- **Latest documentation sync:** DOC-018 (official two-repository strategy and Build #6 record).
 - **Compose Preview / Device:** Not confirmed.
 - **Release status:** No release recorded.
 
@@ -40,7 +44,7 @@
 - [x] Incoming Bubble implementation এবং dedicated source file GitHub-এ তৈরি।
 - [x] CHG-001 Build #1 এবং CHG-002 Build #2 সফল (user-confirmed)।
 - [x] CHG-007 Pull ও Build সফল (Build #5, user-confirmed)।
-- [ ] CHG-007-এর updated Live Preview screenshot-এ subtle lower timestamp baseline ও bottom padding যাচাই।
+- [ ] CHG-008 tail-এর final Live Preview/device screenshot review (Build #6 is confirmed).
 - [ ] Device/Emulator verification।
 
 ### Current app feature
@@ -50,10 +54,10 @@
 - Native Compose Text plus one custom Shape/Path with an outward **top-left tail** reconstructed from the supplied SVG's 8×13 geometry and cubic curve.
 - Timestamp uses `SubcomposeLayout`: native message Text is measured first, then timestamp is positioned at the content's right edge on the final line if it fits; otherwise it occupies a right-aligned additional line. A one-line bubble may grow naturally to accommodate its timestamp.
 - Light/Dark colors and editable width, corner radius, tail dimensions, padding and colors.
-- CHG-007 committed and Build #5 successful (user-confirmed). Inline-fit timestamp is shifted down 2dp without changing message measurement or wrapping; visual screenshot confirmation remains pending.
+- CHG-008 / FIX-004 committed and Build #6 successful (user-confirmed). Inline-fit timestamp is shifted down 2dp without changing message measurement or wrapping; visual screenshot confirmation remains pending.
 
 ### Next action
-Pull CHG-008 and Build. Then inspect the incoming tail in Live Preview against the supplied HTML reference: curve, 8×13 proportions, square top-left body corner and seamless attachment. Also confirm existing timestamp placement and responsive sizing remain unchanged.
+No new app-source Build is pending. Continue UI/UX experiments in Teddy-UI; after visual/interaction acceptance, adapt the selected change into Teddy-WebApp. See the Repository Strategy.
 
 ## 4. Canonical documentation by subject
 
@@ -158,3 +162,8 @@ Initial app source baseline: First Commit, SHA 48c71c35a5ff38c593061709101327be9
 
 
 - **CHG-008 geometry correction:** Reversed the cubic Bézier control-point order when tracing the SVG curve from body attachment toward the tail tip. Latest source commit: `cd1f169fcdec7df80558edbbeb44e90457931eea`. Build/Preview pending.
+
+
+## Repository strategy
+
+The official roles, boundaries, promotion gate and cross-repository workflow are defined in [Repository Strategy](REPOSITORY_STRATEGY.md). Teddy-UI remains a standalone UI/UX lab; it is not a production runtime dependency.

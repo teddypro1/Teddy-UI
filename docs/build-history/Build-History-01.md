@@ -92,6 +92,26 @@
 
 **Count: 5/10 confirmed successful app builds.**
 
+
+
+### Build #06 — Reference-matched incoming tail geometry (CHG-008 / FIX-004)
+- **Date:** 2026-12-03
+- **Change ID(s):** CHG-008, FIX-004
+- **Code commit message:** CHG-008 / FIX-004 — match incoming tail to supplied SVG reference
+- **Code commit SHA:** `cd1f169fcdec7df80558edbbeb44e90457931eea`
+- **Changed source/config files:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`
+- **Purpose / previous → new behavior:** Reconstructed the incoming bubble's top-left tail from the supplied 8×13 SVG path and corrected Bézier control-point direction while tracing the unified Compose outline.
+- **Implementation summary:** Preserved the native Compose message/timestamp layout, adaptive width and customization. Tail defaults remain 8dp × 13dp with a 12dp body radius.
+- **CodeAssist Build result:** Passed (user-confirmed after this source revision)
+- **Exact commit tested:** `cd1f169fcdec7df80558edbbeb44e90457931eea`
+- **Compose Live Preview:** Not separately confirmed
+- **Device/Emulator test:** Not separately confirmed
+- **Automated tests:** Not confirmed
+- **Known limitations / related Bug IDs:** User reported the tail now looks correct; broader UI/UX experiments remain future work.
+- **Next task:** Use Teddy-UI for the next isolated UI/UX experiment; port accepted changes to Teddy-WebApp under the shared Repository Strategy.
+
+**Count: 6/10 confirmed successful app builds.**
+
 ## Entry template
 
 ### Build #NN — Short summary
