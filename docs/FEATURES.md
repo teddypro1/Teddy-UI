@@ -38,7 +38,7 @@
 - **Source:** `app/src/main/kotlin/com/teddy/ui/design/IncomingMessageBubble.kt`; demo and previews are in the same file. MainActivity is only the host.
 - **Behavior:** Bubble body থেকে বাইরে বের হওয়া top-left tail; tail-এর upper edge bubble top-এর সঙ্গে straight; rounded body; native message text এবং adaptive final-line timestamp; system Light/Dark default colors; long text wrapping.
 - **Acceptance criteria:**
-  1. Bubble-এর Tail top-left-এ থাকবে, body bounds-এর বাইরে দৃশ্যমানভাবে protrude করবে এবং Body-এর সঙ্গে একটানা Shape হবে.
+  1. Bubble-এর Tail top-left-এ থাকবে, body bounds-এর বাইরে দৃশ্যমানভাবে protrude করবে এবং Body-এর সঙ্গে একটানা Shape হবে; CHG-008-এ supplied 8×13 SVG path-এর curve অনুসরণ করবে।
   2. Message ও timestamp native Compose Text হিসেবে render হবে।
   3. Message নিজের available width অনুযায়ী timestamp ছাড়াই wrap হবে; timestamp শেষ visual line-এর অবশিষ্ট জায়গায় পুরোটা ধরলে সেখানেই বসবে, না ধরলে একাই নতুন right-aligned line-এ যাবে। Timestamp-এর কারণে message-এর শব্দ নতুন line-এ সরে যাবে না।
   4. Message content parent chat-area width থেকে responsive maximum width পাবে; short message natural width-এ থাকবে এবং দীর্ঘ message সেই সীমায় wrap করবে।
@@ -47,10 +47,10 @@
   7. সব app implementation একটিমাত্র `.kt` ফাইলে থাকবে; নতুন dependency লাগবে না।
   8. CodeAssist Build, Preview এবং device verification সফল হলে তবেই Verified হবে.
 - **Related:** CHG-001, CHG-004, CHG-005, CHG-006, BUG-001, ADR-005, ADR-007, ADR-008.
-- **Build:** Build #1 (CHG-001) and Build #2 (CHG-002) successful (user-confirmed). CHG-007 is the current source update and requires a new Build; FIX-003 Build #4 is user-confirmed. CHG-004 Build #3 was user-confirmed.
+- **Build:** Build #1 (CHG-001), #2 (CHG-002), #3 (CHG-004), #4 (FIX-003), and #5 (CHG-007) successful (user-confirmed). CHG-008 is the current source update and requires a new Build.
 - **Preview / device:** Not confirmed.
 - **Responsive width (CHG-004):** 88% / 72% / 60% / 52% of bounded parent width across increasing width tiers; these are project heuristics. Parent should represent the usable chat-content area.
-- **Next action:** Pull CHG-006 → Build → inspect single-line timestamp, multi-line fit/overflow, right alignment and width changes; confirm message wrapping is unchanged.
+- **Next action:** Pull CHG-008 → Build → inspect the supplied SVG-matched top-left tail, then regression-check timestamp fit/overflow and adaptive width.
 
 ## Feature entry template
 
@@ -64,3 +64,6 @@
 - **Verification evidence:**
 - **Known limitations:**
 - **Next action:**
+
+
+**CHG-008 update:** Incoming tail now follows the supplied HTML reference's SVG curve; visual verification pending. Code commit: `f7fdc8ceb0d1f7b40d04670735af994f2ae75f9a`.
