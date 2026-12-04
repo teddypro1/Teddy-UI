@@ -1,9 +1,13 @@
 package com.teddy.ui.design
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.material3.ripple
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -197,14 +201,14 @@ private fun ChatListLab(
                 .padding(start = 14.dp, end = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("⌕", color = Color(0xFF62686D), fontSize = 22.sp)
+            ChatListSearchGlyph()
             Spacer(Modifier.width(7.dp))
             Box(Modifier.weight(1f)) {
-                if (query.isEmpty()) Text("Ask Meta AI or Search", color = Color(0xFF62686D), fontSize = 14.sp)
+                if (query.isEmpty()) Text("Ask Meta AI or Search", color = Color(0xFF62686D), fontSize = 17.sp)
                 BasicTextField(
                     value = query, onValueChange = onQueryChange, modifier = Modifier.fillMaxWidth(),
                     singleLine = true, cursorBrush = SolidColor(Color(0xFF1DAB61)),
-                    textStyle = androidx.compose.ui.text.TextStyle(color = Color(0xFF111B21), fontSize = 14.sp)
+                    textStyle = androidx.compose.ui.text.TextStyle(color = Color(0xFF111B21), fontSize = 17.sp)
                 )
             }
             if (query.isNotEmpty()) Text("×", color = Color(0xFF667781),
@@ -229,7 +233,7 @@ private fun ChatListLab(
                 shape = RoundedCornerShape(16.dp), color = Color(0xFF1FAF62), shadowElevation = 6.dp, tonalElevation = 0.dp
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Text("＋", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Light)
+                    NewChatFabGlyph()
                 }
             }
         }
@@ -254,13 +258,23 @@ private fun ChatListLab(
 
 @Composable
 private fun ConversationLabRow(chat: LabConversation, onClick: () -> Unit) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed = interactionSource.collectIsPressedAsState().value
+    val rowColor by animateColorAsState(
+        if (pressed) Color(0xFFECEFEF) else Color.White,
+        label = "conversation-row-pressed-background"
+    )
     Row(
-        Modifier.fillMaxWidth().height(76.dp).clickable(onClick = onClick).padding(horizontal = 16.dp),
+        Modifier.fillMaxWidth().height(76.dp).background(rowColor).clickable(
+            interactionSource = interactionSource,
+            indication = ripple(bounded = true, color = Color(0xFF667781)),
+            onClick = onClick
+        ).padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(Modifier.size(48.dp).clip(CircleShape).background(chat.avatarColor), contentAlignment = Alignment.Center) {
             Text(chat.initials, color = Color(0xFF334155),
-                fontSize = if (chat.initials.length == 1) 29.sp else 22.sp, fontWeight = FontWeight.Medium)
+                fontSize = if (chat.initials.length == 1) 29.sp else 27.sp, fontWeight = FontWeight.Medium)
             if (chat.online) Box(Modifier.align(Alignment.BottomEnd).size(13.dp)
                 .background(Color.White, CircleShape).padding(2.dp).background(Color(0xFF25D366), CircleShape))
         }
@@ -292,12 +306,72 @@ private fun ConversationLabRow(chat: LabConversation, onClick: () -> Unit) {
 }
 
 @Composable
+private fun ChatListSearchGlyph() {
+    Canvas(Modifier.size(22.dp)) {
+        val stroke = 2.dp.toPx()
+        val radius = 5.9.dp.toPx()
+        val center = Offset(size.width * 0.43f, size.height * 0.42f)
+        drawCircle(Color(0xFF62686D), radius, center,
+            style = androidx.compose.ui.graphics.drawscope.Stroke(stroke))
+        drawLine(Color(0xFF62686D), Offset(center.x + radius * 0.72f, center.y + radius * 0.72f),
+            Offset(size.width * 0.88f, size.height * 0.88f), stroke,
+            cap = androidx.compose.ui.graphics.StrokeCap.Round)
+    }
+}
+
+@Composable
+private fun ChatListLockGlyph() {
+    Canvas(Modifier.padding(end = 4.dp).size(width = 12.dp, height = 14.dp)) {
+        val stroke = 1.35.dp.toPx()
+        drawArc(Color(0xFF667781), 180f, 180f, false,
+            Offset(size.width * 0.23f, size.height * 0.02f),
+            Size(size.width * 0.54f, size.height * 0.62f),
+            style = androidx.compose.ui.graphics.drawscope.Stroke(stroke,
+                cap = androidx.compose.ui.graphics.StrokeCap.Round))
+        drawRoundRect(Color(0xFF667781), Offset(size.width * 0.10f, size.height * 0.40f),
+            Size(size.width * 0.80f, size.height * 0.56f),
+            CornerRadius(1.6.dp.toPx()), style = androidx.compose.ui.graphics.drawscope.Stroke(stroke))
+    }
+}
+
+@Composable
+private fun NewChatFabGlyph() {
+    Canvas(Modifier.size(28.dp)) {
+        val sx = size.width / 22f
+        val sy = size.height / 22f
+        val bubble = androidx.compose.ui.graphics.Path().apply {
+            moveTo(6f * sx, 3f * sy)
+            lineTo(17f * sx, 3f * sy)
+            quadraticTo(19f * sx, 3f * sy, 19f * sx, 5f * sy)
+            lineTo(19f * sx, 13.4f * sy)
+            quadraticTo(19f * sx, 15.4f * sy, 17f * sx, 15.4f * sy)
+            lineTo(10f * sx, 15.4f * sy)
+            lineTo(5f * sx, 19f * sy)
+            lineTo(6.2f * sx, 15.4f * sy)
+            lineTo(5.8f * sx, 15.4f * sy)
+            quadraticTo(4f * sx, 15.4f * sy, 4f * sx, 13.4f * sy)
+            lineTo(4f * sx, 5f * sy)
+            quadraticTo(4f * sx, 3f * sy, 6f * sx, 3f * sy)
+            close()
+        }
+        drawPath(bubble, Color.White)
+        val center = Offset(11.5f * sx, 9.2f * sy)
+        val arm = 2.6f * minOf(sx, sy)
+        val width = 1.55f * minOf(sx, sy)
+        drawLine(Color(0xFF1FAF62), Offset(center.x - arm, center.y), Offset(center.x + arm, center.y),
+            width, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+        drawLine(Color(0xFF1FAF62), Offset(center.x, center.y - arm), Offset(center.x, center.y + arm),
+            width, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+    }
+}
+
+@Composable
 private fun ChatListPrivacyFooter() {
     Column(Modifier.fillMaxWidth().background(Color.White)) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFFE9EDEF)))
         Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 12.dp),
             horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-            Text("▣", color = Color(0xFF667781), fontSize = 12.sp)
+            ChatListLockGlyph()
             Spacer(Modifier.width(5.dp))
             Text("Messages are protected by your account. Local cache is encrypted on this device.",
                 color = Color(0xFF667781), fontSize = 12.sp, lineHeight = 16.sp, maxLines = 2)
