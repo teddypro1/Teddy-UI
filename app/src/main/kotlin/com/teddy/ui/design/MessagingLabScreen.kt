@@ -410,11 +410,12 @@ private fun ChatScreenLab(
         }
     }
 
-    // New messages follow the latest item only while the user is anchored at the bottom.
-    // During IME animation, preserve that intent instead of recalculating it from a shrinking viewport.
+    // Queue new-message follow requests instead of starting a second scroll animation
+    // independently of viewport compensation. The scroll coordinator below serializes both.
+    var pendingBottomFollow by remember(conversation.id) { mutableStateOf(false) }
     LaunchedEffect(conversation.id, messages.size) {
         if (messages.isNotEmpty() && anchoredToBottom) {
-            listState.animateScrollToItem(messages.lastIndex)
+            pendingBottomFollow = true
         }
     }
 
@@ -562,24 +563,41 @@ private fun ChatScreenLab(
         )
     }
 
-    // Coalesce accumulated viewport deltas to one compensation per rendered frame.
-    // The child scroll job is isolated so a real user gesture can interrupt it without
-    // terminating this coordinator; any later resize delta is still processed.
+    // One coordinator serializes viewport compensation and automatic bottom-follow.
+    // This prevents IME resize, message insertion, and their scroll jobs from fighting.
+    // Work is coalesced to a frame; user gestures can cancel an automatic child scroll
+    // without killing the coordinator or changing the user's scroll intent.
     LaunchedEffect(listState) {
-        snapshotFlow { pendingViewportCompensationPx > 0f }.collect { hasPendingDelta ->
-            if (hasPendingDelta) {
+        snapshotFlow {
+            pendingViewportCompensationPx > 0f || pendingBottomFollow
+        }.collect { hasPendingWork ->
+            if (hasPendingWork) {
                 withFrameNanos { }
                 val delta = pendingViewportCompensationPx
                 pendingViewportCompensationPx = 0f
-                if (delta > 0f && anchoredToBottom) {
+                val shouldFollowLatest = pendingBottomFollow
+                pendingBottomFollow = false
+
+                if (anchoredToBottom && delta > 0f) {
                     val compensation = scope.launch {
                         try {
                             listState.scrollBy(delta)
                         } catch (_: kotlinx.coroutines.CancellationException) {
-                            // User-driven scrolling takes priority over automatic compensation.
+                            // A user gesture takes priority over automatic compensation.
                         }
                     }
                     compensation.join()
+                }
+
+                if (anchoredToBottom && shouldFollowLatest && messages.isNotEmpty()) {
+                    val follow = scope.launch {
+                        try {
+                            listState.animateScrollToItem(messages.lastIndex)
+                        } catch (_: kotlinx.coroutines.CancellationException) {
+                            // A user gesture takes priority over automatic bottom-follow.
+                        }
+                    }
+                    follow.join()
                 }
             }
         }
