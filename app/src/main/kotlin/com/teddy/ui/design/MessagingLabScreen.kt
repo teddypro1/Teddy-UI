@@ -535,7 +535,11 @@ private fun ChatScreenLab(
                             Size(thumbWidth, thumbHeight), CornerRadius(thumbWidth / 2f))
                     }
                 }
-                if (!isAtBottom) {
+                // Chevron reflects the reader's scroll intent, not the transient
+                // layout position while a newly appended message is being measured.
+                // If the reader was following the latest messages, keep it hidden and
+                // let the serialized bottom-follow coordinator reveal the new message.
+                if (!anchoredToBottom) {
                     Surface(
                         onClick = {
                             anchoredToBottom = true
