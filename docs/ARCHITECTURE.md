@@ -102,3 +102,13 @@ Source structure বদলালে tree ও responsibility/dependency direction
 - **Data boundary:** Sample data only; this prototype must not be connected to production auth, messaging, backend, receipts or persistent storage.
 - **Dependencies:** No new dependency or module configuration change.
 - **Verification:** CHG-009 Build, Preview and device interaction are pending user confirmation.
+
+## CHG-010 — Production-matched Chat List and Chat Screen lab
+
+- **Entry point:** `MainActivity` now hosts `TeddyMessagingLabScreen()`.
+- **Chat List:** The screen uses local mock conversations and mirrors the current Teddy-WebApp structure: 56dp header, 46dp search field, 76dp conversation rows, 48dp avatars, delivery indicators, unread badges, New Chat FAB and account/cache privacy footer.
+- **Chat Screen:** The lab composes the existing UI-only `ChatHeader`, `ChatWallpaper`, `IncomingMessageBubble` and `OutgoingMessageBubble` components with a local message list and the production-sized composer. It includes bottom anchoring, viewport-shrink compensation, the latest-message chevron and the subtle scrollbar.
+- **Mock interactions:** Sending appends a local PENDING message. The Chat Header menu exposes hidden-by-default state controls for PENDING, SENT, DELIVERED, READ, simulated incoming messages, typing and online/offline status. The Chat List menu exposes sample delivery and unread-count states.
+- **Data boundary:** This lab has no Supabase, authentication, repository, network, Realtime, FCM or persistent-storage integration. All messages and state changes exist only in Compose memory and reset when the app process restarts.
+- **Scope:** No new production messaging capability is introduced. Attachment, camera, voice and New Chat actions remain UI-only placeholders, consistent with the current production UI's unfinished composer actions.
+- **Verification:** Source and branch content verified after commit. Android Build, device rendering, keyboard behavior and interaction testing remain pending user confirmation.
