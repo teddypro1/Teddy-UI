@@ -45,6 +45,7 @@ import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.collectLatest
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
@@ -393,6 +394,7 @@ private fun ChatScreenLab(
     var typing by remember(conversation.id) { mutableStateOf(false) }
     var isComposing by remember(conversation.id) { mutableStateOf(false) }
     var anchoredToBottom by remember(conversation.id) { mutableStateOf(true) }
+    var isImeResizing by remember(conversation.id) { mutableStateOf(false) }
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
@@ -407,8 +409,19 @@ private fun ChatScreenLab(
         }
     }
 
+    // Track the complete IME animation window. collectLatest restarts the quiet-period
+    // timer for every inset frame, so viewport changes are not mistaken for user scrolling.
+    LaunchedEffect(density) {
+        snapshotFlow { WindowInsets.ime.getBottom(density) }
+            .collectLatest {
+                isImeResizing = true
+                kotlinx.coroutines.delay(180L)
+                isImeResizing = false
+            }
+    }
+
     // New messages follow the latest item only while the user is anchored at the bottom.
-    // Keyboard viewport changes are compensated separately by the measured height delta.
+    // During IME animation, preserve that intent instead of recalculating it from a shrinking viewport.
     LaunchedEffect(conversation.id, messages.size) {
         if (messages.isNotEmpty() && anchoredToBottom) {
             listState.animateScrollToItem(messages.lastIndex)
@@ -462,8 +475,13 @@ private fun ChatScreenLab(
                         .onSizeChanged { size ->
                             val previousHeight = messageViewportHeight[0]
                             messageViewportHeight[0] = size.height
-                            if (previousHeight > 0 && size.height < previousHeight && anchoredToBottom) {
-                                // Keep the newest message anchored as the keyboard contracts the viewport.
+                            val imeVisible = WindowInsets.ime.getBottom(density) > 0
+                            if (previousHeight > 0 && size.height < previousHeight &&
+                                imeVisible && anchoredToBottom
+                            ) {
+                                // Pin the latest message to the bottom edge while the IME
+                                // reduces the viewport. This exposes as much earlier history
+                                // as can fit, including many short, single-line messages.
                                 val viewportDelta = previousHeight - size.height
                                 scope.launch {
                                     listState.scrollBy(viewportDelta.toFloat())
@@ -560,12 +578,12 @@ private fun ChatScreenLab(
         )
     }
 
-    // Update bottom-anchor intent only during actual scrolling. Viewport resizing from
-    // the keyboard must not be mistaken for the user scrolling away from the latest message.
+    // Keep the anchor synchronized with the actual list position, but freeze it during
+    // keyboard animation. Once the IME settles, the latest visible position is evaluated.
     LaunchedEffect(listState) {
-        snapshotFlow { if (listState.isScrollInProgress) isAtBottom else null }
-            .collect { atBottom ->
-                if (atBottom != null) anchoredToBottom = atBottom
+        snapshotFlow { isAtBottom to isImeResizing }
+            .collect { (atBottom, resizing) ->
+                if (!resizing) anchoredToBottom = atBottom
             }
     }
 }
