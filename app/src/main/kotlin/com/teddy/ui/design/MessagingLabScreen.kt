@@ -1,6 +1,5 @@
 package com.teddy.ui.design
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -9,6 +8,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -460,10 +460,11 @@ private fun ChatScreenLab(
                             Size(thumbWidth, thumbHeight), CornerRadius(thumbWidth / 2f))
                     }
                 }
-                AnimatedVisibility(visible = !isAtBottom, modifier = Modifier.align(Alignment.BottomEnd).padding(10.dp)) {
+                if (!isAtBottom) {
                     Surface(
                         onClick = { scope.launch { anchoredToBottom = true; listState.animateScrollToItem(messages.lastIndex) } },
-                        modifier = Modifier.size(36.dp), shape = CircleShape, color = Color.White.copy(alpha = 0.96f),
+                        modifier = Modifier.align(Alignment.BottomEnd).padding(10.dp).size(36.dp),
+                        shape = CircleShape, color = Color.White.copy(alpha = 0.96f),
                         shadowElevation = 3.dp
                     ) {
                         Box(contentAlignment = Alignment.Center) {
