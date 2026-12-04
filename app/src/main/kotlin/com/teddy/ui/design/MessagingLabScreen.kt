@@ -452,7 +452,11 @@ private fun ChatScreenLab(
                     modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(0.dp)
                 ) {
-                    itemsIndexed(messages, key = { _, message -> message.id }) { index, message ->
+                    itemsIndexed(
+                        messages,
+                        key = { _, message -> message.id },
+                        contentType = { _, message -> if (message.outgoing) "outgoing-message" else "incoming-message" }
+                    ) { index, message ->
                         val showTail = index == 0 || messages[index - 1].outgoing != message.outgoing
                         Row(Modifier.fillMaxWidth().padding(top = if (showTail) 8.dp else 3.dp),
                             horizontalArrangement = if (message.outgoing) Arrangement.End else Arrangement.Start) {
