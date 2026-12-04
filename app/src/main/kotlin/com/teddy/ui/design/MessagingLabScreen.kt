@@ -45,7 +45,6 @@ import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import kotlinx.coroutines.flow.collect
-import kotlinx.coroutines.flow.collectLatest
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
@@ -399,6 +398,9 @@ private fun ChatScreenLab(
     val density = LocalDensity.current
     val bottomThresholdPx = with(density) { 24.dp.toPx() }
     val messageViewportHeight = remember(conversation.id) { intArrayOf(0) }
+    // Accumulate every viewport contraction and apply it once per frame. This avoids
+    // launching a competing scroll operation for each IME animation measurement.
+    var pendingViewportCompensationPx by remember(conversation.id) { mutableFloatStateOf(0f) }
     val isAtBottom by remember(bottomThresholdPx) {
         derivedStateOf {
             val info = listState.layoutInfo
@@ -464,13 +466,10 @@ private fun ChatScreenLab(
                             val previousHeight = messageViewportHeight[0]
                             messageViewportHeight[0] = size.height
                             if (previousHeight > 0 && size.height < previousHeight && anchoredToBottom) {
-                                // Match Teddy-WebApp: compensate only when the message viewport
-                                // contracts (keyboard opens). Never apply a reverse scroll when
-                                // it expands, because LazyColumn already clamps its scroll range.
-                                val viewportDelta = previousHeight - size.height
-                                scope.launch {
-                                    listState.scrollBy(viewportDelta.toFloat())
-                                }
+                                // Preserve the bottom anchor for every contraction, including
+                                // intermediate IME frames and short one-line message rows.
+                                // Expansions intentionally receive no reverse compensation.
+                                pendingViewportCompensationPx += (previousHeight - size.height).toFloat()
                             }
                         },
                     verticalArrangement = Arrangement.spacedBy(0.dp)
@@ -561,6 +560,29 @@ private fun ChatScreenLab(
             onCamera = { actionNotice = "Camera is not connected in this UI preview." },
             onVoice = { actionNotice = "Voice messages are not connected in this UI preview." }
         )
+    }
+
+    // Coalesce accumulated viewport deltas to one compensation per rendered frame.
+    // The child scroll job is isolated so a real user gesture can interrupt it without
+    // terminating this coordinator; any later resize delta is still processed.
+    LaunchedEffect(listState) {
+        snapshotFlow { pendingViewportCompensationPx > 0f }.collect { hasPendingDelta ->
+            if (hasPendingDelta) {
+                withFrameNanos { }
+                val delta = pendingViewportCompensationPx
+                pendingViewportCompensationPx = 0f
+                if (delta > 0f && anchoredToBottom) {
+                    val compensation = scope.launch {
+                        try {
+                            listState.scrollBy(delta)
+                        } catch (_: kotlinx.coroutines.CancellationException) {
+                            // User-driven scrolling takes priority over automatic compensation.
+                        }
+                    }
+                    compensation.join()
+                }
+            }
+        }
     }
 
     // Track actual user scrolling only. Viewport/IME resizing must not change the
