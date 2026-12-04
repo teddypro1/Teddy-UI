@@ -404,18 +404,27 @@ private fun ChatScreenLab(
         }
     }
 
-    // One coordinated scroll effect handles both new messages and IME resizing.
-    // This avoids competing scroll jobs during the keyboard transition.
+    // Keep the previous IME state so viewport transitions never start an animated
+    // scroll while Android is resizing the window for the keyboard/clipboard.
+    var previousImeVisible by remember(conversation.id) { mutableStateOf(imeVisible) }
+
     LaunchedEffect(conversation.id, messages.size, imeVisible) {
         if (messages.isNotEmpty() && anchoredToBottom) {
-            if (imeVisible) listState.scrollToItem(messages.lastIndex)
-            else listState.animateScrollToItem(messages.lastIndex)
+            if (imeVisible != previousImeVisible) {
+                listState.scrollToItem(messages.lastIndex)
+            } else {
+                listState.animateScrollToItem(messages.lastIndex)
+            }
         }
+        previousImeVisible = imeVisible
     }
 
     var actionNotice by remember(conversation.id) { mutableStateOf("") }
 
-    Column(Modifier.fillMaxSize().background(Color.White).imePadding()) {
+    // The Activity already uses adjustResize with decorFitsSystemWindows=true.
+    // Do not apply imePadding a second time: it creates a transient double-inset
+    // viewport during clipboard/IME collapse on some Android keyboards.
+    Column(Modifier.fillMaxSize().background(Color.White)) {
         Column(Modifier.weight(1f).fillMaxWidth()) {
             ChatHeader(
                 displayName = conversation.name,
