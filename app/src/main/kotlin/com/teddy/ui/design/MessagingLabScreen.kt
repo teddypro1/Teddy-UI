@@ -398,6 +398,9 @@ private fun ChatScreenLab(
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
+    // Read the composable IME inset here, then expose its latest value to effects.
+    val imeBottom = WindowInsets.ime.getBottom(density)
+    val currentImeBottom by rememberUpdatedState(imeBottom)
     val bottomThresholdPx = with(density) { 24.dp.toPx() }
     val messageViewportHeight = remember(conversation.id) { intArrayOf(0) }
     val isAtBottom by remember(bottomThresholdPx) {
@@ -412,7 +415,7 @@ private fun ChatScreenLab(
     // Track the complete IME animation window. collectLatest restarts the quiet-period
     // timer for every inset frame, so viewport changes are not mistaken for user scrolling.
     LaunchedEffect(density) {
-        snapshotFlow { WindowInsets.ime.getBottom(density) }
+        snapshotFlow { currentImeBottom }
             .collectLatest {
                 isImeResizing = true
                 kotlinx.coroutines.delay(180L)
@@ -475,7 +478,7 @@ private fun ChatScreenLab(
                         .onSizeChanged { size ->
                             val previousHeight = messageViewportHeight[0]
                             messageViewportHeight[0] = size.height
-                            val imeVisible = WindowInsets.ime.getBottom(density) > 0
+                            val imeVisible = imeBottom > 0
                             if (previousHeight > 0 && size.height < previousHeight &&
                                 imeVisible && anchoredToBottom
                             ) {
