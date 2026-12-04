@@ -396,7 +396,6 @@ private fun ChatScreenLab(
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
-    val bottomThresholdPx = with(density) { 24.dp.toPx() }
     val nearBottomMinPx = with(density) { 96.dp.toPx() }
     val nearBottomMaxPx = with(density) { 168.dp.toPx() }
     val imeBottomPx = WindowInsets.ime.getBottom(density)
@@ -404,14 +403,6 @@ private fun ChatScreenLab(
     // latest messages. The coordinator applies the accumulated delta once per frame.
     var pendingViewportCompensationPx by remember(conversation.id) { mutableFloatStateOf(0f) }
     var isAutomaticScrollInProgress by remember(conversation.id) { mutableStateOf(false) }
-    val isAtBottom by remember(bottomThresholdPx) {
-        derivedStateOf {
-            val info = listState.layoutInfo
-            val last = info.visibleItemsInfo.lastOrNull()
-            info.totalItemsCount == 0 || (last != null && last.index >= info.totalItemsCount - 1 &&
-                last.offset + last.size <= info.viewportEndOffset + bottomThresholdPx)
-        }
-    }
     // Estimate the remaining content distance using measured visible item extents.
     // A small, viewport-relative window includes the last few messages but excludes
     // readers who have deliberately moved several messages up the conversation.
