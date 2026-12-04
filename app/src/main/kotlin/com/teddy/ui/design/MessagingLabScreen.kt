@@ -436,7 +436,7 @@ private fun ChatScreenLab(
 
     // Queue new-message follow requests instead of starting a second scroll animation
     // independently of viewport compensation. The scroll coordinator below serializes both.
-    var lastMessageViewportHeight by remember(conversation.id) { mutableIntStateOf(0) }
+    val lastMessageViewportHeight = remember(conversation.id) { intArrayOf(0) }
     var pendingBottomFollow by remember(conversation.id) { mutableStateOf(false) }
     LaunchedEffect(conversation.id, messages.size) {
         if (messages.isNotEmpty() && anchoredToBottom) {
@@ -489,8 +489,8 @@ private fun ChatScreenLab(
                     modifier = Modifier.fillMaxSize()
                         .padding(horizontal = 12.dp, vertical = 8.dp)
                         .onSizeChanged { size ->
-                            val previousHeight = lastMessageViewportHeight
-                            lastMessageViewportHeight = size.height
+                            val previousHeight = lastMessageViewportHeight[0]
+                            lastMessageViewportHeight[0] = size.height
                             if (imeBottomPx > 0 && previousHeight > size.height && anchoredToBottom) {
                                 // Only preserve the latest-message anchor during keyboard
                                 // expansion. When the reader is farther up, natural viewport
