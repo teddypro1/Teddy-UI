@@ -421,10 +421,10 @@ private fun ChatScreenLab(
 
     var actionNotice by remember(conversation.id) { mutableStateOf("") }
 
-    // The Activity already uses adjustResize with decorFitsSystemWindows=true.
-    // Do not apply imePadding a second time: it creates a transient double-inset
-    // viewport during clipboard/IME collapse on some Android keyboards.
-    Column(Modifier.fillMaxSize().background(Color.White)) {
+    // Edge-to-edge is enabled by the Activity. Apply system-safe insets first,
+    // then the remaining IME inset. Compose animates this inset with the native
+    // keyboard transition, keeping the composer visually attached to the keyboard.
+    Column(Modifier.fillMaxSize().background(Color.White).safeDrawingPadding().imePadding()) {
         Column(Modifier.weight(1f).fillMaxWidth()) {
             ChatHeader(
                 displayName = conversation.name,
