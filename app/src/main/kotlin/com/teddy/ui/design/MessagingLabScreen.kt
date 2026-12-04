@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.layout.onSizeChanged
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.collect
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
@@ -392,7 +393,7 @@ private fun ChatScreenLab(
                         shadowElevation = 3.dp
                     ) {
                         Box(contentAlignment = Alignment.Center) {
-                            Text("⌄⌄", color = Color(0xFF54656F), fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                            MessagingLabGlyph(LabComposerGlyph.DoubleChevron, Color(0xFF54656F), Modifier.size(19.dp))
                         }
                     }
                 }
@@ -453,7 +454,7 @@ private fun MessagingLabComposer(
         Surface(Modifier.weight(1f), shape = RoundedCornerShape(24.dp), color = Color.White, shadowElevation = 1.dp) {
             Row(Modifier.heightIn(min = 42.dp, max = 116.dp).padding(horizontal = 7.dp, vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
-                ComposerTextButton("☺", onInsertEmoji)
+                LabComposerIconButton(LabComposerGlyph.Emoji, onInsertEmoji)
                 BasicTextField(
                     value = text, onValueChange = onTextChange,
                     modifier = Modifier.weight(1f).heightIn(min = 28.dp, max = 88.dp).padding(horizontal = 2.dp, vertical = 4.dp),
@@ -466,23 +467,107 @@ private fun MessagingLabComposer(
                         }
                     }
                 )
-                ComposerTextButton("⌁", onAttachment)
-                ComposerTextButton("▣", onCamera)
+                LabComposerIconButton(LabComposerGlyph.Attachment, onAttachment)
+                LabComposerIconButton(LabComposerGlyph.Camera, onCamera)
             }
         }
         Surface(onClick = { if (text.isBlank()) onVoice() else onSend() },
             modifier = Modifier.size(42.dp), shape = CircleShape, color = Color(0xFF1DAB61), shadowElevation = 2.dp) {
             Box(contentAlignment = Alignment.Center) {
-                Text(if (text.isBlank()) "🎙" else "➤", color = Color.White, fontSize = 19.sp)
+                MessagingLabGlyph(if (text.isBlank()) LabComposerGlyph.Microphone else LabComposerGlyph.Send, Color.White, Modifier.size(21.dp))
             }
         }
     }
 }
 
+private enum class LabComposerGlyph { Emoji, Attachment, Camera, Send, Microphone, DoubleChevron }
+
 @Composable
-private fun ComposerTextButton(glyph: String, onClick: () -> Unit) {
+private fun LabComposerIconButton(kind: LabComposerGlyph, onClick: () -> Unit) {
     Box(Modifier.size(30.dp).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
-        Text(glyph, color = Color(0xFF54656F), fontSize = 20.sp)
+        MessagingLabGlyph(kind, Color(0xFF54656F), Modifier.size(20.dp))
+    }
+}
+
+@Composable
+private fun MessagingLabGlyph(kind: LabComposerGlyph, tint: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier) {
+        val stroke = 1.8.dp.toPx()
+        val cx = size.width / 2f
+        val cy = size.height / 2f
+        when (kind) {
+            LabComposerGlyph.Emoji -> {
+                drawCircle(tint, size.minDimension * 0.43f, Offset(cx, cy),
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(stroke))
+                drawCircle(tint, stroke * 0.65f, Offset(cx - size.width * 0.15f, cy - size.height * 0.10f))
+                drawCircle(tint, stroke * 0.65f, Offset(cx + size.width * 0.15f, cy - size.height * 0.10f))
+                val smile = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(cx - size.width * 0.20f, cy + size.height * 0.10f)
+                    quadraticTo(cx, cy + size.height * 0.34f, cx + size.width * 0.20f, cy + size.height * 0.10f)
+                }
+                drawPath(smile, tint, style = androidx.compose.ui.graphics.drawscope.Stroke(stroke))
+            }
+            LabComposerGlyph.Attachment -> {
+                val path = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(size.width * 0.72f, size.height * 0.30f)
+                    lineTo(size.width * 0.40f, size.height * 0.70f)
+                    cubicTo(size.width * 0.22f, size.height * 0.90f, size.width * 0.02f, size.height * 0.66f, size.width * 0.20f, size.height * 0.46f)
+                    lineTo(size.width * 0.52f, size.height * 0.12f)
+                    cubicTo(size.width * 0.72f, -size.height * 0.05f, size.width * 0.98f, size.height * 0.20f, size.width * 0.78f, size.height * 0.40f)
+                    lineTo(size.width * 0.43f, size.height * 0.77f)
+                    cubicTo(size.width * 0.32f, size.height * 0.88f, size.width * 0.18f, size.height * 0.72f, size.width * 0.30f, size.height * 0.60f)
+                    lineTo(size.width * 0.62f, size.height * 0.27f)
+                }
+                drawPath(path, tint, style = androidx.compose.ui.graphics.drawscope.Stroke(stroke,
+                    cap = androidx.compose.ui.graphics.StrokeCap.Round))
+            }
+            LabComposerGlyph.Camera -> {
+                drawRoundRect(tint, Offset(size.width * 0.08f, size.height * 0.28f),
+                    Size(size.width * 0.84f, size.height * 0.58f), CornerRadius(size.width * 0.10f),
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(stroke))
+                drawRoundRect(tint, Offset(size.width * 0.31f, size.height * 0.14f),
+                    Size(size.width * 0.30f, size.height * 0.16f), CornerRadius(size.width * 0.04f),
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(stroke))
+                drawCircle(tint, size.width * 0.15f, Offset(cx, size.height * 0.57f),
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(stroke))
+            }
+            LabComposerGlyph.Send -> {
+                val path = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(size.width * 0.10f, size.height * 0.12f)
+                    lineTo(size.width * 0.91f, size.height * 0.50f)
+                    lineTo(size.width * 0.10f, size.height * 0.88f)
+                    lineTo(size.width * 0.27f, size.height * 0.55f)
+                    lineTo(size.width * 0.63f, size.height * 0.50f)
+                    lineTo(size.width * 0.27f, size.height * 0.45f)
+                    close()
+                }
+                drawPath(path, tint)
+            }
+            LabComposerGlyph.Microphone -> {
+                drawRoundRect(tint, Offset(size.width * 0.36f, size.height * 0.08f),
+                    Size(size.width * 0.28f, size.height * 0.54f), CornerRadius(size.width * 0.14f))
+                val arc = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(size.width * 0.20f, size.height * 0.48f)
+                    cubicTo(size.width * 0.20f, size.height * 0.95f, size.width * 0.80f, size.height * 0.95f, size.width * 0.80f, size.height * 0.48f)
+                }
+                drawPath(arc, tint, style = androidx.compose.ui.graphics.drawscope.Stroke(stroke,
+                    cap = androidx.compose.ui.graphics.StrokeCap.Round))
+                drawLine(tint, Offset(cx, size.height * 0.86f), Offset(cx, size.height * 0.98f), stroke)
+                drawLine(tint, Offset(size.width * 0.36f, size.height * 0.98f), Offset(size.width * 0.64f, size.height * 0.98f), stroke)
+            }
+            LabComposerGlyph.DoubleChevron -> {
+                val path = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(size.width * 0.20f, size.height * 0.28f)
+                    lineTo(cx, size.height * 0.56f)
+                    lineTo(size.width * 0.80f, size.height * 0.28f)
+                    moveTo(size.width * 0.20f, size.height * 0.53f)
+                    lineTo(cx, size.height * 0.81f)
+                    lineTo(size.width * 0.80f, size.height * 0.53f)
+                }
+                drawPath(path, tint, style = androidx.compose.ui.graphics.drawscope.Stroke(stroke,
+                    cap = androidx.compose.ui.graphics.StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round))
+            }
+        }
     }
 }
 
