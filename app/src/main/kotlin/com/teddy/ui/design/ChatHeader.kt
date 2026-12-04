@@ -44,6 +44,7 @@ private val HeaderIconColor = Color(0xFF171A1C)
 fun ChatHeader(
     displayName: String,
     modifier: Modifier = Modifier,
+    statusText: String = "",
     onBack: () -> Unit = {},
     onVideoCall: () -> Unit = {},
     onVoiceCall: () -> Unit = {},
@@ -71,16 +72,21 @@ fun ChatHeader(
                     fontWeight = FontWeight.Medium
                 )
             }
-            Text(
-                displayName,
+            androidx.compose.foundation.layout.Column(
                 modifier = Modifier.weight(1f).padding(start = 9.dp, end = 4.dp),
-                color = Color(0xFF151719),
-                fontSize = 18.sp,
-                lineHeight = 22.sp,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+                verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center
+            ) {
+                Text(
+                    displayName, color = Color(0xFF151719), fontSize = 18.sp,
+                    lineHeight = 22.sp, fontWeight = FontWeight.Bold,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis
+                )
+                if (statusText.isNotBlank()) {
+                    Text(statusText,
+                        color = if (statusText == "Online" || statusText == "Typing…") Color(0xFF128C7E) else Color(0xFF687076),
+                        fontSize = 11.sp, lineHeight = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
             IconButton(onClick = onVideoCall, modifier = Modifier.size(40.dp)) {
                 HeaderVideoIcon()
             }
@@ -94,7 +100,7 @@ fun ChatHeader(
                     HeaderMoreIcon()
                 }
                 DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
-                    listOf("View contact", "Search", "Mute notifications").forEach { action ->
+                    listOf("View contact", "Search", "Mute notifications", "Test states").forEach { action ->
                         DropdownMenuItem(
                             text = { Text(action) },
                             onClick = {
