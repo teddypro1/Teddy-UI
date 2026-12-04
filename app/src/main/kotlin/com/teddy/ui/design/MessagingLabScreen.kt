@@ -7,7 +7,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.material3.ripple
-import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -35,8 +34,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.layout.onSizeChanged
 import kotlinx.coroutines.launch
+import androidx.compose.ui.platform.LocalDensity
 import kotlinx.coroutines.flow.collect
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -389,10 +388,10 @@ private fun ChatScreenLab(
     var testPanelVisible by remember(conversation.id) { mutableStateOf(false) }
     var online by remember(conversation.id) { mutableStateOf(conversation.online) }
     var typing by remember(conversation.id) { mutableStateOf(false) }
-    var viewportHeight by remember(conversation.id) { mutableIntStateOf(0) }
     var anchoredToBottom by remember(conversation.id) { mutableStateOf(true) }
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
+    val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     val isAtBottom by remember {
         derivedStateOf {
             val info = listState.layoutInfo
@@ -404,6 +403,14 @@ private fun ChatScreenLab(
 
     LaunchedEffect(conversation.id, messages.size) {
         if (messages.isNotEmpty() && anchoredToBottom) listState.scrollToItem(messages.lastIndex)
+    }
+
+    // IME resizing already reduces the LazyColumn viewport. Re-anchor once when
+    // the keyboard becomes visible; do not apply a second pixel-based scroll.
+    LaunchedEffect(imeVisible, anchoredToBottom, conversation.id) {
+        if (imeVisible && anchoredToBottom && messages.isNotEmpty()) {
+            listState.scrollToItem(messages.lastIndex)
+        }
     }
 
     Column(Modifier.fillMaxSize().background(Color.White).imePadding()) {
@@ -418,15 +425,7 @@ private fun ChatScreenLab(
                 ChatWallpaper(Modifier.fillMaxSize())
                 LazyColumn(
                     state = listState,
-                    modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 8.dp)
-                        .onSizeChanged { size ->
-                            val previous = viewportHeight
-                            viewportHeight = size.height
-                            if (previous > 0 && size.height < previous && anchoredToBottom) {
-                                val delta = previous - size.height
-                                scope.launch { listState.scrollBy(delta.toFloat()) }
-                            }
-                        },
+                    modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(0.dp)
                 ) {
                     itemsIndexed(messages, key = { _, message -> message.id }) { index, message ->

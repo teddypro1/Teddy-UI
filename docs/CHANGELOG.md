@@ -221,3 +221,10 @@
 - **Documentation sync:** DOC-019 (this documentation commit).
 - **Build / Preview / Device:** Pending user Pull and Build; Live Preview/device interaction not yet confirmed.
 - **Status:** Implemented-Unverified. Pull → Build → inspect the row states, single/multi-digit unread badges, search, theme, bounds and navigation interactions before visual acceptance.
+
+## 2026-12-04 — CHG-011 Keyboard stability and source consolidation
+- Removed the overlapping pixel-based viewport shrink compensation from `MessagingLabScreen.kt`; IME resize now uses one conditional bottom re-anchor rather than a second `scrollBy()` adjustment.
+- Declared `android:windowSoftInputMode="adjustResize"` for the Activity so the composer can be laid out above the keyboard.
+- Consolidated reusable chat UI components into `MessagingLabComponents.kt` and retained standalone experiments in `PrototypeScreens.kt`; the Kotlin source set now has four files: `MainActivity.kt`, `MessagingLabScreen.kt`, `MessagingLabComponents.kt` and `PrototypeScreens.kt`.
+- No UI mock interactions or prototype screens were intentionally removed. No Teddy-WebApp production code or backend was changed.
+- Source-level verification only; Android Build and keyboard/device behavior remain pending user confirmation.

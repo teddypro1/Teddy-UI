@@ -112,3 +112,11 @@ Source structure বদলালে tree ও responsibility/dependency direction
 - **Data boundary:** This lab has no Supabase, authentication, repository, network, Realtime, FCM or persistent-storage integration. All messages and state changes exist only in Compose memory and reset when the app process restarts.
 - **Scope:** No new production messaging capability is introduced. Attachment, camera, voice and New Chat actions remain UI-only placeholders, consistent with the current production UI's unfinished composer actions.
 - **Verification:** Source and branch content verified after commit. Android Build, device rendering, keyboard behavior and interaction testing remain pending user confirmation.
+
+## CHG-011 — Keyboard stability and Kotlin source consolidation
+
+- Current source layout: `MainActivity.kt` hosts `TeddyMessagingLabScreen()`; `MessagingLabScreen.kt` contains the interactive mock Chat List, Chat Screen, composer and local state; `MessagingLabComponents.kt` groups reusable header, wallpaper, message bubbles, date separator and privacy notice; `PrototypeScreens.kt` groups the retained standalone UI experiments and their previews.
+- Keyboard behavior: Removed the second pixel-based `scrollBy()` adjustment that competed with the viewport resize caused by `imePadding()`. The chat list now performs one bottom re-anchor when the IME becomes visible and the user was already anchored to the latest message. The Activity explicitly requests `adjustResize`.
+- Data boundary: Still a UI-only mock. No production app, Supabase, authentication, persistence, networking or realtime behavior changed.
+- Compilation note: Consolidating source files is an organization/maintenance change; it is not claimed as a Kotlin compile-time optimization. Build performance still depends on Gradle/Kotlin incremental compilation, dependency graph and CodeAssist environment.
+- Verification: Source tree and changed file contents are verified after commit. Android Build, keyboard animation, composer visibility and device interaction require user verification.
