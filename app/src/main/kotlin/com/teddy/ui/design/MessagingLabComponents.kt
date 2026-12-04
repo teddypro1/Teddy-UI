@@ -58,7 +58,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
-import androidx.compose.ui.layout.SubcomposeLayout
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
@@ -391,76 +392,61 @@ private fun MessageWithTimestamp(
 ) {
     val messageStyle = TextStyle(fontSize = 14.sp, lineHeight = 16.sp)
     val timestampStyle = TextStyle(fontSize = 11.sp, lineHeight = 16.sp)
+    // A plain holder avoids snapshot writes/recomposition during measurement.
+    val textLayoutHolder = remember(message) { arrayOfNulls<TextLayoutResult>(1) }
 
-    SubcomposeLayout { constraints ->
-        var messageTextLayout: TextLayoutResult? = null
-
-        val messagePlaceable = subcompose("message") {
+    Layout(
+        content = {
             Text(
                 text = message,
+                modifier = Modifier.layoutId("message"),
                 color = messageColor,
                 style = messageStyle,
-                onTextLayout = { messageTextLayout = it }
+                onTextLayout = { textLayoutHolder[0] = it }
             )
-        }.first().measure(
-            constraints.copy(minWidth = 0, minHeight = 0)
-        )
-
-        val timestampPlaceable = subcompose("timestamp") {
             Text(
                 text = timestamp,
+                modifier = Modifier.layoutId("timestamp"),
                 color = timestampColor,
                 style = timestampStyle,
                 maxLines = 1,
                 softWrap = false
             )
-        }.first().measure(
-            constraints.copy(minWidth = 0, minHeight = 0)
-        )
+        }
+    ) { measurables, constraints ->
+        val messagePlaceable = measurables.first { it.layoutId == "message" }
+            .measure(constraints.copy(minWidth = 0, minHeight = 0))
+        val timestampPlaceable = measurables.first { it.layoutId == "timestamp" }
+            .measure(constraints.copy(minWidth = 0, minHeight = 0))
 
-        val textLayout = messageTextLayout
+        val textLayout = textLayoutHolder[0]
         val lineCount = textLayout?.lineCount ?: 1
         val lastLineIndex = (lineCount - 1).coerceAtLeast(0)
-        val lastLineRight = textLayout
-            ?.takeIf { it.lineCount > 0 }
-            ?.getLineRight(lastLineIndex)
+        val lastLineRight = textLayout?.takeIf { it.lineCount > 0 }?.getLineRight(lastLineIndex)
             ?: messagePlaceable.width.toFloat()
-        val lastLineBottom = textLayout
-            ?.takeIf { it.lineCount > 0 }
-            ?.getLineBottom(lastLineIndex)
+        val lastLineBottom = textLayout?.takeIf { it.lineCount > 0 }?.getLineBottom(lastLineIndex)
             ?: messagePlaceable.height.toFloat()
 
-        val gap = 4.dp.roundToPx()
-        val requiredTimestampWidth =
-            ceil(lastLineRight).toInt() + gap + timestampPlaceable.width
-
-        // A one-line bubble can grow naturally to accommodate its timestamp.
-        // For multi-line text, keep the width established by the message itself.
+        val requiredTimestampWidth = ceil(lastLineRight).toInt() +
+            4.dp.roundToPx() + timestampPlaceable.width
         val timestampFits = if (lineCount == 1) {
             requiredTimestampWidth <= constraints.maxWidth
         } else {
             requiredTimestampWidth <= messagePlaceable.width
         }
 
-        val contentWidth = when {
-            timestampFits && lineCount == 1 ->
-                maxOf(messagePlaceable.width, requiredTimestampWidth)
-            else ->
-                maxOf(messagePlaceable.width, timestampPlaceable.width)
+        val contentWidth = if (timestampFits && lineCount == 1) {
+            maxOf(messagePlaceable.width, requiredTimestampWidth)
+        } else {
+            maxOf(messagePlaceable.width, timestampPlaceable.width)
         }
-
         val timestampX = contentWidth - timestampPlaceable.width
-        // WhatsApp's compact timestamp sits slightly lower than the message
-        // glyphs on the final visual line. Keep this as a placement-only offset:
-        // it must not affect the message's line breaking or final-word position.
         val inlineTimestampDrop = if (timestampFits) 2.dp.roundToPx() else 0
         val timestampY = if (timestampFits) {
-            (lastLineBottom.toInt() - timestampPlaceable.height + inlineTimestampDrop)
-                .coerceAtLeast(0)
+            (lastLineBottom.toInt() - timestampPlaceable.height + inlineTimestampDrop).coerceAtLeast(0)
         } else {
             messagePlaceable.height
         }
-
         val contentHeight = if (timestampFits) {
             maxOf(messagePlaceable.height, timestampY + timestampPlaceable.height)
         } else {
@@ -469,7 +455,6 @@ private fun MessageWithTimestamp(
 
         val layoutWidth = contentWidth.coerceIn(constraints.minWidth, constraints.maxWidth)
         val layoutHeight = contentHeight.coerceIn(constraints.minHeight, constraints.maxHeight)
-
         layout(layoutWidth, layoutHeight) {
             messagePlaceable.placeRelative(0, 0)
             timestampPlaceable.placeRelative(timestampX, timestampY)
@@ -682,23 +667,36 @@ private fun OutgoingMessageWithTimestamp(
 ) {
     val messageStyle = TextStyle(fontSize = 14.sp, lineHeight = 16.sp)
     val timestampStyle = TextStyle(fontSize = 11.sp, lineHeight = 16.sp)
+    // Keep the measured text layout outside Compose snapshot state.
+    val textLayoutHolder = remember(message) { arrayOfNulls<TextLayoutResult>(1) }
 
-    SubcomposeLayout { constraints ->
-        var textLayout: TextLayoutResult? = null
-        val messagePlaceable = subcompose("message") {
-            Text(message, color = messageColor, style = messageStyle, onTextLayout = { textLayout = it })
-        }.first().measure(constraints.copy(minWidth = 0, minHeight = 0))
-
-        val footerPlaceable = subcompose("timestamp-status") {
-            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+    Layout(
+        content = {
+            Text(
+                message,
+                modifier = Modifier.layoutId("message"),
+                color = messageColor,
+                style = messageStyle,
+                onTextLayout = { textLayoutHolder[0] = it }
+            )
+            Row(
+                modifier = Modifier.layoutId("footer"),
+                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+            ) {
                 Text(timestamp, color = timestampColor, style = timestampStyle, maxLines = 1, softWrap = false)
                 if (status.isNotEmpty()) {
                     Spacer(Modifier.width(3.dp))
                     MessageStatusIndicator(status, Modifier.size(width = 16.dp, height = 15.dp), statusColor)
                 }
             }
-        }.first().measure(constraints.copy(minWidth = 0, minHeight = 0))
+        }
+    ) { measurables, constraints ->
+        val messagePlaceable = measurables.first { it.layoutId == "message" }
+            .measure(constraints.copy(minWidth = 0, minHeight = 0))
+        val footerPlaceable = measurables.first { it.layoutId == "footer" }
+            .measure(constraints.copy(minWidth = 0, minHeight = 0))
 
+        val textLayout = textLayoutHolder[0]
         val lines = textLayout?.lineCount ?: 1
         val last = (lines - 1).coerceAtLeast(0)
         val lastRight = textLayout?.takeIf { it.lineCount > 0 }?.getLineRight(last)
@@ -714,7 +712,9 @@ private fun OutgoingMessageWithTimestamp(
         val footerX = contentWidth - footerPlaceable.width
         val footerY = if (fits) {
             (lastBottom.toInt() - footerPlaceable.height + 2.dp.roundToPx()).coerceAtLeast(0)
-        } else messagePlaceable.height
+        } else {
+            messagePlaceable.height
+        }
         val contentHeight = if (fits) maxOf(messagePlaceable.height, footerY + footerPlaceable.height)
             else messagePlaceable.height + footerPlaceable.height
 
