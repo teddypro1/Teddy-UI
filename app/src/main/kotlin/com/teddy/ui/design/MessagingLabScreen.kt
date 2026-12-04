@@ -397,10 +397,13 @@ private fun ChatScreenLab(
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
     val bottomThresholdPx = with(density) { 24.dp.toPx() }
-    val messageViewportHeight = remember(conversation.id) { intArrayOf(0) }
-    // Accumulate every viewport contraction and apply it once per frame. This avoids
-    // launching a competing scroll operation for each IME animation measurement.
+    val nearBottomMinPx = with(density) { 96.dp.toPx() }
+    val nearBottomMaxPx = with(density) { 168.dp.toPx() }
+    val imeBottomPx = WindowInsets.ime.getBottom(density)
+    // Accumulate only IME-driven viewport contractions while the reader is near the
+    // latest messages. The coordinator applies the accumulated delta once per frame.
     var pendingViewportCompensationPx by remember(conversation.id) { mutableFloatStateOf(0f) }
+    var isAutomaticScrollInProgress by remember(conversation.id) { mutableStateOf(false) }
     val isAtBottom by remember(bottomThresholdPx) {
         derivedStateOf {
             val info = listState.layoutInfo
@@ -409,9 +412,31 @@ private fun ChatScreenLab(
                 last.offset + last.size <= info.viewportEndOffset + bottomThresholdPx)
         }
     }
+    // Estimate the remaining content distance using measured visible item extents.
+    // A small, viewport-relative window includes the last few messages but excludes
+    // readers who have deliberately moved several messages up the conversation.
+    val isNearBottom by remember(nearBottomMinPx, nearBottomMaxPx) {
+        derivedStateOf {
+            val info = listState.layoutInfo
+            val visible = info.visibleItemsInfo
+            val last = visible.lastOrNull()
+            if (info.totalItemsCount == 0 || last == null) {
+                true
+            } else {
+                val averageItemExtent = visible.sumOf { it.size }.toFloat() / visible.size
+                val remainingItems = (info.totalItemsCount - last.index - 1).coerceAtLeast(0)
+                val trailingGap = (info.viewportEndOffset - last.offset - last.size).coerceAtLeast(0)
+                val estimatedDistanceToBottom = remainingItems * averageItemExtent + trailingGap
+                val viewportHeight = (info.viewportEndOffset - info.viewportStartOffset).coerceAtLeast(0)
+                val proximityWindow = (viewportHeight * 0.22f).coerceIn(nearBottomMinPx, nearBottomMaxPx)
+                estimatedDistanceToBottom <= proximityWindow
+            }
+        }
+    }
 
     // Queue new-message follow requests instead of starting a second scroll animation
     // independently of viewport compensation. The scroll coordinator below serializes both.
+    var lastMessageViewportHeight by remember(conversation.id) { mutableIntStateOf(0) }
     var pendingBottomFollow by remember(conversation.id) { mutableStateOf(false) }
     LaunchedEffect(conversation.id, messages.size) {
         if (messages.isNotEmpty() && anchoredToBottom) {
@@ -464,12 +489,12 @@ private fun ChatScreenLab(
                     modifier = Modifier.fillMaxSize()
                         .padding(horizontal = 12.dp, vertical = 8.dp)
                         .onSizeChanged { size ->
-                            val previousHeight = messageViewportHeight[0]
-                            messageViewportHeight[0] = size.height
-                            if (previousHeight > 0 && size.height < previousHeight && anchoredToBottom) {
-                                // Preserve the bottom anchor for every contraction, including
-                                // intermediate IME frames and short one-line message rows.
-                                // Expansions intentionally receive no reverse compensation.
+                            val previousHeight = lastMessageViewportHeight
+                            lastMessageViewportHeight = size.height
+                            if (imeBottomPx > 0 && previousHeight > size.height && anchoredToBottom) {
+                                // Only preserve the latest-message anchor during keyboard
+                                // expansion. When the reader is farther up, natural viewport
+                                // resizing keeps their reading position untouched.
                                 pendingViewportCompensationPx += (previousHeight - size.height).toFloat()
                             }
                         },
@@ -512,7 +537,17 @@ private fun ChatScreenLab(
                 }
                 if (!isAtBottom) {
                     Surface(
-                        onClick = { scope.launch { anchoredToBottom = true; listState.animateScrollToItem(messages.lastIndex) } },
+                        onClick = {
+                            anchoredToBottom = true
+                            scope.launch {
+                                isAutomaticScrollInProgress = true
+                                try {
+                                    listState.animateScrollToItem(messages.lastIndex)
+                                } finally {
+                                    isAutomaticScrollInProgress = false
+                                }
+                            }
+                        },
                         modifier = Modifier.align(Alignment.BottomEnd).padding(10.dp).size(36.dp),
                         shape = CircleShape, color = Color.White.copy(alpha = 0.96f),
                         shadowElevation = 3.dp
@@ -579,25 +614,35 @@ private fun ChatScreenLab(
                 pendingBottomFollow = false
 
                 if (anchoredToBottom && delta > 0f) {
-                    val compensation = scope.launch {
-                        try {
-                            listState.scrollBy(delta)
-                        } catch (_: kotlinx.coroutines.CancellationException) {
-                            // A user gesture takes priority over automatic compensation.
+                    isAutomaticScrollInProgress = true
+                    try {
+                        val compensation = scope.launch {
+                            try {
+                                listState.scrollBy(delta)
+                            } catch (_: kotlinx.coroutines.CancellationException) {
+                                // A user gesture takes priority over automatic compensation.
+                            }
                         }
+                        compensation.join()
+                    } finally {
+                        isAutomaticScrollInProgress = false
                     }
-                    compensation.join()
                 }
 
                 if (anchoredToBottom && shouldFollowLatest && messages.isNotEmpty()) {
-                    val follow = scope.launch {
-                        try {
-                            listState.animateScrollToItem(messages.lastIndex)
-                        } catch (_: kotlinx.coroutines.CancellationException) {
-                            // A user gesture takes priority over automatic bottom-follow.
+                    isAutomaticScrollInProgress = true
+                    try {
+                        val follow = scope.launch {
+                            try {
+                                listState.animateScrollToItem(messages.lastIndex)
+                            } catch (_: kotlinx.coroutines.CancellationException) {
+                                // A user gesture takes priority over automatic bottom-follow.
+                            }
                         }
+                        follow.join()
+                    } finally {
+                        isAutomaticScrollInProgress = false
                     }
-                    follow.join()
                 }
             }
         }
@@ -605,16 +650,18 @@ private fun ChatScreenLab(
 
     // Track actual user scrolling only. Viewport/IME resizing must not change the
     // user's bottom-anchor intent; this is the same strategy used in Teddy-WebApp.
-    val currentIsAtBottom = rememberUpdatedState(isAtBottom)
+    val currentIsNearBottom = rememberUpdatedState(isNearBottom)
     LaunchedEffect(listState) {
         snapshotFlow {
             Triple(
                 listState.isScrollInProgress,
-                listState.firstVisibleItemIndex,
-                listState.firstVisibleItemScrollOffset
+                isAutomaticScrollInProgress,
+                listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset
             )
-        }.collect { (isScrolling, _, _) ->
-            if (isScrolling) anchoredToBottom = currentIsAtBottom.value
+        }.collect { (isScrolling, isAutomaticScroll, _) ->
+            if (isScrolling && !isAutomaticScroll) {
+                anchoredToBottom = currentIsNearBottom.value
+            }
         }
     }
 }
