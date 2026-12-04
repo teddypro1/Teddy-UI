@@ -1,5 +1,6 @@
 package com.teddy.ui.design
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -18,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -30,6 +32,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -100,6 +106,7 @@ fun TeddyMessagingLabScreen() {
         }
     }
     var selectedChatId by remember { mutableStateOf<String?>(null) }
+    BackHandler(enabled = selectedChatId != null) { selectedChatId = null }
     var listQuery by remember { mutableStateOf("") }
     var listTestPanel by remember { mutableStateOf(false) }
     var labNotice by remember { mutableStateOf("") }
@@ -210,25 +217,36 @@ private fun ChatListLab(
                     textStyle = androidx.compose.ui.text.TextStyle(color = Color(0xFF111B21), fontSize = 17.sp)
                 )
             }
-            if (query.isNotEmpty()) Text("×", color = Color(0xFF667781),
-                modifier = Modifier.clickable { onQueryChange("") })
+            if (query.isNotEmpty()) {
+                IconButton(onClick = { onQueryChange("") }, modifier = Modifier.size(40.dp)) {
+                    Text("×", color = Color(0xFF667781), fontSize = 22.sp)
+                }
+            }
         }
         Spacer(Modifier.height(8.dp))
         Box(Modifier.weight(1f).fillMaxWidth()) {
-            LazyColumn(Modifier.fillMaxSize().background(Color.White), contentPadding = PaddingValues(bottom = 84.dp)) {
+            LazyColumn(Modifier.fillMaxSize().background(Color.White), contentPadding = PaddingValues(bottom = 96.dp)) {
                 itemsIndexed(visible, key = { _, item -> item.id }) { _, chat ->
                     ConversationLabRow(chat) { onOpenChat(chat.id) }
                     Box(Modifier.fillMaxWidth().padding(start = 76.dp).height(0.7.dp).background(Color(0xFFE9EDEF)))
                 }
                 if (visible.isEmpty()) item {
-                    Text("No chats found", color = Color(0xFF667781), fontSize = 14.sp,
-                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 28.dp))
+                    Column(
+                        Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 36.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text("No chats found", color = Color(0xFF334155), fontSize = 15.sp,
+                            fontWeight = FontWeight.SemiBold)
+                        Spacer(Modifier.height(5.dp))
+                        Text("Try a different name or message", color = Color(0xFF667781), fontSize = 13.sp)
+                    }
                 }
                 item { ChatListPrivacyFooter() }
             }
             Surface(
                 onClick = onNewChat,
-                modifier = Modifier.align(Alignment.BottomEnd).padding(end = 18.dp, bottom = 16.dp).size(56.dp),
+                modifier = Modifier.align(Alignment.BottomEnd).padding(end = 18.dp, bottom = 16.dp)
+                    .size(56.dp).semantics { contentDescription = "Start new chat" },
                 shape = RoundedCornerShape(16.dp), color = Color(0xFF1FAF62), shadowElevation = 6.dp, tonalElevation = 0.dp
             ) {
                 Box(contentAlignment = Alignment.Center) {
@@ -319,21 +337,6 @@ private fun ChatListSearchGlyph() {
 }
 
 @Composable
-private fun ChatListLockGlyph() {
-    Canvas(Modifier.padding(end = 4.dp).size(width = 12.dp, height = 14.dp)) {
-        val stroke = 1.35.dp.toPx()
-        drawArc(Color(0xFF667781), 180f, 180f, false,
-            Offset(size.width * 0.23f, size.height * 0.02f),
-            Size(size.width * 0.54f, size.height * 0.62f),
-            style = androidx.compose.ui.graphics.drawscope.Stroke(stroke,
-                cap = androidx.compose.ui.graphics.StrokeCap.Round))
-        drawRoundRect(Color(0xFF667781), Offset(size.width * 0.10f, size.height * 0.40f),
-            Size(size.width * 0.80f, size.height * 0.56f),
-            CornerRadius(1.6.dp.toPx()), style = androidx.compose.ui.graphics.drawscope.Stroke(stroke))
-    }
-}
-
-@Composable
 private fun NewChatFabGlyph() {
     Canvas(Modifier.size(28.dp)) {
         val sx = size.width / 22f
@@ -368,11 +371,9 @@ private fun NewChatFabGlyph() {
 private fun ChatListPrivacyFooter() {
     Column(Modifier.fillMaxWidth().background(Color.White)) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFFE9EDEF)))
-        Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 12.dp),
+        Row(Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 12.dp),
             horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-            ChatListLockGlyph()
-            Spacer(Modifier.width(5.dp))
-            Text("Messages are protected by your account. Local cache is encrypted on this device.",
+            Text("UI preview • Sample chats are stored in memory only",
                 color = Color(0xFF667781), fontSize = 12.sp, lineHeight = 16.sp, maxLines = 2)
         }
     }
@@ -391,27 +392,28 @@ private fun ChatScreenLab(
     var anchoredToBottom by remember(conversation.id) { mutableStateOf(true) }
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
-    val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
-    val isAtBottom by remember {
+    val density = LocalDensity.current
+    val bottomThresholdPx = with(density) { 24.dp.toPx() }
+    val imeVisible = WindowInsets.ime.getBottom(density) > 0
+    val isAtBottom by remember(bottomThresholdPx) {
         derivedStateOf {
             val info = listState.layoutInfo
             val last = info.visibleItemsInfo.lastOrNull()
             info.totalItemsCount == 0 || (last != null && last.index >= info.totalItemsCount - 1 &&
-                last.offset + last.size <= info.viewportEndOffset + 60)
+                last.offset + last.size <= info.viewportEndOffset + bottomThresholdPx)
         }
     }
 
-    LaunchedEffect(conversation.id, messages.size) {
-        if (messages.isNotEmpty() && anchoredToBottom) listState.scrollToItem(messages.lastIndex)
-    }
-
-    // IME resizing already reduces the LazyColumn viewport. Re-anchor once when
-    // the keyboard becomes visible; do not apply a second pixel-based scroll.
-    LaunchedEffect(imeVisible, anchoredToBottom, conversation.id) {
-        if (imeVisible && anchoredToBottom && messages.isNotEmpty()) {
-            listState.scrollToItem(messages.lastIndex)
+    // One coordinated scroll effect handles both new messages and IME resizing.
+    // This avoids competing scroll jobs during the keyboard transition.
+    LaunchedEffect(conversation.id, messages.size, imeVisible) {
+        if (messages.isNotEmpty() && anchoredToBottom) {
+            if (imeVisible) listState.scrollToItem(messages.lastIndex)
+            else listState.animateScrollToItem(messages.lastIndex)
         }
     }
+
+    var actionNotice by remember(conversation.id) { mutableStateOf("") }
 
     Column(Modifier.fillMaxSize().background(Color.White).imePadding()) {
         Column(Modifier.weight(1f).fillMaxWidth()) {
@@ -419,8 +421,21 @@ private fun ChatScreenLab(
                 displayName = conversation.name,
                 statusText = when { typing -> "Typing…"; online -> "Online"; else -> "last seen recently" },
                 onBack = onBack,
+                onVideoCall = { actionNotice = "Video calling is not connected in this UI preview." },
+                onVoiceCall = { actionNotice = "Voice calling is not connected in this UI preview." },
                 onMenuAction = { if (it == "Test states") testPanelVisible = !testPanelVisible }
             )
+            if (actionNotice.isNotBlank()) {
+                Row(
+                    Modifier.fillMaxWidth().background(Color(0xFFF0F4F8))
+                        .padding(start = 14.dp, end = 6.dp, top = 7.dp, bottom = 7.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(actionNotice, Modifier.weight(1f), color = Color(0xFF475569), fontSize = 11.sp, lineHeight = 15.sp)
+                    Text("×", Modifier.clickable { actionNotice = "" }.padding(horizontal = 8.dp),
+                        color = Color(0xFF667781), fontSize = 18.sp)
+                }
+            }
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 ChatWallpaper(Modifier.fillMaxSize())
                 LazyColumn(
@@ -506,9 +521,9 @@ private fun ChatScreenLab(
                     anchoredToBottom = true
                 }
             },
-            onAttachment = { testPanelVisible = true },
-            onCamera = { testPanelVisible = true },
-            onVoice = { testPanelVisible = true }
+            onAttachment = { actionNotice = "Attachment picker is not connected in this UI preview." },
+            onCamera = { actionNotice = "Camera is not connected in this UI preview." },
+            onVoice = { actionNotice = "Voice messages are not connected in this UI preview." }
         )
     }
 
@@ -526,12 +541,12 @@ private fun MessagingLabComposer(
     Row(Modifier.fillMaxWidth().background(Color.White).padding(horizontal = 8.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Bottom) {
         Surface(Modifier.weight(1f), shape = RoundedCornerShape(24.dp), color = Color.White, shadowElevation = 1.dp) {
-            Row(Modifier.heightIn(min = 42.dp, max = 116.dp).padding(horizontal = 7.dp, vertical = 4.dp),
+            Row(Modifier.heightIn(min = 48.dp, max = 116.dp).padding(horizontal = 5.dp, vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
                 LabComposerIconButton(LabComposerGlyph.Emoji, onInsertEmoji)
                 BasicTextField(
                     value = text, onValueChange = onTextChange,
-                    modifier = Modifier.weight(1f).heightIn(min = 28.dp, max = 88.dp).padding(horizontal = 2.dp, vertical = 4.dp),
+                    modifier = Modifier.weight(1f).heightIn(min = 32.dp, max = 88.dp).padding(horizontal = 2.dp, vertical = 4.dp),
                     maxLines = 4, cursorBrush = SolidColor(Color(0xFF1DAB61)),
                     textStyle = androidx.compose.ui.text.TextStyle(color = Color(0xFF111B21), fontSize = 15.sp, lineHeight = 20.sp),
                     decorationBox = { inner ->
@@ -546,7 +561,9 @@ private fun MessagingLabComposer(
             }
         }
         Surface(onClick = { if (text.isBlank()) onVoice() else onSend() },
-            modifier = Modifier.size(42.dp), shape = CircleShape, color = Color(0xFF1DAB61), shadowElevation = 2.dp) {
+            modifier = Modifier.size(48.dp).semantics {
+                contentDescription = if (text.isBlank()) "Record voice message" else "Send message"
+            }, shape = CircleShape, color = Color(0xFF1DAB61), shadowElevation = 2.dp) {
             Box(contentAlignment = Alignment.Center) {
                 MessagingLabGlyph(if (text.isBlank()) LabComposerGlyph.Microphone else LabComposerGlyph.Send, Color.White, Modifier.size(21.dp))
             }
@@ -558,7 +575,17 @@ private enum class LabComposerGlyph { Emoji, Attachment, Camera, Send, Microphon
 
 @Composable
 private fun LabComposerIconButton(kind: LabComposerGlyph, onClick: () -> Unit) {
-    Box(Modifier.size(30.dp).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+    val label = when (kind) {
+        LabComposerGlyph.Emoji -> "Insert emoji"
+        LabComposerGlyph.Attachment -> "Attach file"
+        LabComposerGlyph.Camera -> "Open camera"
+        else -> "Composer action"
+    }
+    Box(
+        Modifier.size(40.dp).clip(CircleShape).clickable(onClick = onClick)
+            .semantics { contentDescription = label; role = Role.Button },
+        contentAlignment = Alignment.Center
+    ) {
         MessagingLabGlyph(kind, Color(0xFF54656F), Modifier.size(20.dp))
     }
 }

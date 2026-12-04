@@ -120,3 +120,11 @@ Source structure বদলালে tree ও responsibility/dependency direction
 - Data boundary: Still a UI-only mock. No production app, Supabase, authentication, persistence, networking or realtime behavior changed.
 - Compilation note: Consolidating source files is an organization/maintenance change; it is not claimed as a Kotlin compile-time optimization. Build performance still depends on Gradle/Kotlin incremental compilation, dependency graph and CodeAssist environment.
 - Verification: Source tree and changed file contents are verified after commit. Android Build, keyboard animation, composer visibility and device interaction require user verification.
+
+## CHG-012 — Focused Chat List / Chat Screen UX pass
+
+- Teddy-UI is limited to the integrated Chat List and Chat Screen flow plus reusable components required by those screens. Removed standalone `PrototypeScreens.kt` experiments and the isolated incoming-bubble demo/preview.
+- Added system Back navigation from Chat Screen to Chat List, clearer empty-search feedback, a full-size search clear target, accessible labels for composer controls, and larger composer touch targets.
+- Replaced the misleading local-cache encryption footer with an accurate UI-preview / in-memory-data note. Unconnected call, attachment, camera and voice actions now provide explicit preview feedback rather than appearing to launch real features.
+- Consolidated new-message and keyboard scroll positioning into one effect to avoid competing scroll jobs; bottom detection uses a density-aware threshold.
+- Teddy-WebApp production code, backend and messaging logic remain untouched. Device Build and interaction verification remain with the user.

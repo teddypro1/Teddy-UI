@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -67,7 +66,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -139,7 +137,7 @@ fun ChatHeader(
                     HeaderMoreIcon()
                 }
                 DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
-                    listOf("View contact", "Search", "Mute notifications", "Test states").forEach { action ->
+                    listOf("Test states").forEach { action ->
                         DropdownMenuItem(
                             text = { Text(action) },
                             onClick = {
@@ -571,76 +569,6 @@ class IncomingBubbleShape(
         }
 
         return Outline.Generic(path)
-    }
-}
-
-@Composable
-internal fun IncomingBubbleDemoScreen() {
-    val isDark = isSystemInDarkTheme()
-    val chatBackground = if (isDark) {
-        Color(0xFF0B141A)
-    } else {
-        Color(0xFFEFEAE2)
-    }
-
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(chatBackground)
-            .safeDrawingPadding()
-            .padding(20.dp),
-        contentAlignment = Alignment.TopStart
-    ) {
-        Column {
-            IncomingMessageBubble(
-                message = "Hello! Welcome to Teddy-UI 👋\nThis is our first WhatsApp-style incoming message bubble.",
-                timestamp = "10:45 AM"
-            )
-        }
-    }
-}
-
-@Preview(
-    name = "Incoming Bubble - Light",
-    showBackground = true,
-    backgroundColor = 0xFFEFEAE2
-)
-@Composable
-private fun IncomingMessageBubbleLightPreview() {
-    Box(
-        modifier = Modifier
-            .background(Color(0xFFEFEAE2))
-            .padding(16.dp)
-    ) {
-        IncomingMessageBubble(
-            message = "Hello! Welcome to Teddy-UI 👋\nThis is our first WhatsApp-style incoming message bubble.",
-            timestamp = "10:45 AM",
-            backgroundColor = Color.White,
-            textColor = Color(0xFF111B21),
-            timestampColor = Color(0xFF667781)
-        )
-    }
-}
-
-@Preview(
-    name = "Incoming Bubble - Dark",
-    showBackground = true,
-    backgroundColor = 0xFF0B141A
-)
-@Composable
-private fun IncomingMessageBubbleDarkPreview() {
-    Box(
-        modifier = Modifier
-            .background(Color(0xFF0B141A))
-            .padding(16.dp)
-    ) {
-        IncomingMessageBubble(
-            message = "Hello! Welcome to Teddy-UI 👋\nThis is our first WhatsApp-style incoming message bubble.",
-            timestamp = "10:45 AM",
-            backgroundColor = Color(0xFF202C33),
-            textColor = Color(0xFFE9EDEF),
-            timestampColor = Color(0xFF8696A0)
-        )
     }
 }
 

@@ -228,3 +228,9 @@
 - Consolidated reusable chat UI components into `MessagingLabComponents.kt` and retained standalone experiments in `PrototypeScreens.kt`; the Kotlin source set now has four files: `MainActivity.kt`, `MessagingLabScreen.kt`, `MessagingLabComponents.kt` and `PrototypeScreens.kt`.
 - No UI mock interactions or prototype screens were intentionally removed. No Teddy-WebApp production code or backend was changed.
 - Source-level verification only; Android Build and keyboard/device behavior remain pending user confirmation.
+
+## 2026-12-04 — CHG-012 Focused Chat UX and prototype cleanup
+- Refined Chat List search feedback, clear-button touch target, new-chat accessibility label, and accurate in-memory mock footer.
+- Refined Chat Screen system Back navigation, scroll coordination across message updates and IME changes, bottom detection, composer sizing/touch targets/accessibility, and explicit feedback for UI-only actions.
+- Removed the standalone `PrototypeScreens.kt` file and the isolated incoming-bubble demo/preview; retained reusable components required by the integrated Chat List and Chat Screen.
+- Teddy-WebApp production source and backend were not changed. Android Build/device UX verification pending user confirmation.
