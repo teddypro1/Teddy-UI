@@ -389,6 +389,7 @@ private fun ChatScreenLab(
     var testPanelVisible by remember(conversation.id) { mutableStateOf(false) }
     var online by remember(conversation.id) { mutableStateOf(conversation.online) }
     var typing by remember(conversation.id) { mutableStateOf(false) }
+    var isComposing by remember(conversation.id) { mutableStateOf(false) }
     var anchoredToBottom by remember(conversation.id) { mutableStateOf(true) }
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
@@ -421,6 +422,18 @@ private fun ChatScreenLab(
 
     var actionNotice by remember(conversation.id) { mutableStateOf("") }
 
+    // Show the local typing status only while text is actively being entered.
+    // An idle composer (even if left focused for minutes) must not look active.
+    LaunchedEffect(draft) {
+        if (draft.isBlank()) {
+            isComposing = false
+        } else {
+            isComposing = true
+            kotlinx.coroutines.delay(1_800L)
+            isComposing = false
+        }
+    }
+
     // Edge-to-edge is enabled by the Activity. Apply system-safe insets first,
     // then the remaining IME inset. Compose animates this inset with the native
     // keyboard transition, keeping the composer visually attached to the keyboard.
@@ -428,7 +441,7 @@ private fun ChatScreenLab(
         Column(Modifier.weight(1f).fillMaxWidth()) {
             ChatHeader(
                 displayName = conversation.name,
-                statusText = when { typing -> "Typing…"; online -> "Online"; else -> "last seen recently" },
+                statusText = when { typing || isComposing -> "Typing…"; online -> "Online"; else -> "last seen recently" },
                 onBack = onBack,
                 onVideoCall = { actionNotice = "Video calling is not connected in this UI preview." },
                 onVoiceCall = { actionNotice = "Voice calling is not connected in this UI preview." },
@@ -540,9 +553,11 @@ private fun ChatScreenLab(
         )
     }
 
+    // Update the bottom-anchor intent only when the derived bottom state changes,
+    // rather than collecting index/offset changes on every scroll frame.
     LaunchedEffect(listState) {
-        snapshotFlow { Triple(listState.isScrollInProgress, listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset) }
-            .collect { (scrolling, _, _) -> if (scrolling) anchoredToBottom = isAtBottom }
+        snapshotFlow { isAtBottom }
+            .collect { atBottom -> anchoredToBottom = atBottom }
     }
 }
 
