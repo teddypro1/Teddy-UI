@@ -41,6 +41,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import kotlinx.coroutines.flow.collect
 import java.time.LocalTime
@@ -395,7 +397,7 @@ private fun ChatScreenLab(
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
     val bottomThresholdPx = with(density) { 24.dp.toPx() }
-    val imeVisible = WindowInsets.ime.getBottom(density) > 0
+    val messageViewportHeight = remember(conversation.id) { intArrayOf(0) }
     val isAtBottom by remember(bottomThresholdPx) {
         derivedStateOf {
             val info = listState.layoutInfo
@@ -405,19 +407,12 @@ private fun ChatScreenLab(
         }
     }
 
-    // Keep the previous IME state so viewport transitions never start an animated
-    // scroll while Android is resizing the window for the keyboard/clipboard.
-    var previousImeVisible by remember(conversation.id) { mutableStateOf(imeVisible) }
-
-    LaunchedEffect(conversation.id, messages.size, imeVisible) {
+    // New messages follow the latest item only while the user is anchored at the bottom.
+    // Keyboard viewport changes are compensated separately by the measured height delta.
+    LaunchedEffect(conversation.id, messages.size) {
         if (messages.isNotEmpty() && anchoredToBottom) {
-            if (imeVisible != previousImeVisible) {
-                listState.scrollToItem(messages.lastIndex)
-            } else {
-                listState.animateScrollToItem(messages.lastIndex)
-            }
+            listState.animateScrollToItem(messages.lastIndex)
         }
-        previousImeVisible = imeVisible
     }
 
     var actionNotice by remember(conversation.id) { mutableStateOf("") }
@@ -429,7 +424,7 @@ private fun ChatScreenLab(
             isComposing = false
         } else {
             isComposing = true
-            kotlinx.coroutines.delay(1_800L)
+            kotlinx.coroutines.delay(1_000L)
             isComposing = false
         }
     }
@@ -462,7 +457,19 @@ private fun ChatScreenLab(
                 ChatWallpaper(Modifier.fillMaxSize())
                 LazyColumn(
                     state = listState,
-                    modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 8.dp),
+                    modifier = Modifier.fillMaxSize()
+                        .padding(horizontal = 12.dp, vertical = 8.dp)
+                        .onSizeChanged { size ->
+                            val previousHeight = messageViewportHeight[0]
+                            messageViewportHeight[0] = size.height
+                            if (previousHeight > 0 && size.height < previousHeight && anchoredToBottom) {
+                                // Keep the newest message anchored as the keyboard contracts the viewport.
+                                val viewportDelta = previousHeight - size.height
+                                scope.launch {
+                                    listState.scrollBy(viewportDelta.toFloat())
+                                }
+                            }
+                        },
                     verticalArrangement = Arrangement.spacedBy(0.dp)
                 ) {
                     itemsIndexed(
@@ -553,11 +560,13 @@ private fun ChatScreenLab(
         )
     }
 
-    // Update the bottom-anchor intent only when the derived bottom state changes,
-    // rather than collecting index/offset changes on every scroll frame.
+    // Update bottom-anchor intent only during actual scrolling. Viewport resizing from
+    // the keyboard must not be mistaken for the user scrolling away from the latest message.
     LaunchedEffect(listState) {
-        snapshotFlow { isAtBottom }
-            .collect { atBottom -> anchoredToBottom = atBottom }
+        snapshotFlow { if (listState.isScrollInProgress) isAtBottom else null }
+            .collect { atBottom ->
+                if (atBottom != null) anchoredToBottom = atBottom
+            }
     }
 }
 
