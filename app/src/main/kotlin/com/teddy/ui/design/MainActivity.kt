@@ -2,22 +2,25 @@ package com.teddy.ui.design
 
 import android.graphics.Color as AndroidColor
 import android.os.Bundle
-import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.material3.MaterialTheme
 import androidx.core.view.WindowCompat
 
 class MainActivity : ComponentActivity() {
-    @Suppress("DEPRECATION")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Keep Android's real system bars visible; let the system place app content below them.
-        WindowCompat.setDecorFitsSystemWindows(window, true)
-        window.statusBarColor = AndroidColor.WHITE
-        window.decorView.systemUiVisibility =
-            window.decorView.systemUiVisibility or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+        // Let Compose own system-bar and IME insets so the chat composer can
+        // follow Android's native keyboard animation instead of a second resize.
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.statusBarColor = AndroidColor.TRANSPARENT
+        window.navigationBarColor = AndroidColor.TRANSPARENT
+
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = true
+            isAppearanceLightNavigationBars = true
+        }
 
         setContent {
             MaterialTheme {
