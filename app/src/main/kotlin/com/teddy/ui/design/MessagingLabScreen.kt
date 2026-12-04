@@ -439,7 +439,11 @@ private fun ChatScreenLab(
     val lastMessageViewportHeight = remember(conversation.id) { intArrayOf(0) }
     var pendingBottomFollow by remember(conversation.id) { mutableStateOf(false) }
     LaunchedEffect(conversation.id, messages.size) {
-        if (messages.isNotEmpty() && anchoredToBottom) {
+        // Re-evaluate proximity after the new item enters the list. This also
+        // recovers a stale anchor when the reader was still within the latest-message
+        // viewport window immediately before the incoming item was appended.
+        if (messages.isNotEmpty() && (anchoredToBottom || isNearBottom)) {
+            anchoredToBottom = true
             pendingBottomFollow = true
         }
     }
