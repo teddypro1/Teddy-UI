@@ -1,0 +1,35 @@
+name: CodeAssist Cloud Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build debug APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build with CodeAssist
+        id: build
+        uses: tyron12233/CodeAssist@v1
+        with:
+          project: .
+          module: app
+          variant: debug
+          artifact-name: Teddy-UI-debug-apk
+
+      - name: Show build result
+        if: success()
+        run: |
+          echo "CodeAssist build completed successfully."
+          echo "APK: ${{ steps.build.outputs.apk }}"
+          echo "Elapsed: ${{ steps.build.outputs.elapsed-ms }} ms"
