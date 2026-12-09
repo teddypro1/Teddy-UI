@@ -20,7 +20,7 @@ jobs:
 
       - name: Build with CodeAssist
         id: build
-        uses: tyron12233/CodeAssist@v1
+        uses: tyron12233/CodeAssist@main
         with:
           project: .
           module: app
